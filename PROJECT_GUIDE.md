@@ -97,7 +97,9 @@ fizer-case-study/
 ├── case_details/              # Case documentation and multi-modal evidence
 │   ├── guides/                # 01 Reader's Guide, 02 Project Brief, 03 Build & Deploy Guide
 │   ├── documents/             # Policies, CFA contract, interview notes, QBR finance pack
-│   └── voice-notes/           # 6 audio files in regional languages (transcribe & translate)
+│   └── voice-notes/           # 6 audio files + voice_notes_intelligence.{md,csv,json} (transcripts & field evidence)
+├── notebooks/                 # voice_notes_transcription.ipynb
+├── scripts/                   # voice_notes_transcription.py
 ├── public/                    # Frontend assets (served static, no build step)
 │   ├── index.html             # Single-screen UI: 1 input, decision first, evidence table
 │   ├── app.js                 # Plain JavaScript fetch calls to /api/ask

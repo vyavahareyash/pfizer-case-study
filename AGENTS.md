@@ -25,7 +25,7 @@ diagram from your architecture note.>
 
 ## Repository Data Locations
 - Data CSVs: `data/` (`primary_sales.csv`, `expiry_claims.csv`, `cnf_stock_snapshot.csv`, masters, `claim_emails.csv`)
-- Case Documents & Notes: `case_details/documents/` and `case_details/voice-notes/`
+- Case Documents & Notes: `case_details/documents/` and `case_details/voice-notes/voice_notes_intelligence.md`
 - Guides: `case_details/guides/`
 
 ## How to run
