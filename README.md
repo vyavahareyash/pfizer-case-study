@@ -28,6 +28,17 @@ uvicorn app:app --reload
 
 Open http://127.0.0.1:8000 and ask about a batch number from `data/batch_master.csv`.
 
+## Pre-commit hooks
+
+Install the development dependencies and register the Git hook:
+
+```bash
+uv sync --dev
+uv run pre-commit install
+```
+
+The hook runs Ruff checks and formatting on staged files, then runs the test suite.
+
 ## Deploy
 
 Follow the step-by-step section in the Build and Deploy Guide. In short: push to GitHub,
