@@ -118,6 +118,18 @@ _Avoid_: Fulfillment rate, DIFOT
 The percentage of ordered SKU quantities actually invoiced and dispatched by the CFA against incoming stockist purchase orders.
 _Avoid_: Order completeness, service level
 
+**LL (Loan-Licence)**:
+A statutory contract manufacturing arrangement under Form 28A where third-party partner facilities formulate and package medicines using the manufacturer's approved master formula.
+_Avoid_: Third-party manufacturing, contract site, toll manufacturing
+
+**CoA (Certificate of Analysis)**:
+An authenticated technical compliance release issued by Quality Assurance certifying that a manufactured formulation batch meets all chemical, physical, and pharmacopoeial specifications before shipment to the CDC.
+_Avoid_: Test certificate, release note, lab report
+
+**WMS (Warehouse Management System)**:
+Local facility execution software deployed at CFA depots to govern physical bin allocation, putaway, and pick-and-pack workflows, functioning independently of the central ERP.
+_Avoid_: Depot software, inventory system, bin tracker
+
 ---
 
 ## 3. Claims, Returns & Destructions
@@ -178,6 +190,34 @@ _Avoid_: Script count, doctor demand
 The practice of pushing surplus product inventory into distributor warehouses at quarter-end via aggressive schemes to hit revenue targets, commonly leading to elevated future expiry returns.
 _Avoid_: Pipeline stuffing, trade dumping, inventory dumping
 
+**GM (General Medicines)**:
+The primary care pharmaceutical portfolio distributed through the domestic trade channel (Rx via retail chemists), comprising 36 SKUs across seven therapy areas in this project. Excludes institutional/hospital tenders, vaccines, and exports.
+_Avoid_: Primary care division, general division, mass market portfolio
+
+**TA (Therapy Area)**:
+A clinical disease category or medical specialization grouping pharmaceutical formulations (e.g., Anti-infectives, Cardio-metabolic, Gastro, Respiratory).
+_Avoid_: Drug category, product vertical, therapeutic segment
+
+**DMS (Distributor Management System)**:
+A software application deployed at stockist premises to track inventory holdings, purchase orders, and secondary sales to retailers (pilot discontinued in 2023 for the GM portfolio).
+_Avoid_: Distributor software, billing system, stockist ERP
+
+**SSS (Secondary Sales Statement / System)**:
+Periodic automated transaction feeds or reports capturing stockist-to-chemist retail sales, providing true consumption demand visibility.
+_Avoid_: Secondary report, chemist sales feed, off-take statement
+
+**NSM (National Sales Manager)**:
+The commercial executive heading the primary care field sales organization, accountable for primary sales quotas, field medical representative targets, and promotional trade scheme rollouts.
+_Avoid_: Sales head, commercial director
+
+**RDM (Regional Distribution Manager)**:
+The regional supply chain manager supervising CFA depot compliance, carrier transit performance, and stockist service delivery across an assigned territorial zone.
+_Avoid_: Area logistics manager, depot coordinator
+
+**QBR (Quarterly Business Review)**:
+A periodic cross-functional executive governance review assessing commercial revenues, fill rates, returns provisions, SLOB inventory, and write-offs.
+_Avoid_: Business review, quarterly audit, MIS review
+
 ---
 
 ## 5. Regulatory, Compliance & Trade Institutions
@@ -218,6 +258,10 @@ _Avoid_: Warehouse standards, storage rules
 Statutory compliance rules prohibiting drug companies from providing gifts, travel, cash, or hospitality to healthcare professionals.
 _Avoid_: Marketing guidelines, ethics charter
 
+**HCP (Healthcare Professional)**:
+A licensed physician or medical practitioner authorized to prescribe prescription drugs (Rx), engagement with whom is strictly regulated under UCPMP standards.
+_Avoid_: Doctor, physician, clinician
+
 **GSTIN (Goods and Services Tax Identification Number)**:
 A 15-character state-level tax identifier required on all commercial invoices and tax returns in India.
 _Avoid_: Tax ID, VAT number
@@ -241,3 +285,7 @@ _Avoid_: PharmaTrac, IMS, secondary tracker
 **IPM (Indian Pharmaceutical Market)**:
 The aggregate macroeconomic commercial pharmaceutical market benchmark in India against which company growth rates are measured.
 _Avoid_: Domestic pharma sector, national market
+
+**SAP SD / MM / FI**:
+The enterprise resource planning core modules managing Sales & Distribution (orders and tax invoicing), Materials Management (inventory levels and batch master data), and Financial Accounting (credit notes, accruals, and ledger postings).
+_Avoid_: ERP modules, core backend, SAP database

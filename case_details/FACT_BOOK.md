@@ -9,6 +9,7 @@ A structured working register for the Pfizer domestic supply chain pilot. Tracks
 - [2. Stakeholder Beliefs & Hypotheses (Investigation Tracker)](#2-stakeholder-beliefs--hypotheses-investigation-tracker)
 - [3. Policy Limits & Deterministic Rules (Code Specification)](#3-policy-limits--deterministic-rules-code-specification)
 - [4. Assumptions, Constraints & Open Questions (Governance Log)](#4-assumptions-constraints--open-questions-governance-log)
+- [5. Regulatory Frameworks & Cited Laws (Statutory Register)](#5-regulatory-frameworks--cited-laws-statutory-register)
 
 ---
 
@@ -70,3 +71,24 @@ A structured working register for the Pfizer domestic supply chain pilot. Tracks
 | Q-003 | Evaluation Bar | 3-Rule Accuracy Bar (Every number sourced, nothing invented, 10–20 check set) | Operational mandate; guessing counts as failure | All Agents / Dev | Active |
 | Q-004 | Out of Scope | No custom ML model training, vector databases, or multi-agent bloat | Small, deterministic, defensible Python code | All Agents / Dev | Active |
 | Q-005 | Open Question | *To be populated during document reading* | | | Open |
+
+---
+
+## 5. Regulatory Frameworks & Cited Laws (Statutory Register)
+[↑ Return to Index](#quick-index)
+> **Rule**: Statutory statutes, notifications, and compliance guidelines cited in Doc CE-BRF-2026-07 (§3.1, §5).
+
+| ID | Area | Instrument / Citation | Legal Authority / Ministry | Key Provisions & Operational Impact | Source Location |
+|---|---|---|---|---|---|
+| L-001 | Pricing | DPCO 2013, Para 14 | NPPA / Dept of Pharmaceuticals | Empowers NPPA to fix and notify ceiling prices for scheduled formulations (Schedule I / NLEM) based on market-based average (brands >= 1% share); prohibits sale exceeding ceiling price + local taxes. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-002 | Pricing | DPCO 2013, Para 16 | NPPA / Dept of Pharmaceuticals | Mandates annual ceiling price revision for scheduled formulations linked to Wholesale Price Index (WPI) effective April 1; requires price reduction if WPI declines. | Doc CE-BRF-2026-07, §3, §3.1, p.2 |
+| L-003 | Pricing | DPCO 2013, Para 20 | NPPA / Dept of Pharmaceuticals | Price surveillance of non-scheduled formulations; restricts manufacturers from increasing MRP by >10% over the preceding 12 months. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-004 | Pricing | NLEM 2022 | Ministry of Health & Family Welfare | 5th edition of National List of Essential Medicines (384 drugs across 27 therapeutic categories); adopted as Schedule I of DPCO 2013; governs `nlem_scheduled = 1` SKUs. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-005 | Pricing | NPPA Annual WPI Notification (March 2026) | NPPA | Annual statutory gazette notifying applicable WPI percentage change for April 1 ceiling price resets across scheduled portfolios. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-006 | Licensing & Records | Drugs & Cosmetics Act, 1940 & Drugs Rules, 1945: Form 20B / Form 21B | State Licensing Authorities (SLA) / CDSCO | Statutory wholesale drug licences. Form 20B covers general drugs (non-biologicals); Form 21B covers Schedules C & C(1) biologicals/special products. Invalidation/expiry halts ERP billing. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-007 | Licensing & Records | Drugs Rules, 1945: Rule 65 | State Licensing Authorities / CDSCO | Mandates conditions of wholesale licences, including competent person supervision, invoice/credit memo issuance, storage conditions, and inspection readiness. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-008 | Licensing & Records | Drugs Rules, 1945: Schedule H1 (Rule 65(3)(1)(h)) | CDSCO / State Drug Control | Special category for 3rd/4th gen antibiotics, anti-TB, psychotropics; requires maintaining a separate register logging patient, prescriber, and batch info retained for 3 years. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-009 | Distribution Practice | CDSCO Good Distribution Practices (GDP) Guidance | CDSCO, MoHFW | Supply chain standards (aligned with WHO TRS 1025) mandating QMS, temperature mapping (<25°C/<30°C; 2-8°C cold chain), vehicle qualification, returns/recalls SOP, and quarantine isolation. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-010 | Distribution Practice | Company Standard WS-02 | Pfizer Quality / Supply Chain | Internal SOP specifying warehousing, storage condition logging, physical quarantine for returns/breakages, and CFA operational compliance. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-011 | Promotion & Ethics | UCPMP 2024 | Dept of Pharmaceuticals, notified 12 Mar 2024 | Uniform Code for Pharmaceutical Marketing Practices; bars gifts, travel, and pecuniary benefits to HCPs; caps free medical samples at 2% annual domestic sales; prohibits "safe" claims without qualification; mandates association ECPMP committees. | Doc CE-BRF-2026-07, §3.1, p.2 |
+| L-012 | Tax & Financial Compliance | Central Goods & Services Tax (CGST) Act, 2017 & Rules (IRP) | CBIC / GSTN | Mandates electronic reporting of commercial credit notes (CN) to the Invoice Registration Portal (IRP) to generate a unique 64-character IRN prior to financial ledger posting. | Doc CE-BRF-2026-07, §5, p.3 |
