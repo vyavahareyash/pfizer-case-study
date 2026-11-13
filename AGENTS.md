@@ -17,6 +17,7 @@ diagram from your architecture note.>
 - Business rules (claim windows, quantity limits, thresholds) live in plain Python in
   `agent/rules.py`, each with a pytest test. Values live in `config.py`.
 - Follow the 3-Rule Accuracy Bar: every number has a source, nothing is invented, run against `checks/check_set.csv`.
+- Whiteboard division of labor: The agent updates `case_details/WHITEBOARD_SPEC.md` and inspects `case_details/whiteboard.png`. The human owns spatial layout in `whiteboard.excalidraw`. Do not hand-edit raw Excalidraw JSON coordinates unless explicitly requested.
 - One small change per task. Run `pytest -q` after each change. Do not touch files the task
   does not need.
 - Do not add a database, a vector store, a new framework or a new folder without asking.
@@ -27,7 +28,8 @@ diagram from your architecture note.>
 - Data CSVs: `data/` (`primary_sales.csv`, `expiry_claims.csv`, `cnf_stock_snapshot.csv`, masters, `claim_emails.csv`)
 - Case Documents & Notes: `case_details/documents/` and `case_details/voice-notes/voice_notes_intelligence.md`
 - Working Fact Book: `case_details/FACT_BOOK.md`
-- Visual Whiteboard: `whiteboard.excalidraw` (render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
+- Whiteboard Specification: `case_details/WHITEBOARD_SPEC.md` (Agent owns facts, numbers, card copy, and structure)
+- Visual Whiteboard: `whiteboard.excalidraw` (Human owns visual layout; render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
 - Guides: `case_details/guides/`
 
 ## How to run

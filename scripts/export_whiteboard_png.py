@@ -61,11 +61,19 @@ def render_excalidraw(
             "/System/Library/Fonts/Helvetica.ttc", 11, index=0
         )
         ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 11, index=1)
+        font_emoji = ImageFont.truetype(
+            "/System/Library/Fonts/Apple Color Emoji.ttc", 32
+        )
+        font_emoji_20 = ImageFont.truetype(
+            "/System/Library/Fonts/Apple Color Emoji.ttc", 20
+        )
     except (OSError, KeyError):
         font_large = ImageFont.load_default()
         font_title = font_large
         font_mid = font_large
         font_small = font_large
+        font_emoji = None
+        font_emoji_20 = None
 
     # In Excalidraw, render order matches array order so badges overlay lines cleanly
     for el in elements:
@@ -82,13 +90,21 @@ def render_excalidraw(
             stroke_w = int(max(1, el.get("strokeWidth", 1)))
             fill_arg = None if bg == "transparent" else bg
 
-            draw.rounded_rectangle(
-                [rx, ry, rx + rw, ry + rh],
-                radius=8,
-                fill=fill_arg,
-                outline=stroke,
-                width=stroke_w,
-            )
+            if t_type == "ellipse":
+                draw.ellipse(
+                    [rx, ry, rx + rw, ry + rh],
+                    fill=fill_arg,
+                    outline=stroke,
+                    width=stroke_w,
+                )
+            else:
+                draw.rounded_rectangle(
+                    [rx, ry, rx + rw, ry + rh],
+                    radius=8,
+                    fill=fill_arg,
+                    outline=stroke,
+                    width=stroke_w,
+                )
 
         # 2. Arrows & Lines
         elif t_type in ("line", "arrow"):
@@ -129,6 +145,27 @@ def render_excalidraw(
             stroke = el.get("strokeColor", "#0f172a")
             size = el.get("fontSize", 14)
             align = el.get("textAlign", "left")
+
+            # Check if text is a standalone emoji (exclude punctuation like • 0x2022 and — 0x2014)
+            is_emoji = el.get("id", "").startswith("ic_") or (
+                len(text_content.strip()) <= 2
+                and any(ord(c) >= 0x1F000 for c in text_content)
+            )
+            if is_emoji and font_emoji:
+                efont = font_emoji if size >= 24 else font_emoji_20
+                if el.get("width") and el.get("height"):
+                    bbox = draw.textbbox((0, 0), text_content, font=efont)
+                    tw = bbox[2] - bbox[0]
+                    th = bbox[3] - bbox[1]
+                    draw.text(
+                        (tx + (el["width"] - tw) / 2, ty + (el["height"] - th) / 2 - 2),
+                        text_content,
+                        font=efont,
+                        embedded_color=True,
+                    )
+                else:
+                    draw.text((tx, ty), text_content, font=efont, embedded_color=True)
+                continue
 
             if size >= 22:
                 font = font_large
