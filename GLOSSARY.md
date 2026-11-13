@@ -4,6 +4,15 @@ Essential domain terminology, commercial calculations, regulatory codes, and sup
 
 ---
 
+## Domain Bounded Contexts
+
+- **Claims & Returns Validation Context (Core Pilot Context)**: Ingestion of stockist return claims, deterministic reconciliation against primary sales and batch master, policy rule enforcement (windows, RSL, quantity caps), and automated decision generation (`APPROVE`, `REJECT`, `NEEDS_PERSON`).
+- **Commercial Finance Context**: Owns the gross-to-net (GTN) pricing waterfall, margin ladder (PTS, PTR, MRP), commercial trade terms, cash discounts, quarter-end scheme caps (3%), and SAP financial credit note postings.
+- **CFA Logistics & Warehousing Context**: Manages regional depot operations, CDC stock transfers (STO/STN), inward goods receipt (GRN), FEFO picking, 60% dispatch RSL enforcement, transit discrepancy claims, and quarantine handling.
+- **Statutory & Regulatory Governance Context**: Enforces NPPA/DPCO ceiling prices, Form 20B/21B wholesale licence validity, Schedule H1 antibiotic records, and SPCB-witnessed physical batch incinerations.
+
+---
+
 ## 1. Commercial Pricing & Trade Margins
 
 **PTS (Price to Stockist)**:
@@ -133,6 +142,34 @@ _Avoid_: Depot software, inventory system, bin tracker
 ---
 
 ## 3. Claims, Returns & Destructions
+
+### Claim Lifecycle States
+
+**SUBMITTED**:
+The initial claim state where an unstructured email or tabular debit note from a stockist enters the system awaiting ingestion and parsing.
+_Avoid_: Received, logged, new claim
+
+**VALIDATING**:
+The intermediate evaluation state where deterministic rules in `agent/rules.py` verify batch authenticity, sales invoice history, return eligibility windows, and quantity thresholds.
+_Avoid_: Processing, checking, auditing
+
+**APPROVED**:
+The terminal positive decision state reached when a claim satisfies all policy rules and batch/quantity checks, clearing it for automated credit note issuance.
+_Avoid_: Accepted, cleared, passed
+
+**REJECTED**:
+The terminal negative decision state reached when a claim violates non-negotiable policy constraints (e.g. >90 days post-expiry, quantity exceeds primary invoice, unapproved saleable return).
+_Avoid_: Denied, declined, cancelled
+
+**ESCALATED (Needs a Person)**:
+The exception state where a claim cannot be verified deterministically due to missing primary sales records, ambiguous batch numbers, or disputed discrepancies, requiring human investigator intervention per Rule 2.
+_Avoid_: Pending review, manual hold, flagged
+
+**CREDIT_NOTE_ISSUED**:
+The final financial closure state where a formal, tax-registered credit note has been generated and posted to the stockist's ledger in SAP FI.
+_Avoid_: Paid, refunded, settled
+
+### Return Types & Claim Concepts
 
 **NE (Near Expiry) Returns**:
 Unsold commercial stock returned by a stockist within 90 days prior to the batch expiry date.
