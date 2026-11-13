@@ -26,6 +26,8 @@ diagram from your architecture note.>
 ## Repository Data Locations
 - Data CSVs: `data/` (`primary_sales.csv`, `expiry_claims.csv`, `cnf_stock_snapshot.csv`, masters, `claim_emails.csv`)
 - Case Documents & Notes: `case_details/documents/` and `case_details/voice-notes/voice_notes_intelligence.md`
+- Working Fact Book: `case_details/FACT_BOOK.md`
+- Visual Whiteboard: `whiteboard.excalidraw` (render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
 - Guides: `case_details/guides/`
 
 ## How to run
