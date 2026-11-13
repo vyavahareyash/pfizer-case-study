@@ -1,6 +1,7 @@
 # Instructions for the coding agent
 
 Read this file before every task. Keep it short and keep it true.
+See [PROJECT_GUIDE.md](file:///Users/yash/Documents/FDE/CodeRepo/fizer-case-study/PROJECT_GUIDE.md) for full channel context, accuracy bar, and design constraints.
 
 ## What we are building
 <One paragraph: the user, the job they do every week, and what this tool changes for them.>
@@ -13,12 +14,18 @@ diagram from your architecture note.>
 - Facts come from tools that read `data/`. The model never writes a batch number, date,
   quantity or amount that did not come from a tool result.
 - Business rules (claim windows, quantity limits, thresholds) live in plain Python in
-  `agent/rules.py`, each with a pytest test.
+  `agent/rules.py`, each with a pytest test. Values live in `config.py`.
+- Follow the 3-Rule Accuracy Bar: every number has a source, nothing is invented, run against `checks/check_set.csv`.
 - One small change per task. Run `pytest -q` after each change. Do not touch files the task
   does not need.
 - Do not add a database, a vector store, a new framework or a new folder without asking.
-- The frontend stays in `public/` as plain HTML, CSS and JavaScript.
+- The frontend stays in `public/` as plain HTML, CSS and JavaScript (no build step).
 - Secrets live only in `.env` locally and in Vercel environment variables. Never commit them.
+
+## Repository Data Locations
+- Data CSVs: `data/` (`primary_sales.csv`, `expiry_claims.csv`, `cnf_stock_snapshot.csv`, masters, `claim_emails.csv`)
+- Case Documents & Notes: `case_details/documents/` and `case_details/voice-notes/`
+- Guides: `case_details/guides/`
 
 ## How to run
 pip install -r requirements.txt uvicorn pytest httpx
