@@ -15,10 +15,11 @@ the notebooks answer them.
 | 05 | `05_claim_integrity.ipynb`: duplicates, windows, quantities | C-01…C-11, N-01 | 00 |
 | 06 | `06_claim_emails.ipynb`: email parsing, check-set candidates | E-01…E-04 | 05 |
 | 07 | `07_synthesis_ranking.ipynb`: attribution, ranked problems, ADR 0001 verdict | A-03, F-01, F-03 | 01–06 |
+| 08 | `08_recoverable_value.ipynb`: ₹ per year each pilot part can recover (low–high) | Reader's Guide §05 | 00 |
 
-Order of work: 00 → 01 → checkpoint (do we match the QBR?) → 05 → 02 → 03 → 04 → 06 → 07.
-**Status:** all eight notebooks done and run in sequence; results recorded in `case_details/FACT_BOOK.md`
-(F-010–F-045, H-001–H-008, Q-005–Q-013). The ranked problem table is in notebook 07.
+Order of work: 00 → 01 → checkpoint (do we match the QBR?) → 05 → 02 → 03 → 04 → 06 → 07 → 08.
+**Status:** all nine notebooks done and run in sequence; results recorded in `case_details/FACT_BOOK.md`
+(F-010–F-048, H-001–H-008, Q-005–Q-013). Ranked problems in notebook 07; recoverable value in notebook 08.
 
 ## Shared code
 

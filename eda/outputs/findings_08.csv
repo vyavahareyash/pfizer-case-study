@@ -1,0 +1,4 @@
+question_id,finding,inr_per_year,method,evidence,owner,status
+R-A,Claims checker: ₹19.28 lakh a year of credits the policy forbids (98 repeat or past-cut-off claims + packs above supply),1928482,credited claims FY26Q3-FY27Q2 failing exact rules,expiry_claims x batch_master x primary_sales,Neha Bansal,estimate
+R-B,Allocation alert: ₹4.85 cr-₹9.69 cr a year of regular orders servable from other C&Fs' surplus; plus ₹22.56 lakh stranded stock protected (one-off),48468253,"monthly min(surplus above 2-month norm, next-month unfilled regular orders) per SKU, Apr-Sep 2026 x2; low = half for transfer lead time",cnf_stock_snapshot x primary_sales,Vaishali Kapoor / Kavita Rao,estimate (revenue)
+R-C,Scheme check: ₹2.26 cr-₹4.79 cr a year; 54.8% of scheme lines are below the 1.5x minimum,22590814,free goods on flagged lines (low); + flagged packs x incremental return rate (high),primary_sales x expiry_claims,Arjun Sethi,estimate
