@@ -1,0 +1,6 @@
+question_id,finding,inr_per_year,method,evidence,owner,status
+B-01,"Raw data reproduces the QBR: primary sales 5/5, FOC% 5/5, NE/expiry claims 5/5, claims % 5/5, CFA inventory 5/5, TAT 5/5 quarters",,line-by-line recompute; blank claim values = qty x PTS; TAT by credit-note quarter,"notebook 01, reconciliation summary",Rohan Mehta (CFO),confirmed
+B-01,QBR fill rate is NOT reproducible (0/5 quarters). Raw packs invoiced/ordered: 91.7% in FY26Q1 vs QBR 99.5%; 80.3% in FY27Q2,,five fill-rate definitions tested,primary_sales order lines,Kavita Rao (Head SC),refuted
+B-01,Scheme lines are filled far less than non-scheme lines: FY27Q1 61.8% vs 94.1%,,packs invoiced/ordered split by scheme_code,primary_sales order lines,Arjun Sethi (NSM) / Kavita Rao,confirmed
+B-02,"CFO statement holds: NE/expiry claims 0.33% of primary in FY25 H1, 3.05% in FY27 H1",,claims / primary by half-year,"expiry_claims, primary_sales",Rohan Mehta (CFO),confirmed
+B-04,CFA inventory at quarter end reproduces the QBR (5/5),,snapshot qty x PTS,cnf_stock_snapshot,Kavita Rao (Head SC),confirmed

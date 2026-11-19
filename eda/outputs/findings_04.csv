@@ -1,0 +1,6 @@
+question_id,finding,inr_per_year,method,evidence,owner,status
+A-02,"Regular (non-scheme) orders not supplied: ₹12.68 cr at PTS in the last four quarters, 56% of it in the North (Gurugram + Lucknow)",126849687.0,"unfilled qty x PTS on non-scheme order lines, FY26Q3-FY27Q2",primary_sales order lines,Kavita Rao (Head SC) / Vaishali Kapoor,confirmed (revenue at risk)
+A-04/A-05,Lucknow's share of orders rose from 15.3% (FY25) to 20.7% (FY27) while its stock drained to 0.24 months of cover; Hooghly's share fell from 17.9% to 13.0% while it holds 3.8 months,,order/invoice shares by FY; snapshot cover,"primary_sales, cnf_stock_snapshot",Vaishali Kapoor (Demand Planning),confirmed
+A-05,Lucknow out of stock on 20 of 36 SKUs at 31 Jul 2026 (matches Doc 05 p.4) and 23 at 30 Sep 2026,,blank-batch rows in snapshot,cnf_stock_snapshot,Kavita Rao (Head SC),confirmed
+A-01,"Regular-order fill FY27Q2: Hooghly 99.1%, Lucknow 85.8%, Gurugram 88.8%",,invoiced/ordered on non-scheme lines,primary_sales,Kavita Rao (Head SC),confirmed
+F-02,"2026 monsoon anti-infective fill: about half in the North vs much higher at Hooghly; the allocation split failed, not necessarily the national forecast",,fill on anti-infective lines Jul-Sep by C&F and year,primary_sales,Vaishali Kapoor (Demand Planning),confirmed

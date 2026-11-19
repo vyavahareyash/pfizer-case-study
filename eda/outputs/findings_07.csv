@@ -1,0 +1,4 @@
+question_id,finding,inr_per_year,method,evidence,owner,status
+A-03,18 of 23 SKUs short in the North (<0.5 month) are held at > 2 months by Hooghly; ₹1.47 cr of Hooghly stock above norm sits on them; national cover 1.9 months,14735250.0,cover per C&F x SKU at 30 Sep 2026,cnf_stock_snapshot,Kavita Rao / Vaishali Kapoor,confirmed
+F-01,should not have been paid: ₹18.60 lakh (3%); scheme stock: ₹4.83 cr (88%); short shelf life at dispatch: ₹2.04 lakh (0%); everything else: ₹42.89 lakh (8%),54620990.0,"each NE/expiry claim FY26Q3-FY27Q2 in one bucket, in order",expiry_claims x primary_sales x batch_master,Rohan Mehta (CFO),confirmed
+F-03,"No forecast data in the pack; MAPE ~14% is self-reported, national only; vendor's 30% claim untestable",,data inventory,"VN AUD-20261013, Doc 04 p.3, Doc 05 p.5",Vaishali Kapoor,data limit

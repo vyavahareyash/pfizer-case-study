@@ -1,0 +1,5 @@
+question_id,finding,inr_per_year,method,evidence,owner,status
+T-01,Export repeats removed: 769 rows across sales and claims,,exact duplicate rows after normalising,cleaning log,Commercial Finance (data owner),data note
+T-02,"Dates in three formats, all day-first; every date parsed",,format profile + day/month range check,"this notebook, T-02",IT / MIS,data note
+T-08,971 claims are on batches outside batch_master and 768 quote invoices before Apr 2024; 879 have no invoice ref. These cannot be verified from the data pack.,,join coverage,expiry_claims vs batch_master / primary_sales,Neha Bansal,data limit
+T-11,No SKU in the 36 shows a sales collapse after Dec 2025; Cipla brands are not in scope data,,units by SKU by quarter,primary_sales,Anita Desai,data note

@@ -17,9 +17,11 @@ dependencies = [
     "ruff>=0.17.5",
     "pillow>=13.0.0",
     "pypdf>=7.1.1",
+    "matplotlib>=3.11.2",
 ]
 
 [dependency-groups]
 dev = [
+    "nbconvert>=7.17.2",
     "pre-commit>=4.7.0",
 ]

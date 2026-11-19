@@ -1,0 +1,5 @@
+question_id,finding,inr_per_year,method,evidence,owner,status
+E-01,"26 claim lines in 21 of 30 emails; batch read on all, quantity on 25; remaining emails are queries or free text with no batch",,"regex parsing, no model",claim_emails.csv,Pilot design,confirmed
+E-03,"Checked against data: 8 eligible, 11 need a person, 7 reject",,notebook 05 rules applied at email date,claim_emails x sales x claims x batch_master,Neha Bansal (Controller),confirmed
+E-02,Mailbox stockist code: 2 of 30 emails have no code or a sender name that differs from the master,,sender name vs stockist_master,claim_emails x stockist_master,Pilot design,confirmed
+E-04,"16 candidate check-set lines across clean, boundary, concurrent, error, empty, permission and language cases; to be agreed by hand",,one per edge-case category,"this notebook, E-04",Pilot team,proposed
