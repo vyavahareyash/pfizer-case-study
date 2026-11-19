@@ -1,0 +1,326 @@
+{
+  "summary": "Overview of Pfizer India's General Medicines domestic trade channel, portfolio, supply chain architecture, data dictionary, project charter, and CFO requirements for Project Sankalp.",
+  "items": [
+    {
+      "kind": "fact",
+      "statement": "Project Sankalp was mandated by the CFO office due to deteriorating NE/expiry returns and fill rates to stockists over the last eight quarters.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "CFO office has mandated Project Sankalp on two KPIs that have deteriorated over the last eight quarters: NE/expiry returns from trade and fill rate to stockists.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Pfizer operates 3 manufacturing plants in India: Goa, Visakhapatnam, and an Ahmedabad JV with Zydus.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Pfizer manufacturing plants in India 3 (Goa, Visakhapatnam, Ahmedabad JV with Zydus)",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Pfizer utilizes 18 contract manufacturing (loan-licence) partner sites in India.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Contract manufacturing (loan-licence) partner sites 18",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Pfizer's domestic portfolio consists of approximately 50 products and 300 SKUs.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Products / SKUs ~50 / ~300",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Pfizer executes approximately 40,000 distribution transactions monthly across 500,000 points of sale.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Distribution ~40,000 distribution transactions a month; 500,000 points of sale",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "In December 2025, four brands were transitioned to Cipla for marketing and distribution under an initial five-year agreement.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Portfolio change Dec 2025: four brands moved to Cipla for marketing and distribution, initial five-year term",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "The General Medicines Primary Care scope includes 36 SKUs across seven therapy areas sold via retail Rx.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "36 SKUs, seven therapy areas, Rx through retail.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Hospital/institutional sales, tenders, vaccines, and export products are strictly excluded from Project Sankalp scope.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Hospital/institutional, tenders, vaccines and exports excluded.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Anti-infectives TA includes 8 SKUs with 18 to 36 months shelf life and monsoon seasonality from July to September.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Anti-infectives 8 18 to 36 m Monsoon, Jul to Sep",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Respiratory TA includes 4 SKUs with 18 to 24 months shelf life and winter seasonality from November to February.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Respiratory 4 18 to 24 m Winter, Nov to Feb",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Data analysis files use internal SKU codes (PFL1001 to PFL1603) and generic descriptions without brand names.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 1,
+      "quote": "Generic descriptions and internal SKU codes (PFL1001 to PFL1603) only.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "CDC stands for Central Distribution Centre located at Bhiwandi.",
+      "owner": "Kavita Rao, Head SC",
+      "page": 2,
+      "quote": "CDC Bhiwandi --monthly allocation, STN--> CFA (6)",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Secondary sales visibility for General Medicines is nil due to no SSS and discontinuation of the 2023 DMS pilot.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 2,
+      "quote": "Secondary visibility for GM is nil. No SSS; DMS pilot (2023) discontinued.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Why was the 2023 DMS pilot discontinued if secondary sales visibility for General Medicines is entirely absent?",
+      "owner": "Project Sankalp Team",
+      "page": 2,
+      "quote": "Secondary visibility for GM is nil. No SSS; DMS pilot (2023) discontinued.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "AWACS provides IPM-level secondary market data, but not broken down by individual stockist.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 2,
+      "quote": "AWACS gives IPM-level secondary only, not by stockist.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "CFAs operate under service agreement SC-AGR-CF-003, and stock remains Pfizer property until invoiced.",
+      "owner": "Kavita Rao, Head SC",
+      "page": 2,
+      "quote": "CFA operates on a service model per SC-AGR-CF-003. Stock remains on Pfizer books till invoicing.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Trade returns are governed by CO-POL-014 Section 5 and settled via Credit Notes against original supply invoices.",
+      "owner": "Neha Bansal, Controller",
+      "page": 2,
+      "quote": "Returns governed by CO-POL-014 Section 5. Settlement by CN against the original supply.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Scheduled drug formulations follow annual WPI-linked ceiling revisions every 1st of April per DPCO 2013 paragraph 16.",
+      "owner": "Neha Bansal, Controller",
+      "page": 2,
+      "quote": "Scheduled formulations follow the annual WPI-linked ceiling revision on 1 April (DPCO 2013, para 16).",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Rohan Mehta (CFO) is executive sponsor responsible for returns provisions and write-off approvals.",
+      "owner": "Rohan Mehta, CFO",
+      "page": 2,
+      "quote": "Rohan Mehta, CFO Sponsor; returns provision; write-off approvals",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Neha Bansal (Controller) owns credit notes, claims accounting, and trade scheme accruals.",
+      "owner": "Neha Bansal, Controller",
+      "page": 2,
+      "quote": "Neha Bansal, Controller CN, claims accounting, scheme accruals",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Arjun Sethi (NSM) owns primary sales targets, trade schemes, and stockist relationship management.",
+      "owner": "Arjun Sethi, NSM",
+      "page": 2,
+      "quote": "Sales, Primary Care Arjun Sethi, NSM Primary targets, trade schemes, stockist relations",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Kavita Rao (Head SC) oversees supply planning, CDC, CFA replenishment, and CFA vendor contracts.",
+      "owner": "Kavita Rao, Head SC",
+      "page": 2,
+      "quote": "Supply Chain Kavita Rao, Head SC Planning, CDC, CFA replenishment, CFA contracts",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Vaishali Kapoor (Lead Demand Planning) owns national forecasts and stock allocation plans.",
+      "owner": "Vaishali Kapoor, Lead Demand Planning",
+      "page": 2,
+      "quote": "Demand Planning Vaishali Kapoor, Lead National forecast, allocation plan",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "CFA Warehouse Management Systems are independently owned by CFAs without direct access for Pfizer.",
+      "owner": "Kavita Rao, Head SC",
+      "page": 3,
+      "quote": "CFA WMS Bins, pick, putaway CFA-owned; no Pfizer access",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Trade claims register tracks NE/expiry, BED, and short-supply claims in Excel monthly before SAP FI posting.",
+      "owner": "Neha Bansal, Controller",
+      "page": 3,
+      "quote": "Claims register NE/expiry, BED, short-supply claims Excel, consolidated monthly; CN posted in SAP FI and reported to IRP",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "All valuation for Project Sankalp must use PTS and MRP values from sku_master.csv without substitution.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 3,
+      "quote": "All valuation for Project Sankalp uses these PTS and MRP values. Do not substitute published ceiling prices or third-party price lists, even where they differ.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Batch master data covers batches manufactured from October 2023 onwards, with all expiry dates set to month-end.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 3,
+      "quote": "Expiry is month-end. Covers batches manufactured from Oct 2023.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "The appointed_on field was not migrated for stockists active prior to April 2024.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 3,
+      "quote": "appointed_on is not migrated for stockists active before Apr 2024.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Why was the appointed_on date omitted during ERP data migration for stockists appointed before April 2024?",
+      "owner": "Project Sankalp Team",
+      "page": 3,
+      "quote": "appointed_on is not migrated for stockists active before Apr 2024.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "In primary_sales.csv, line items split across multiple batches repeat ordered_qty on the first row only.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 3,
+      "quote": "A sales-order line split across batches repeats, with ordered_qty on the first row only.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "A blank batch entry with zero quantity in cnf_stock_snapshot.csv indicates a stock-out condition for that SKU at the CFA.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 3,
+      "quote": "Blank batch with zero quantity: SKU out of stock at the CFA.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Project Sankalp team operates on read-only data extracts with no write-back privileges to ERP.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 4,
+      "quote": "Read-only on extracts; no ERP write-back.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Operational authority for CN, write-offs, IDT, and scheme approvals remains with existing functional owners.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 4,
+      "quote": "CN, write-offs, IDT/return-to-CDC, and scheme approvals stay with current owners; the pilot recommends or drafts.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Every figure presented by Project Sankalp must be traceable to underlying source records.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 4,
+      "quote": "Every figure shown must trace to source records.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Project Sankalp analysis must strictly omit any patient or healthcare practitioner (HCP) data.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 4,
+      "quote": "No patient data, no HCP data.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "General Medicines expiry returns grew from under 1% of primary sales two years ago to about 3% in the recent half.",
+      "owner": "Rohan Mehta, CFO",
+      "page": 5,
+      "quote": "Expiry returns in GM were under 1% of primary two years ago and are about 3% this half.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Rohan Mehta (CFO) believes that simultaneous stock shortages in the North and product destruction elsewhere indicate forecasting error.",
+      "owner": "Rohan Mehta, CFO",
+      "page": 5,
+      "quote": "If we are short and long at the same time, our forecast is wrong.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Rohan Mehta mandates an operational AI forecasting tool in place before the Q4 scheme cycle begins in January.",
+      "owner": "Rohan Mehta, CFO",
+      "page": 5,
+      "quote": "I want an AI forecasting tool in place before the Q4 scheme cycle starts in January.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Are regional allocation policies or inter-depot transfer restrictions contributing to simultaneous North shortages and regional destructions alongside forecasting error?",
+      "owner": "Project Sankalp Team",
+      "page": 5,
+      "quote": "In the same period fill rate fell, and the North is short on SKUs we are destroying elsewhere.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "PTS stands for Price to Stockist and MRP stands for Maximum Retail Price.",
+      "owner": "Anita Desai, Head, Commercial Excellence",
+      "page": 3,
+      "quote": "All valuation for Project Sankalp uses these PTS and MRP values.",
+      "verified": true
+    }
+  ],
+  "noise_pages": []
+}

@@ -1,0 +1,358 @@
+{
+  "summary": "This document (CO-POL-014 v4.2) details the trade terms, credit terms, trade schemes, and non-saleable returns policy for Pfizer Limited's General Medicines portfolio in the Indian domestic trade channel, effective 01 April 2025. Key provisions set trade margins (20% PTR, 10% PTS), credit terms (30 days standard, 1% CD within 7 days), scheme limits (capped at 3% of primary sales value), claims windows (narrowed to 90 days post-expiry), and residual shelf life requirements (at least 60% at dispatch).",
+  "items": [
+    {
+      "kind": "term",
+      "statement": "GM stands for General Medicines portfolio in domestic trade channel.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "Domestic trade channel, General Medicines portfolio",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "PTR stands for Price to Retailer, which provides a 20% margin to retail chemists.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "PTR allows the retail chemist a margin of 20%, worked back from MRP ex-GST (trade norm agreed with the state chemists and druggists associations).",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "PTS stands for Price to Stockist, which is the taxable value on tax invoices.",
+      "owner": "Policy",
+      "page": 2,
+      "quote": "PTS is the taxable value on the tax invoice and is the basis on which FOC goods, returns, CN and PD claims are valued throughout this policy.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "DPCO 2013 refers to Drugs (Prices Control) Order, 2013.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "price revisions under DPCO 2013, and residual shelf life (RSL) at dispatch.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "RSL stands for Residual Shelf Life of products at the time of supply.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "price revisions under DPCO 2013, and residual shelf life (RSL) at dispatch.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "In version 4.0, the claims window for expired stock was reduced from 180 days to 90 days post-expiry.",
+      "owner": "CFO, NSM",
+      "page": 1,
+      "quote": "Added Section 4.5 on scheme stock norms; claims window narrowed from 180 to 90 days after expiry",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Institutional business, vaccines, cold-chain SKUs, and exports are out of scope for this policy.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "Institutional business (hospital rate contracts, CGHS/ESIC and state tenders), vaccines, cold-chain SKUs and exports follow separate policies and are out of scope.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Saleable returns (SR) are strictly not accepted under any circumstances or policy.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "Saleable returns (SR) are not accepted under any policy.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "PTR provides retail chemists a 20% margin calculated backwards from MRP excluding GST.",
+      "owner": "Policy",
+      "page": 1,
+      "quote": "PTR allows the retail chemist a margin of 20%, worked back from MRP ex-GST (trade norm agreed with the state chemists and druggists associations).",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "PTS allows stockists a 10% margin on PTS, calculated backwards from PTR.",
+      "owner": "Policy",
+      "page": 2,
+      "quote": "PTS allows the stockist a margin of 10% on PTS, worked back from PTR.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Manual price overrides on billing documents are strictly forbidden.",
+      "owner": "Commercial Finance",
+      "page": 2,
+      "quote": "No manual price override on a billing document.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Net-rate deals and off-invoice discounts are prohibited.",
+      "owner": "Commercial Finance",
+      "page": 2,
+      "quote": "No net-rate deals or off-invoice discounts.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Standard payment credit terms are 30 days from invoice date.",
+      "owner": "Policy",
+      "page": 2,
+      "quote": "Standard credit is 30 days from invoice date.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "A Cash Discount (CD) of 1% on taxable value is granted via Credit Note for payments made within 7 days.",
+      "owner": "Policy",
+      "page": 2,
+      "quote": "CD of 1% on taxable value for payment within 7 days, passed by CN.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Orders breaching credit limits go on block until paid, or until RSM approves a one-time credit release of up to 20%.",
+      "owner": "Commercial Finance",
+      "page": 2,
+      "quote": "Orders that breach the limit go on credit block until payment is received or the RSM approves a one-time release of up to 20%.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Post-Dated Cheques (PDCs) are not accepted under any circumstances.",
+      "owner": "Policy",
+      "page": 2,
+      "quote": "PDCs are not accepted.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Value schemes, net-rate schemes, and turnover discounts are not allowed.",
+      "owner": "Policy",
+      "page": 2,
+      "quote": "Value schemes, net-rate schemes and turnover discounts are not permitted.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Only quarter-end schemes have been issued for this portfolio since 15 November 2024.",
+      "owner": "Sales Ops",
+      "page": 2,
+      "quote": "Since 15 November 2024 the quarter-end schemes are the only schemes that have been issued for this portfolio.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Schemes exceeding the defined cap require explicit approval from the CFO in addition to the NSM.",
+      "owner": "Commercial Finance",
+      "page": 2,
+      "quote": "Schemes above the cap in Section 4.4 also need the CFO's approval.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Quarterly trade scheme free goods value at PTS must not exceed 3% of the quarter's primary sales value.",
+      "owner": "Commercial Finance",
+      "page": 2,
+      "quote": "The value of free goods issued under all schemes in a quarter, at PTS, must not exceed 3% of the quarter's primary sales value of the portfolio.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Schemes cannot be offered on an SKU to a stockist if their closing stock exceeds 2.5 months of average secondary sales.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "A scheme must not be offered on an SKU to a stockist whose closing stock exceeds 2.5 months of average secondary for that SKU.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "SSS stands for Secondary Sales Statement / Stock and Sales Statement.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "Note from Commercial Finance (added in v4.0): SSS is not received for this portfolio after the DMS pilot was discontinued.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "DMS stands for Distributor Management System.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "Note from Commercial Finance (added in v4.0): SSS is not received for this portfolio after the DMS pilot was discontinued.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "POB stands for Personal Order Book / Purchase Order Booking.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "RSMs confirm the stockist's closing stock from the SSS before POB under the scheme is accepted.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Since the DMS pilot was discontinued and SSS is not received, how do RSMs verify stockist closing stock limits reliably before approving scheme orders?",
+      "owner": "Commercial Finance",
+      "page": 3,
+      "quote": "Note from Commercial Finance (added in v4.0): SSS is not received for this portfolio after the DMS pilot was discontinued. Section 4.5 is confirmed by the RSM on the basis of discussion with the stockist.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Near-expiry return claims must be raised between 90 days before expiry and the expiry date.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "From 90 days before expiry to the expiry date",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Expired stock claims must be submitted between the expiry date and 90 days after expiry.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "From the expiry date to 90 days after expiry",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Breakage in transit and short supply claims must be submitted within 7 days of the invoice date.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "Within 7 days of the invoice",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Return claims submitted more than 90 days post-expiry are rejected without exception.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "Claims dated more than 90 days after the expiry date are not accepted under any circumstances.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Claims lacking an invoice reference can be verified using the stockist purchase ledger only with Area Manager written approval.",
+      "owner": "Area Manager / NSM",
+      "page": 3,
+      "quote": "Where the stockist cannot quote the original invoice, the C&F may verify the claim against the stockist's purchase ledger for that batch, with written approval from the Area Manager.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Claimed quantities for a batch cannot exceed total invoiced quantity (including free packs) supplied to that stockist.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "The quantity claimed for a batch must not exceed the packs of that batch that Pfizer invoiced to that stockist, including free packs.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "C&F agents must complete physical verification of returned stock within 10 working days of receipt.",
+      "owner": "C&F agent",
+      "page": 4,
+      "quote": "Physical verification of stock against the claim form C&F agent 10 working days from receipt",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Commercial Finance must approve and issue credit notes for claims within 30 days of claim receipt.",
+      "owner": "Commercial Finance",
+      "page": 4,
+      "quote": "Approve and raise the credit note Commercial Finance 30 days from receipt of the claim",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "All return claims are valued at the PTS rate in force on the claim date.",
+      "owner": "Policy",
+      "page": 4,
+      "quote": "Claims are valued at the PTS in force on the date of the claim.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Stockists must submit price drop claims within 30 days alongside a batch-wise stock statement.",
+      "owner": "Policy",
+      "page": 4,
+      "quote": "The stockist must claim within 30 days with a batch-wise stock statement.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Stock billed to stockists must have a Residual Shelf Life (RSL) of at least 60% of total shelf life at invoice date.",
+      "owner": "Policy",
+      "page": 4,
+      "quote": "Stock billed to a stockist must have RSL of at least 60% of total shelf life on the invoice date.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "C&F agents are forbidden from dispatching stock with under 60 days remaining to expiry.",
+      "owner": "C&F agent",
+      "page": 4,
+      "quote": "CFAs must not dispatch stock with less than 60 days to expiry.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "CFA inventory falling below 60 days to expiry must be moved to restricted stock in SAP and destroyed.",
+      "owner": "Supply Chain / CFA",
+      "page": 4,
+      "quote": "Stock at the CFA that falls below 60 days to expiry moves to restricted (blocked) stock in SAP and is destroyed under Section 5.6.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "SAP billing is automatically blocked for stockists whose drug wholesale licences (Form 20B/21B) have lapsed.",
+      "owner": "Commercial Finance / SAP",
+      "page": 4,
+      "quote": "Billing is blocked in SAP for any stockist whose DL has lapsed.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Schemes, discounts, or credit notes must only be issued to the specific stockist named on the invoice.",
+      "owner": "Policy",
+      "page": 4,
+      "quote": "No scheme, discount or credit note may be offered to any person other than the stockist to whom the goods are invoiced.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Quarter-end scheme eligibility requires a minimum purchase order of 1.5 times the stockist's 3-month average monthly purchase.",
+      "owner": "Sales Ops",
+      "page": 5,
+      "quote": "The minimum order for every quarter-end scheme is 1.5 times the stockist's average monthly purchase of that SKU over the previous three months.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Quarter-end scheme circulars are valid only from the 22nd day of the final month of the quarter to the last day of that month.",
+      "owner": "Sales Ops",
+      "page": 5,
+      "quote": "Each circular is valid from the 22nd of the last month of the quarter until the last day of that month.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "LBE stands for Loss, Breakage and Expiry claims raised by AIOCD trade members.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "LBE claims raised by AIOCD members are settled on the same terms as NE.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "AIOCD stands for All India Organisation of Chemists and Druggists.",
+      "owner": "Policy",
+      "page": 3,
+      "quote": "LBE claims raised by AIOCD members are settled on the same terms as NE.",
+      "verified": true
+    }
+  ],
+  "noise_pages": []
+}

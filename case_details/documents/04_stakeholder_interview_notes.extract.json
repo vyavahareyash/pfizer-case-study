@@ -1,0 +1,318 @@
+{
+  "summary": "First-round stakeholder interviews for Project Sankalp conducted between October 21-23, 2026, capturing views across Finance, Supply Chain, Primary Care Sales, Commercial Finance Claims, Regional Distribution (East), and Demand Planning. Key themes include rising expiry returns (3% of sales), quarterly scheme loading spikes, stale stock allocation ratios, claim processing bottlenecks, and contradictory views on the root causes of ex-factory and channel expiries.",
+  "items": [
+    {
+      "kind": "term",
+      "statement": "Project Sankalp is the name of the commercial excellence trade-channel engagement initiative.",
+      "owner": "Priya Nair",
+      "page": 1,
+      "quote": "Project Sankalp: Stakeholder Interview Notes",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Expiry returns have increased from under 1% of sales to approximately 3%.",
+      "owner": "Rohan Mehta",
+      "page": 1,
+      "quote": "expiry returns at \"about 3% of sales, up from under 1%\", and fill rate falling.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Rohan Mehta believes rising expiry returns combined with falling fill rates represent a core planning failure of being short and long simultaneously.",
+      "owner": "Rohan Mehta",
+      "page": 1,
+      "quote": "\"Those two together are a planning failure. We are short and long at the same time.\"",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Auditors raised the returns provision during the half-year review, forcing an increase in provisions.",
+      "owner": "Rohan Mehta",
+      "page": 1,
+      "quote": "His auditors raised the returns provision at the half-year review.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Rohan Mehta believes a vendor demand-sensing tool claiming 30% better accuracy will pay for itself if even half true.",
+      "owner": "Rohan Mehta",
+      "page": 1,
+      "quote": "\"They say 30% better forecast accuracy in three months. If that is half true, it pays for itself.\"",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Scheme cap exceptions require CFO approval, which is granted based on end-of-quarter sales requests.",
+      "owner": "Rohan Mehta",
+      "page": 1,
+      "quote": "I approve the cap exceptions because I am told the quarter needs them.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Success for the CFO means bringing expiry returns as a percentage of sales back down toward 1%.",
+      "owner": "Rohan Mehta",
+      "page": 1,
+      "quote": "\"One number going down. Expiry returns as a percentage of sales, back towards 1%.\"",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Primary sales on Quantity Scheme (QS) SKUs double in the last 10 days of every quarter and collapse in month one of the following quarter.",
+      "owner": "Kavita Rao",
+      "page": 1,
+      "quote": "The last ten days of every quarter, primary on the QS SKUs doubles.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Kavita Rao believes S&OP should not try to follow end-of-quarter primary scheme sales spikes as they do not reflect real demand.",
+      "owner": "Kavita Rao",
+      "page": 1,
+      "quote": "That is not demand, and my S&OP cannot follow it. I don't think it should.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "C&F allocation shares were set in FY25 and rolled forward to FY26 without proper review due to the team being assigned to the Cipla brand transition.",
+      "owner": "Kavita Rao",
+      "page": 1,
+      "quote": "The FY26 review should have happened in April 2025, but the team was pulled into the Cipla brand transition and it never got done properly.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Direct inter-depot transfers (IDT) between C&Fs are prohibited; stock must be returned to the central distribution center (CDC).",
+      "owner": "Kavita Rao",
+      "page": 2,
+      "quote": "No direct IDT, only return to CDC.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Returning stock from a C&F to the CDC takes two weeks, three approvals, an STO, and e-way bills each way.",
+      "owner": "Kavita Rao",
+      "page": 2,
+      "quote": "In practice it is two weeks, three approvals, an STO, an e-way bill each way, and the CFA that has the stock always says it needs it.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Only two stock returns to CDC were executed across the entire network in the past year.",
+      "owner": "Kavita Rao",
+      "page": 2,
+      "quote": "We did two returns to CDC last year.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Hooghly warehouse moved to a new WMS in February and reports the best KPIs in the network.",
+      "owner": "Kavita Rao",
+      "page": 2,
+      "quote": "They told us it was live in February and it went smoothly.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Kavita Rao believes supply chain needs visibility on where stock will expire before expiry occurs rather than another forecasting tool.",
+      "owner": "Kavita Rao",
+      "page": 2,
+      "quote": "I need to know where the stock is going to expire before it does.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Arjun Sethi believes trade schemes are necessary competitive reactions to prevent stockists from buying competitors' products.",
+      "owner": "Arjun Sethi",
+      "page": 2,
+      "quote": "\"Schemes are not the problem. Stockists ask for them. If I don't run a QS, a competitor does, and my stockist fills his godown with their product.\"",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Schemes were extended to more SKUs and changed to '10 plus 2' starting in Q3 (Dec) 2024 following an annual target increase.",
+      "owner": "Arjun Sethi",
+      "page": 2,
+      "quote": "He confirmed that schemes were extended to more SKUs and moved to \"10 plus 2\" from the December 2024 quarter, when the annual target was raised.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Arjun Sethi believes product expiry is a supply chain issue caused by delivering short-dated stock to Bengal stockists.",
+      "owner": "Arjun Sethi",
+      "page": 2,
+      "quote": "\"Expiry is a supply chain problem. Bengal stockists tell me they receive short-dated stock. Ask Subhajit.\"",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Six new stockists were appointed in UP in November 2025, but sales are being lost due to stockouts at the Lucknow C&F.",
+      "owner": "Arjun Sethi",
+      "page": 2,
+      "quote": "We appointed six new stockists in UP from November last year.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Policy Section 4.5 governs stock norms for scheme eligibility, but RSMs estimate stock levels by asking stockists directly due to lack of secondary data.",
+      "owner": "Arjun Sethi",
+      "page": 2,
+      "quote": "The RSMs ask the stockist.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "A distributor management system (DMS) pilot in 2023 was abandoned because stockists refused to upload data.",
+      "owner": "Arjun Sethi",
+      "page": 2,
+      "quote": "He mentioned a distributor management system pilot in 2023 that was stopped because stockists did not upload data.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Commercial finance uses a team of two executives to manually consolidate monthly C&F spreadsheets to settle all channel claims.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "Her team of two settles every claim in the portfolio.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Finance processes 4,000 claim lines per year without capacity to verify individual claims against historical billing.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "Four thousand lines a year, two people, plus month-end close.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Company policy stipulates a 30-day turnaround for credit note generation, but actual average processing time is around 45 days.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "She said the average time to credit note \"is probably around 45 days\", against the 30 days in the policy.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Duplicate claims for the exact same batch from the same stockist have been submitted and received multiple times.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "She has seen the same batch claimed twice by the same stockist \"more than once\" but could not say how often.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Under claims policy v4.2, claims lacking invoice references are posted to stockist ledgers upon email approval from the Area Manager.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "Since the v4.2 change, claims without an invoice reference are accepted on the stockist's ledger with Area Manager approval.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Are Area Managers verifying underlying supporting documents before approving invoice-less claims via generic emails?",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "The approvals come in as an email that says 'approved'.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Free goods under trade schemes have exceeded the policy cap of 3% during most quarters since late 2024 via CFO exceptions.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "On the scheme cap: free goods were \"above 3% most quarters since late 2024\".",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Neha Bansal believes transit breakage claims in Odisha and Assam stem from poor transporter performance.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "She thinks breakage claims are a transporter problem in Odisha and Assam.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Demand in Bengal dropped significantly after two major hospital accounts in Kolkata switched suppliers around October 2025.",
+      "owner": "Subhajit Banerjee",
+      "page": 3,
+      "quote": "Two large hospital pharmacies in Kolkata moved to another supplier and demand in Bengal has fallen since about October last year.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "CDC continues sending baseline allocation stock to the East despite Hooghly warehouse being full and taking three extra pallet positions in June.",
+      "owner": "Subhajit Banerjee",
+      "page": 3,
+      "quote": "The CDC keeps sending us our allocation.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Subhajit Banerjee reports receiving very few short-dated stock complaints (~1 per month), contradicting Arjun Sethi's assertion of widespread short-dated dispatch to Bengal.",
+      "owner": "Subhajit Banerjee",
+      "page": 3,
+      "quote": "He has had \"a few\" complaints from stockists about short-dated stock, \"but very few, maybe one a month\".",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Why does National Sales claim Bengal receives short-dated stock from SC while the Regional Distribution Manager reports only one complaint a month?",
+      "owner": "Priya Nair",
+      "page": 3,
+      "quote": "He has had \"a few\" complaints from stockists about short-dated stock, \"but very few, maybe one a month\".",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Road freight to Odisha and Assam takes 5-6 days and North East movement passes through the Siliguri corridor, driving high breakage and damage claims.",
+      "owner": "Subhajit Banerjee",
+      "page": 3,
+      "quote": "Odisha and Assam take five or six days by road, and the North East goes through the Siliguri corridor.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "BED claims refers to trade claims submitted for Breakage, Expiry, and Damage.",
+      "owner": "Subhajit Banerjee",
+      "page": 3,
+      "quote": "BED claims come from there.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Demand forecasting is generated exclusively at national SKU level without measuring forecast accuracy per individual C&F.",
+      "owner": "Vaishali Kapoor",
+      "page": 3,
+      "quote": "\"I do not measure accuracy by C&F. The forecast is national. The allocation sheet splits it.\"",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Sales provides scheme volume overlays to Demand Planning about two weeks before quarter end as a single national figure per SKU.",
+      "owner": "Vaishali Kapoor",
+      "page": 3,
+      "quote": "The scheme volume overlay comes from Sales \"about two weeks before quarter end, as a single number per SKU\".",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Are regional allocation percentages completely out of sync with actual regional demand shifts due to un-updated FY25 historical baseline percentages?",
+      "owner": "Priya Nair",
+      "page": 1,
+      "quote": "The FY26 review should have happened in April 2025, but the team was pulled into the Cipla brand transition and it never got done properly.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "QS SKUs refers to Quantity Scheme Stock Keeping Units eligible for promotional free-goods volume deals.",
+      "owner": "Kavita Rao",
+      "page": 1,
+      "quote": "The last ten days of every quarter, primary on the QS SKUs doubles.",
+      "verified": true
+    }
+  ],
+  "noise_pages": []
+}

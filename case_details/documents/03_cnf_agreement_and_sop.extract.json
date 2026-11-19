@@ -1,0 +1,286 @@
+{
+  "summary": "This document sets out standard terms, operating procedures (Schedule 2), and service levels (Schedule 4) for Pfizer Limited's Carrying and Forwarding (C&F) Agents in the General Medicines network, along with Q1 FY27 performance scorecard results.",
+  "items": [
+    {
+      "kind": "rule",
+      "statement": "The C&F agreement runs for three years and renews for one-year periods unless 90 days' notice of non-renewal is given.",
+      "owner": "Company / Agent",
+      "page": 1,
+      "quote": "This Agreement runs for three years from the effective date and renews for further periods of one year unless either party gives 90 days' notice.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "The Company may terminate the agreement on 30 days' notice for an unremedied material breach, including failing Schedule 4 service levels for two consecutive quarters.",
+      "owner": "Company",
+      "page": 1,
+      "quote": "The Company may terminate on 30 days' notice for a material breach that is not remedied within that period, including a breach of Clause 6.3 or of the service levels in Schedule 4 for two consecutive quarters.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "The Agent must hold drug licences in Forms 20B and 21B and maintain records under Rule 65 of the Drugs Rules, 1945.",
+      "owner": "Agent",
+      "page": 1,
+      "quote": "The Agent shall hold, at its own cost, valid wholesale drug licences in Forms 20B and 21B for the premises, a GST registration as an additional place of business of the Company where required, a trade licence, and every other licence required by law, and shall maintain records under Rule 65 of the Drugs Rules, 1945.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Premises storage must be maintained below 25 or 30 degrees Celsius as labelled, with temperature mapping repeated annually and records kept for five years.",
+      "owner": "Agent",
+      "page": 1,
+      "quote": "The premises shall have controlled ambient storage below 25 or below 30 degrees Celsius, as labelled, temperature mapping repeated annually and after any layout change, calibrated data loggers with MKT reporting, records kept for five years, pest control, fire NOC and security, all meeting the Company's warehouse standard WS-02 and CDSCO GDP guidance.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "The Agent must provide at least 30 days' written notice before making any changes or upgrades to its WMS.",
+      "owner": "Agent",
+      "page": 2,
+      "quote": "The Agent shall give the Company at least 30 days' written notice before any change to its WMS, including an upgrade, a migration to a new system or a change to picking rules.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "The Company pays the Agent a fixed fee of INR 45 for each claim line processed.",
+      "owner": "Company",
+      "page": 2,
+      "quote": "The Company pays the Agent a monthly fee made up of a handling fee as a percentage of the value dispatched, a fixed storage fee per pallet position, and a fee of INR 45 for each claim line processed.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Physical stock and WMS stock must agree with SAP ERP at batch level, and discrepancies must be reported within one working day.",
+      "owner": "Agent",
+      "page": 2,
+      "quote": "The Agent shall keep physical stock and WMS stock in agreement with the Company's ERP stock at batch level, and shall report any difference within one working day.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Orders must be picked strictly on a FEFO basis at batch level unless instructed otherwise in writing.",
+      "owner": "Agent",
+      "page": 2,
+      "quote": "The Agent shall pick every order on a first-expiry, first-out (FEFO) basis at batch level, unless the Company instructs otherwise in writing for a specific batch.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Agent must insure products for full value at PTS with the Company as loss payee.",
+      "owner": "Agent",
+      "page": 2,
+      "quote": "The Agent shall insure the products in its custody against fire, theft, flood and other usual risks for their full value at PTS, with the Company named as loss payee.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "The Company may inspect premises and records on 48 hours' notice, with stock counts conducted at least quarterly.",
+      "owner": "Company",
+      "page": 2,
+      "quote": "The Company or its auditors may inspect the premises, systems and records at any time on 48 hours' notice.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "GRN in WMS and goods receipt in SAP must be posted within 24 hours of stock arrival.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "Post the GRN in the WMS and the goods receipt against the STO in SAP within 24 hours of arrival.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Pallets in reserve locations must contain only a single batch and no mixed batches.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "Directed putaway by batch. One batch per pallet; no mixed-batch pallets in reserve locations.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Agent stock is topped up to two months of allocated volume, and single shipments cannot exceed 1.2 months of allocated volume.",
+      "owner": "Demand Planning",
+      "page": 3,
+      "quote": "The Agent's stock is topped up to two months of its allocated volume, and one shipment does not exceed 1.2 months of allocated volume.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Sales orders are released as outbound delivery documents in two waves per day.",
+      "owner": "Company",
+      "page": 3,
+      "quote": "Sales orders cleared of credit block are released as outbound deliveries in two waves a day.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Stock with less than 60 days of remaining shelf life to expiry is blocked and must not be picked.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "Stock with less than 60 days to expiry is blocked and must not be picked.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Dispatches must occur within 24 hours of the delivery document being generated.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "Dispatch within 24 hours of the delivery document, against LR and e-way bill.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Proof of delivery (POD) must be uploaded within 7 days.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "POD to be uploaded within 7 days.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Partial order lines are invoiced for available stock and the balance is cancelled without maintaining back orders.",
+      "owner": "Company / Agent",
+      "page": 3,
+      "quote": "If the stock on hand cannot fill an order line in full, the line is invoiced for the quantity available and the balance is cancelled.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Direct transfers between agents are prohibited; stock returns to CDC require RDM request and Head of Supply Chain approval.",
+      "owner": "Head of Supply Chain",
+      "page": 3,
+      "quote": "The request needs the approval of the Head of Supply Chain.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Inter-location stock returns take 10 to 14 days to be received and processed at the CDC.",
+      "owner": "Supply Chain",
+      "page": 3,
+      "quote": "A typical return takes 10 to 14 days to be received and made available at the CDC.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Claims must be logged using the standard format CLM-yymm-nnnnn upon receipt.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "Log every claim in the claims register when it arrives, with a claim number in the format CLM-yymm-nnnnn.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Physical verification of trade claims must be completed within 10 working days.",
+      "owner": "Agent",
+      "page": 3,
+      "quote": "Carry out a physical verification within 10 working days and record the result in the remarks column.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Expired and claimed stock must be destroyed monthly via SPCB-authorised incineration vendors in the presence of Company and Agent representatives.",
+      "owner": "Agent / Company",
+      "page": 4,
+      "quote": "Expired and claimed stock is destroyed once a month through an SPCB-authorised incineration vendor, in the presence of a representative of the Agent and a representative of the Company.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "SOP records must be maintained for 5 years or 1 year past expiry of the last batch concerned, whichever is later.",
+      "owner": "Agent",
+      "page": 4,
+      "quote": "All records under this Schedule are kept for five years, or for one year after the expiry of the last batch concerned if that is later.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Dispatch on time target is 98%, with a penalty of 2% of monthly handling fee if missed.",
+      "owner": "Company",
+      "page": 4,
+      "quote": "Dispatch on time Delivery documents dispatched within 24 hours 98% 2% of the handling fee for the month",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Stock accuracy target is 99.5%, with missing stock differences charged to the Agent at PTS.",
+      "owner": "Company",
+      "page": 4,
+      "quote": "Stock accuracy Packs matching ERP at batch level in the quarterly count 99.5% Stock difference charged at PTS",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "FEFO compliance target is 100%, requiring a root cause investigation report within 7 days if breached.",
+      "owner": "Company",
+      "page": 4,
+      "quote": "FEFO compliance Picks matching the WMS proposal, no unlogged overrides 100% Root cause report within 7 days",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Claim verification on time target is 95%, carrying a 1% handling fee penalty if missed.",
+      "owner": "Company",
+      "page": 4,
+      "quote": "Claim verification Claims verified within 10 working days of receipt 95% 1% of the handling fee",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Unreported temperature excursions must be zero hours.",
+      "owner": "Company",
+      "page": 4,
+      "quote": "Temperature excursions Hours outside the storage condition 0 unreported Investigation report",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Gurugram agent attributes claim verification SLA drop (91%) to high claim volumes post March scheme.",
+      "owner": "CF-N01 Gurugram",
+      "page": 4,
+      "quote": "CF-N01 Gurugram 98.6% 99.7% Yes 91% Claim volumes high after the March scheme",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Lucknow agent experienced frequent short supply against orders and requested higher stock allocation.",
+      "owner": "CF-N02 Lucknow",
+      "page": 4,
+      "quote": "CF-N02 Lucknow 97.9% 99.6% Yes 94% Frequent short supply against orders; requested higher allocation in May",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Kolkata agent experienced low claim verification performance (82%) while stabilizing a new WMS and managing near-capacity storage.",
+      "owner": "CF-E01 Kolkata",
+      "page": 4,
+      "quote": "CF-E01 Kolkata 98.9% 99.8% Yes 82% New WMS stabilised; storage near capacity, three extra pallet positions taken in June",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Chennai agent attributes dispatch on time issues and claim SLA drop to monsoon disruption.",
+      "owner": "CF-S01 Chennai",
+      "page": 4,
+      "quote": "CF-S01 Chennai 98.2% 99.5% Yes 89% Monsoon disruption to two dispatches",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Why did all six C&F agents miss the 95% claim verification SLA target in Q1 FY27, and will penalties be applied?",
+      "owner": "Unassigned",
+      "page": 4,
+      "quote": "Claim verification Claims verified within 10 working days of receipt 95% 1% of the handling fee",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "PTS stands for Price to Stockist, used as the billing basis for stock loss liability.",
+      "owner": "Unassigned",
+      "page": 2,
+      "quote": "The Agent shall insure the products in its custody against fire, theft, flood and other usual risks for their full value at PTS, with the Company named as loss payee.",
+      "verified": true
+    }
+  ],
+  "noise_pages": []
+}

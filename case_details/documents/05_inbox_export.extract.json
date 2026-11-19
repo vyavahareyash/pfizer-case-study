@@ -1,0 +1,326 @@
+{
+  "summary": "This document contains internal commercial operations emails and trade channel communications from August to October 2026. It highlights operational issues across stockists and C&F locations, including supply shortages, capacity constraints, short expiry stock deliveries, delayed/duplicate claim processing, scheme cap policy breaches, and transit delays.",
+  "items": [
+    {
+      "kind": "belief",
+      "statement": "Annapurna Pharma Distributors received Ondansetron 4 ODT (PFL1404) batch E2540483 with only 10 months shelf life remaining on invoice INV/E01/2606/076199.",
+      "owner": "Annapurna Pharma Distributors, Durgapur (STK0061)",
+      "page": 1,
+      "quote": "Dear Team, in invoice INV/E01/2606/076199 dated 21 June we received Ondansetron 4 ODT (PFL1404) in two batches.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Company policy requires supplying stock with at least 60% shelf life remaining.",
+      "owner": "Annapurna Pharma Distributors, Durgapur (STK0061)",
+      "page": 1,
+      "quote": "As per your policy you should send at least 60% shelf life.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Why are old and new stock batches delivered together in a single order invoice?",
+      "owner": "Annapurna Pharma Distributors, Durgapur (STK0061)",
+      "page": 1,
+      "quote": "Why are you sending old and new stock in one order?",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Om Pharma Distributors placed orders for PFL1002, PFL1001, and PFL1101 in July that were cancelled due to stock unavailability at Lucknow C&F.",
+      "owner": "Om Pharma Distributors, Varanasi (STK0151)",
+      "page": 1,
+      "quote": "Sir, we have placed orders for Amoxicillin Clav 625 (PFL1002), Azithromycin 500 (PFL1001) and B-complex (PFL1101) on 14 July and 27 July.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Om Pharma Distributors asks when product supply will resume before they switch to buying competitor products.",
+      "owner": "Om Pharma Distributors, Varanasi (STK0151)",
+      "page": 1,
+      "quote": "Please tell us when supply will come or we will have to buy other company products.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Hooghly Carrying and Forwarding (CF-E01) reached 96% of pallet position capacity after receiving 41 pallets from CDC in July.",
+      "owner": "Pradip Ghosh, Hooghly Carrying and Forwarding (CF-E01)",
+      "page": 2,
+      "quote": "Dear Subhajit da, we are at 96% of pallet positions. The July stock transfer from CDC added 41 pallets.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Outward movement on cardio and gastro product lines is slow at Hooghly C&F.",
+      "owner": "Pradip Ghosh, Hooghly Carrying and Forwarding (CF-E01)",
+      "page": 2,
+      "quote": "Outward movement on cardio and gastro lines is slow.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Subhajit Banerjee asks whether Kolkata allocation can be reduced due to declining Bengal offtake.",
+      "owner": "Subhajit Banerjee",
+      "page": 2,
+      "quote": "Vaishali, please see below. Can we reduce Kolkata allocation? Bengal offtake is down.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Claim CLM-2605-04488 from STK0025 for PFL1401 batch F2440122 (272 packs) was credited twice.",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "Mr Malhotra, while closing July I noticed claim CLM-2605-04488 from STK0025 for PFL1401, batch F2440122, 272 packs.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "The stockist resubmitted claim CLM-2605-04488 because they claimed the first credit note was not received.",
+      "owner": "R. Malhotra, Arvind Pharma Logistics (CF-N01)",
+      "page": 2,
+      "quote": "Madam, the party informed us the first credit note was not received, so they resubmitted.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "How should the finance team recover duplicate credit granted to stockist STK0025?",
+      "owner": "Neha Bansal",
+      "page": 2,
+      "quote": "If so we need to recover the second credit.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Ganesh Pharma Traders is resending an expiry claim for PFL1301 batch B2430142 because the credit note is not reflecting in their ledger.",
+      "owner": "Ganesh Pharma Traders, Ludhiana (STK0007)",
+      "page": 3,
+      "quote": "Dear Sir, as discussed on phone with your Area Manager, we are resending our expiry claim for Montelukast Levocetirizine (PFL1301) batch B2430142.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "NPPA WPI price revisions under DPCO 2013 apply from 1 April 2026, but trade stock continues to sell at printed MRP without relabelling.",
+      "owner": "Regulatory Affairs",
+      "page": 3,
+      "quote": "Stock already in trade continues to be sold at the MRP printed on the pack. No relabelling is required under our current advice.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "NPPA stands for National Pharmaceutical Pricing Authority.",
+      "owner": "Regulatory Affairs",
+      "page": 3,
+      "quote": "This is a reminder that NPPA notified the annual WPI change for calendar 2025 under para 16(2) of DPCO 2013, applicable from 1 April 2026.",
+      "verified": true
+    },
+    {
+      "kind": "term",
+      "statement": "DPCO stands for Drug Price Control Order.",
+      "owner": "Regulatory Affairs",
+      "page": 3,
+      "quote": "This is a reminder that NPPA notified the annual WPI change for calendar 2025 under para 16(2) of DPCO 2013, applicable from 1 April 2026.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "City Pharma requests written clarification on whether chemists can sell old MRP packs of Atorvastatin 10 at the new MRP.",
+      "owner": "City Pharma, Nagpur",
+      "page": 3,
+      "quote": "Dear Sir, chemists are asking whether old MRP packs of Atorvastatin 10 can be sold at new MRP. Please clarify in writing.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "September quarter-end circular SC/26/09 specifies Tier A 10 + 2, Tier B 10 + 1, and minimum order 1.5 times average monthly purchase.",
+      "owner": "Sales Operations",
+      "page": 3,
+      "quote": "Same SKUs and terms as June: Tier A 10 + 2, Tier B 10 + 1, minimum order 1.5 times the average monthly purchase, valid 22 to 30 September.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Expected free goods cost for the September circular is about 4.1% of quarter sales.",
+      "owner": "Sales Operations",
+      "page": 3,
+      "quote": "Expected free goods cost about 4.1% of quarter sales on the current plan.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Policy CO-POL-014 caps scheme free goods cost at 3% of quarter sales.",
+      "owner": "Neha Bansal",
+      "page": 3,
+      "quote": "Rohan, the September circular is expected to take free goods to about 4.1% of quarter sales against the 3% cap in CO-POL-014.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Every quarter since December 2024 has exceeded the 3% scheme cap specified in CO-POL-014.",
+      "owner": "Neha Bansal",
+      "page": 3,
+      "quote": "Every quarter since December 2024 has been above the cap.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Neha Bansal asks Rohan Mehta to approve a policy exception for exceeding the Q2 FY27 scheme cap.",
+      "owner": "Neha Bansal",
+      "page": 3,
+      "quote": "Sales has requested an exception. Please confirm if you approve.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Rohan Mehta approves the Q2 FY27 scheme cap exception for the last time and demands an evaluation of expiry impact before December.",
+      "owner": "Rohan Mehta",
+      "page": 4,
+      "quote": "Approved, last time. I want to see the expiry impact before December.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Assam Medical Agencies reported a 7-day transport delay from Kolkata to Guwahati and 4 damaged cartons of antacid suspension.",
+      "owner": "Assam Medical Agencies, Guwahati",
+      "page": 4,
+      "quote": "Material dispatched from Kolkata on 20 August reached Guwahati on 27 August. Four cartons of antacid suspension are damaged.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Area Manager Lucknow HQ approved August claims that lacked required invoice details.",
+      "owner": "Area Manager, Lucknow HQ",
+      "page": 4,
+      "quote": "Approved.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Why are Area Managers approving claims submitted without invoice references?",
+      "owner": "S. Tiwari, Awadh Medisupply (CF-N02)",
+      "page": 4,
+      "quote": "Subject: RE: Claims without invoice, August",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Awadh Medisupply experienced stockouts on 20 out of 36 SKUs at July month-end despite six new stockists ordering weekly.",
+      "owner": "S. Tiwari, Awadh Medisupply (CF-N02)",
+      "page": 4,
+      "quote": "Sir, at July month-end we had zero stock on 20 of 36 SKUs. Six new stockists are ordering every week.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Vaishali Kapoor allocated a manual top-up of 2,000 packs each for PFL1001, PFL1002, and PFL1101 for September.",
+      "owner": "Vaishali Kapoor",
+      "page": 4,
+      "quote": "I have added a manual top-up of 2,000 packs each on PFL1001, PFL1002 and PFL1101 for September.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Planned ERP upgrade scheduled for Saturday 12 Sep requires billing completion before 21:30.",
+      "owner": "IT Service Desk",
+      "page": 4,
+      "quote": "The ERP will be unavailable for a planned upgrade. Please complete billing before 21:30.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Matrix Medicos claim CLM-2607-02627 for Pantoprazole 40 (689 packs, INR 68,004) submitted on 29 July remains uncredited.",
+      "owner": "Matrix Medicos, Vijayawada (STK0143)",
+      "page": 5,
+      "quote": "Our claim CLM-2607-02627 for Pantoprazole 40 (689 packs, INR 68,004) was submitted on 29 July. It is still not credited.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Company policy stipulates claim settlement within 30 days.",
+      "owner": "Matrix Medicos, Vijayawada (STK0143)",
+      "page": 5,
+      "quote": "Your policy says 30 days.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Annual GDP self-inspection of C&F premises requires keeping 12 months of temperature, pest control, and destruction records ready.",
+      "owner": "Quality Assurance",
+      "page": 5,
+      "quote": "The annual self-inspection of C&F premises will be carried out between 2 and 20 November.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "360 claims remain pending across all C&Fs as of September consolidation, with the oldest dating back to May.",
+      "owner": "Commercial Finance, Claims",
+      "page": 5,
+      "quote": "Neha, September register is consolidated. 360 claims are pending across all C&Fs, the oldest from May.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "19% of expiry claims in FY27 H1 lack invoice references, preventing completion of the monthly duplicate check.",
+      "owner": "Commercial Finance, Claims",
+      "page": 5,
+      "quote": "19% of expiry claims this half have no invoice reference. We could not complete the duplicate check this month.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Vendor claims AI demand-sensing software can improve primary care forecast accuracy by up to 30% within 90 days.",
+      "owner": "Account Executive, a demand-sensing software vendor",
+      "page": 5,
+      "quote": "As discussed, our AI demand-sensing platform has delivered up to 30% improvement in forecast accuracy for leading pharma companies within 90 days.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "Ganesh Healthcare reports transit times of 4 to 5 days from Kolkata to Bhubaneswar and requests faster transport during festival season.",
+      "owner": "Ganesh Healthcare, Bhubaneswar (STK0069)",
+      "page": 5,
+      "quote": "Dear Sir, material from Kolkata is taking 4 to 5 days. Kindly arrange faster transport during the festival season.",
+      "verified": true
+    },
+    {
+      "kind": "fact",
+      "statement": "Debbarma Medical Hall holds over half of B-complex batch H2510160 (exp Jan 2027) unsold from December invoice INV/E01/2512/057739.",
+      "owner": "Om Distributors, Guwahati (STK0063)",
+      "page": 6,
+      "quote": "They say more than half is still lying unsold and doctors there are writing other brands. The batch is H2510160, expiry January 2027.",
+      "verified": true
+    },
+    {
+      "kind": "belief",
+      "statement": "A Pfizer salesman advised sub-stockist Debbarma Medical Hall that the company accepts returns on expiry stock.",
+      "owner": "Om Distributors, Guwahati (STK0063)",
+      "page": 6,
+      "quote": "Your salesman had told them the company takes back expiry stock, so now they want to return it to us.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Can Om Distributors submit a near expiry claim on behalf of their sub-stockist when the original invoice is under Om Distributors' name?",
+      "owner": "Om Distributors, Guwahati (STK0063)",
+      "page": 6,
+      "quote": "Kindly confirm if we can raise a near expiry claim for these packs on their behalf when the window opens, as the invoice is in our name.",
+      "verified": true
+    },
+    {
+      "kind": "rule",
+      "statement": "Om Distributors requests excluding B-complex from the December quarter-end scheme offer due to overstocked channels.",
+      "owner": "Om Distributors, Guwahati (STK0063)",
+      "page": 6,
+      "quote": "Also please do not put B-complex in our December offer. Our godown and our parties are full.",
+      "verified": true
+    },
+    {
+      "kind": "question",
+      "statement": "Royal Pharma Traders asks whether to accept a 200-bed hospital order when Lucknow C&F is out of stock on 6 requested items.",
+      "owner": "Royal Pharma Traders, Gorakhpur (STK0152)",
+      "page": 6,
+      "quote": "Lucknow C&F says 6 of the items are out of stock. Please advise whether we should accept this order.",
+      "verified": true
+    }
+  ],
+  "noise_pages": []
+}
