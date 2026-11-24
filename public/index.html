@@ -3,36 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Sankalp pilot</title>
+<title>Claims Desk · Project Sankalp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-  <h1>Project Sankalp pilot</h1>
-  <p class="hint">Claims checker: one claim line in, a recommendation out. A person decides the credit note.</p>
-  <form id="claim" class="grid">
-    <label>Claim date <input name="claim_date" type="date" required></label>
-    <label>Stockist code <input name="stockist_code" required placeholder="STK0025"></label>
-    <label>Batch no. <input name="batch_no" required placeholder="F2440122"></label>
-    <label>Packs claimed <input name="qty" type="number" min="1" required></label>
-    <label>Claim type
-      <select name="claim_type">
-        <option>Near expiry</option><option>Expired</option>
-        <option>Breakage in transit</option><option>Short supply</option>
-      </select>
-    </label>
-    <label>Invoice ref. <input name="invoice_ref" placeholder="blank if none"></label>
-    <label>Expiry as claimed <input name="expiry_claimed" type="date"></label>
-    <label>Claim no. <input name="claim_no" placeholder="blank for a new claim"></label>
-    <button>Check claim</button>
-  </form>
-  <section id="out" hidden>
-    <h2>Recommendation: <span id="verdict"></span></h2><p id="explanation"></p>
-    <h2>Checks</h2>
-    <table><thead><tr><th>Check</th><th>Result</th><th>Reason</th></tr></thead><tbody id="checks"></tbody></table>
-  </section>
-  <p id="status" class="hint"></p>
-</main>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">S</span>
+    <div>
+      <div class="brand-name">Claims Desk</div>
+      <div class="brand-sub">Project Sankalp · expiry &amp; return claims</div>
+    </div>
+  </div>
+  <span id="health" class="pill pill-muted">Checking connection…</span>
+</header>
+
+<div class="layout">
+  <aside class="inbox" aria-label="Claim inbox">
+    <div class="inbox-head">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="inbox" role="tab" aria-selected="true">Inbox</button>
+        <button class="tab" data-mode="paste" role="tab" aria-selected="false">Paste email</button>
+      </div>
+      <input id="filter" class="search" type="search" placeholder="Filter by stockist, batch, subject…" aria-label="Filter inbox">
+    </div>
+    <ul id="inbox-list" class="inbox-list"><li class="muted pad">Loading inbox…</li></ul>
+  </aside>
+
+  <main class="detail" id="detail">
+    <section id="empty" class="empty">
+      <div class="empty-mark" aria-hidden="true">✉</div>
+      <h1>Pick an email to check</h1>
+      <p>Each claim line is read, checked against the data pack under CO-POL-014 §5, and given a recommendation.
+        A person on the claims team makes the decision on the credit note.</p>
+    </section>
+
+    <section id="paste" class="card" hidden>
+      <h2 class="card-title">Paste a claim email</h2>
+      <form id="paste-form" class="paste-grid">
+        <label>Received on <input name="received_date" type="date" required></label>
+        <label>Stockist code <input name="stockist_code" placeholder="e.g. STK0117 (blank if unknown)"></label>
+        <label class="span-2">Subject <input name="subject" placeholder="Expiry claim"></label>
+        <label class="span-2">Email text <textarea name="body" rows="7" required placeholder="Paste the email body here"></textarea></label>
+        <div class="span-2 actions"><button class="btn btn-primary">Check email</button></div>
+      </form>
+    </section>
+
+    <section id="email" class="card" hidden>
+      <div class="email-meta">
+        <div>
+          <div id="email-subject" class="email-subject"></div>
+          <div id="email-from" class="muted small"></div>
+        </div>
+        <button id="run" class="btn btn-primary">Check email</button>
+      </div>
+      <pre id="email-body" class="email-body"></pre>
+    </section>
+
+    <section id="process" class="card" hidden aria-live="polite">
+      <div class="card-title-row">
+        <h2 class="card-title">Process</h2>
+        <span id="process-meta" class="muted small"></span>
+      </div>
+      <ol id="steps" class="steps"></ol>
+    </section>
+
+    <section id="results" aria-live="polite"></section>
+  </main>
+</div>
 <script src="/app.js"></script>
 </body>
 </html>

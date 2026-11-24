@@ -83,7 +83,7 @@ def traced(kind: str):
             if "lines" in out:
                 step["outcome"] = f"{len(out['lines'])} line(s) checked"
             if "status" in out:
-                step["outcome"] = f"{len(out['status'])} found"
+                step["outcome"] = f"{len(out['status'])} looked up"
             for key in ("verdict", "explained_by"):
                 if key in out:
                     step["outcome"] = out[key]
