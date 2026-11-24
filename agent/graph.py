@@ -120,14 +120,11 @@ def _check(result: dict, evidence: list[dict]) -> dict:
 @traced("code")
 def check_stockist(s: State) -> dict:
     st = T.stockist_record(s["claim"]["stockist_code"])
-    ev = [
-        _row(
-            "stockist_master.csv",
-            st["stockist_code"],
-            **{k: st[k] for k in ("stockist_name", "cnf_code", "city", "state")},
-        )
-    ]
-    return _check(R.check_stockist(st), ev if st["found"] else [])
+    if not st["found"]:  # unknown or blank code: nothing to show as evidence
+        return _check(R.check_stockist(st), [])
+    keep = ("stockist_name", "cnf_code", "city", "state")
+    ev = [_row("stockist_master.csv", st["stockist_code"], **{k: st[k] for k in keep})]
+    return _check(R.check_stockist(st), ev)
 
 
 @traced("code")
@@ -236,8 +233,10 @@ EXPLAIN = (
 def _facts(s: State) -> str:
     """What the model sees and the guard checks against: claim, verdict, check reasons (no evidence rows)."""
     checks = [{k: c[k] for k in ("check", "result", "reason")} for c in s["checks"]]
-    return json.dumps(
-        {"claim": s["claim"], "verdict": s["verdict"], "checks": checks}, default=str
+    return json.dumps(  # ensure_ascii=False: "§5.2" must stay "§5.2", not "§5.2", for the guard
+        {"claim": s["claim"], "verdict": s["verdict"], "checks": checks},
+        default=str,
+        ensure_ascii=False,
     )
 
 

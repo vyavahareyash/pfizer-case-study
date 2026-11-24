@@ -1,5 +1,7 @@
 """The claim endpoint runs every check in code; the model only explains. Fakes keep it free."""
 
+from datetime import date
+
 from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 
@@ -179,3 +181,42 @@ def test_number_guard_reads_thousands_separators_but_stays_strict():
     assert not g.numbers_grounded(
         "Blocked from 1 March 2027.", facts
     )  # "1" is not in the facts
+
+
+def test_sender_without_stockist_code_is_checked_not_crashed(monkeypatch):
+    """EML-011: personal email, no mailbox stockist code. Every check runs; the stockist has no evidence."""
+    monkeypatch.setattr(
+        g, "get_llm", lambda: (_ for _ in ()).throw(ValueError("no key"))
+    )
+    out = g.run_claim(
+        {
+            "claim_no": "",
+            "claim_date": date(2026, 10, 12),
+            "stockist_code": "",
+            "batch_no": "L2360245",
+            "qty": 119,
+            "claim_type": "Near expiry",
+            "invoice_ref": "INV/N01/2406/005417",
+            "expiry_claimed": date(2026, 10, 31),
+        }
+    )
+    assert out["verdict"] == "NEEDS A PERSON"
+    stockist = next(c for c in out["checks"] if c["check"] == "stockist")
+    assert stockist["result"] == "DOUBT" and stockist["evidence"] == []
+
+
+def test_guard_sees_policy_clauses_and_rupees_as_written():
+    """json.dumps would escape § as \\u00a7 (hiding the 5 in §5.4 and adding a fake 00); facts must keep it."""
+    state = {
+        "claim": {"batch_no": "X"},
+        "verdict": "NEEDS A PERSON",
+        "checks": [
+            {"check": "invoice", "result": "DOUBT", "reason": "needs approval (§5.4)"}
+        ],
+    }
+    facts = g._facts(state)
+    assert "§5.4" in facts
+    assert g.numbers_grounded("Needs Area Manager approval under §5.4.", facts)
+    assert not g.numbers_grounded(
+        "Rule 00 applies.", facts
+    )  # no fake digits from escapes

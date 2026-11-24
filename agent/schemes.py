@@ -250,7 +250,9 @@ def _facts(item: dict) -> str:
         }
         for ln in item["lines"]
     ]
-    return json.dumps(keep, default=str)
+    return json.dumps(
+        keep, default=str, ensure_ascii=False
+    )  # keep § and ₹ as characters for the guard
 
 
 def template(item: dict) -> str:

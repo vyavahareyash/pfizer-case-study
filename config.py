@@ -39,3 +39,8 @@ SCHEME_FREE_PER_PACK = {
     "A": 2 / 10,
     "B": 1 / 10,
 }  # circular tiers 10+2 and 10+1 (nb02 S-02)
+
+# Run record: list prices per million tokens (input, output), from the architecture note §5. Check the
+# provider's current price before quoting; the run record says so.
+MODEL_PRICE_USD_PER_M = {"openai/gpt-4o-mini": (0.15, 0.60)}
+USD_INR = 88.0  # assumption for showing ₹; not from the data pack

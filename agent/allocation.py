@@ -221,7 +221,9 @@ def _facts(item: dict) -> str:
     keep["checks"] = [
         {k: c[k] for k in ("check", "result", "reason")} for c in item["checks"]
     ]
-    return json.dumps(keep, default=str)
+    return json.dumps(
+        keep, default=str, ensure_ascii=False
+    )  # keep § and ₹ as characters for the guard
 
 
 def template(item: dict) -> str:

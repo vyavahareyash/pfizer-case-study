@@ -9,10 +9,10 @@ from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
-from agent import tools
+from agent import runs, tools
 from agent.allocation import run_allocation
 from agent.data import tables
 from agent.graph import run_claim, run_email
@@ -42,7 +42,7 @@ def health():
 @app.post("/api/claim")
 def claim(body: ClaimIn):
     """Check one claim line: verdict, explanation and each check's result. Works without a model key."""
-    return run_claim(body.model_dump())
+    return _live("claims", {"claim": body.batch_no}, run_claim, body.model_dump())
 
 
 class EmailIn(BaseModel):
@@ -55,7 +55,9 @@ class EmailIn(BaseModel):
 @app.post("/api/email")
 def email(body: EmailIn):
     """Read one claim email and check each claim line, or answer a status query, or hand it to a person."""
-    return run_email(body.model_dump())
+    return _live(
+        "claims", {"email_received": body.received_date}, run_email, body.model_dump()
+    )
 
 
 @app.get("/api/emails")
@@ -88,7 +90,7 @@ class AllocationIn(BaseModel):
 @app.post("/api/allocation")
 def allocation(body: AllocationIn):
     """Part B: allocation review for one snapshot date: moves, SKUs with no source, stranded batches."""
-    return run_allocation(body.as_of)
+    return _live("allocation", {"as_of": body.as_of}, run_allocation, body.as_of)
 
 
 @app.get("/api/schemes/quarters")
@@ -104,7 +106,28 @@ class SchemesIn(BaseModel):
 @app.post("/api/schemes")
 def schemes(body: SchemesIn):
     """Part C: quarter-end scheme review (replay): every scheme order line checked, grouped by stockist."""
-    return run_schemes(body.quarter)
+    return _live("schemes", {"quarter": body.quarter}, run_schemes, body.quarter)
+
+
+def _live(part: str, params: dict, fn, *args) -> dict:
+    """Run now and attach the run record (model, prompt versions, tokens, cost, seconds) to the result."""
+    r = runs.record(part, params, fn, *args)
+    return {**r["result"], "record": r["record"]}
+
+
+@app.get("/api/runs")
+def list_runs():
+    """Every saved scheduled run's record, newest first per part (results not included)."""
+    return runs.list_runs()
+
+
+@app.get("/api/runs/{part}/{run_id}")
+def get_run(part: str, run_id: str = "latest"):
+    """One saved run with its results; run_id 'latest' for the newest. Unknown part or run → 404."""
+    run = runs.load_run(part, run_id)
+    if run is None:
+        return JSONResponse({"error": f"No saved run {part}/{run_id}"}, status_code=404)
+    return run
 
 
 @app.get("/")
