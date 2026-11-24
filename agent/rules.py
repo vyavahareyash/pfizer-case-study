@@ -1,10 +1,12 @@
-"""Claim checks from CO-POL-014 §5 (Doc 02 p.3-4). Plain functions, no data access, no model.
+"""Claim checks from CO-POL-014 §5 (Doc 02 p.3-4) and allocation rules from the C&F agreement (Doc 03).
+Plain functions, no data access, no model.
 
 Each check returns {"check", "result", "reason"} with result PASS, FAIL (rule broken) or DOUBT (the data
 pack cannot settle it, a person must look). decide() turns the six results into one verdict.
 """
 
-from datetime import date
+import math
+from datetime import date, timedelta
 
 import config
 
@@ -201,3 +203,188 @@ def decide(results: list[dict]) -> str:
     if DOUBT in outcomes:
         return NEEDS_PERSON
     return ELIGIBLE
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Part B: allocation. Norms from the C&F agreement (Doc 03 p.3); values in config.py. Plain functions.
+
+MOVE, NO_SOURCE, STRANDED = "PROPOSE MOVE", "NO SOURCE", "RAISE WITH C&F"
+
+
+def months_of_cover(qty: float, outward: float) -> float | None:
+    """Stock ÷ average monthly outward. None when the C&F has no outward for the SKU (cover undefined)."""
+    return round(qty / outward, 2) if outward and outward > 0 else None
+
+
+def is_short(cover: float | None) -> bool:
+    return cover is not None and cover < config.SHORT_COVER_MONTHS
+
+
+def surplus_above_norm(qty: float, outward: float) -> int:
+    """Packs above the 2-month top-up norm; all stock when there is no outward."""
+    return max(0, int(qty - config.TOPUP_MONTHS * (outward or 0)))
+
+
+def gap_to_norm(qty: float, outward: float) -> int:
+    return max(0, math.ceil(config.TOPUP_MONTHS * outward - qty))
+
+
+def shipment_cap(outward: float) -> int:
+    return int(config.SHIPMENT_CAP_MONTHS * outward)
+
+
+def arrives_pickable(expiry: date, as_of: date) -> bool:
+    """After a return through CDC (up to RETURN_LEAD_DAYS) the batch must still be outside the 60-day block."""
+    block = expiry - timedelta(days=config.BLOCK_DAYS_BEFORE_EXPIRY)
+    return block >= as_of + timedelta(days=config.RETURN_LEAD_DAYS)
+
+
+def is_stranded(qtys: list) -> bool:
+    """Same non-zero qty on every one of the last STRANDED_SNAPSHOTS snapshots (nb03 D-04)."""
+    return (
+        len(qtys) == config.STRANDED_SNAPSHOTS
+        and None not in qtys
+        and qtys[0] > 0
+        and len(set(qtys)) == 1
+    )
+
+
+def plan_moves(
+    sku_code: str, pairs: list[dict], batches: list[dict], as_of: date
+) -> list[dict]:
+    """Proposals for one SKU. pairs: per C&F {cnf_code, qty, outward}; batches: on hand {cnf_code, batch_no,
+    expiry_date, qty}. Each short C&F (lowest cover first) is topped up from C&Fs above the norm (largest
+    usable surplus first), oldest pickable batches first, at most 1.2 months per shipment. No direct C&F
+    transfer exists (Doc 04 p.2), so every move is a return to CDC and a fresh allocation."""
+    by_cnf = {p["cnf_code"]: p for p in pairs}
+    usable = {}  # sender → [batch dicts it may still send], oldest first
+    excluded = {}
+    for cnf, p in by_cnf.items():
+        if surplus_above_norm(p["qty"], p["outward"]) <= 0:
+            continue
+        mine = sorted(
+            (b for b in batches if b["cnf_code"] == cnf),
+            key=lambda b: (b["expiry_date"], b["batch_no"]),
+        )
+        usable[cnf] = [
+            dict(b) for b in mine if arrives_pickable(b["expiry_date"], as_of)
+        ]
+        excluded[cnf] = sum(
+            b["qty"] for b in mine if not arrives_pickable(b["expiry_date"], as_of)
+        )
+    left = {
+        cnf: min(
+            surplus_above_norm(by_cnf[cnf]["qty"], by_cnf[cnf]["outward"]),
+            sum(b["qty"] for b in bs),
+        )
+        for cnf, bs in usable.items()
+    }
+
+    out = []
+    receivers = sorted(
+        (p for p in pairs if is_short(months_of_cover(p["qty"], p["outward"]))),
+        key=lambda p: (months_of_cover(p["qty"], p["outward"]), p["cnf_code"]),
+    )
+    for r in receivers:
+        need = min(gap_to_norm(r["qty"], r["outward"]), shipment_cap(r["outward"]))
+        base = {
+            "sku_code": sku_code,
+            "to_cnf": r["cnf_code"],
+            "receiver": {**r, "cover": months_of_cover(r["qty"], r["outward"])},
+            "gap": gap_to_norm(r["qty"], r["outward"]),
+            "cap": shipment_cap(r["outward"]),
+        }
+        sent_any = False
+        for s in sorted(left, key=lambda c: (-left[c], c)):
+            if need <= 0 or left[s] <= 0 or s == r["cnf_code"]:
+                continue
+            packs, picked = min(need, left[s]), []
+            todo = packs
+            for b in usable[s]:
+                take = min(todo, b["qty"])
+                if take > 0:
+                    picked.append(
+                        {
+                            "batch_no": b["batch_no"],
+                            "expiry_date": b["expiry_date"],
+                            "packs": take,
+                        }
+                    )
+                    b["qty"] -= take
+                    todo -= take
+            left[s] -= packs
+            need -= packs
+            sent_any = True
+            sp = by_cnf[s]
+            out.append(
+                {
+                    **base,
+                    "kind": MOVE,
+                    "from_cnf": s,
+                    "packs": packs,
+                    "batches": picked,
+                    "sender": {
+                        **sp,
+                        "cover": months_of_cover(sp["qty"], sp["outward"]),
+                        "surplus": surplus_above_norm(sp["qty"], sp["outward"]),
+                        "excluded_packs": excluded[s],
+                    },
+                }
+            )
+        if not sent_any and need > 0:
+            # Was there surplus elsewhere that a shorter C&F already took?
+            used_up = any(c != r["cnf_code"] for c in usable)
+            out.append({**base, "kind": NO_SOURCE, "surplus_used_up": used_up})
+    return out
+
+
+def move_checks(p: dict) -> list[dict]:
+    """The reasons behind one proposal, in the order a planner would check them."""
+    r = p["receiver"]
+    checks = [
+        _r(
+            "receiver_short",
+            PASS,
+            f"{p['to_cnf']} holds {r['qty']} packs = {r['cover']} months of cover; short is under "
+            f"{config.SHORT_COVER_MONTHS} months (pilot threshold)",
+        )
+    ]
+    if p["kind"] == NO_SOURCE:
+        why = (
+            "the surplus above the norm is already proposed for C&Fs with less cover"
+            if p.get("surplus_used_up")
+            else f"no other C&F holds pickable stock above the {config.TOPUP_MONTHS:g}-month norm (Doc 03 p.3)"
+        )
+        checks.append(_r("source", DOUBT, f"No move: {why}; needs a supply plan"))
+        return checks
+    s = p["sender"]
+    sender_cover = (
+        "no outward" if s["cover"] is None else f"{s['cover']} months of cover"
+    )
+    checks += [
+        _r(
+            "sender_long",
+            PASS,
+            f"{p['from_cnf']} holds {s['qty']} packs = {sender_cover}; {s['surplus']} packs above the "
+            f"{config.TOPUP_MONTHS:g}-month norm (Doc 03 p.3)",
+        ),
+        _r(
+            "pickable_on_arrival",
+            PASS,
+            f"{s['excluded_packs']} packs left out: batches that enter the {config.BLOCK_DAYS_BEFORE_EXPIRY}-day "
+            f"block within the {config.RETURN_LEAD_DAYS}-day return (Doc 03 p.3)",
+        ),
+        _r(
+            "shipment_size",
+            PASS,
+            f"{p['packs']} packs = the smallest of the gap to {config.TOPUP_MONTHS:g} months ({p['gap']}), "
+            f"the {config.SHIPMENT_CAP_MONTHS} month shipment cap ({p['cap']}) and the usable surplus (Doc 03 p.3)",
+        ),
+        _r(
+            "route",
+            PASS,
+            "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply "
+            "Chain approves (Doc 03 p.3)",
+        ),
+    ]
+    return checks

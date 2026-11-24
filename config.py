@@ -12,3 +12,19 @@ TRANSIT_CLAIM_DAYS = (
 NEAR_EXPIRY = "Near expiry"
 EXPIRED = "Expired"
 TRANSIT_TYPES = {"Breakage in transit", "Short supply"}
+
+# Part B, allocation. C&F agreement Doc 03 p.3 unless marked otherwise.
+TOPUP_MONTHS = (
+    2.0  # "The Agent's stock is topped up to two months of its allocated volume"
+)
+SHIPMENT_CAP_MONTHS = (
+    1.2  # "one shipment does not exceed 1.2 months of allocated volume"
+)
+BLOCK_DAYS_BEFORE_EXPIRY = (
+    60  # "Stock with less than 60 days to expiry is blocked and must not be picked"
+)
+RETURN_LEAD_DAYS = 14  # "A typical return takes 10 to 14 days"; upper end so moved stock arrives pickable
+SHORT_COVER_MONTHS = 0.5  # pilot threshold, not policy: below half a month of cover counts as short (nb07)
+STRANDED_SNAPSHOTS = (
+    3  # pilot rule (nb03 D-04): qty unchanged across three monthly snapshots
+)

@@ -12,6 +12,8 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from agent import tools
+from agent.allocation import run_allocation
 from agent.data import tables
 from agent.graph import run_claim, run_email
 
@@ -70,6 +72,22 @@ def emails():
         }
         for r in e.itertuples()
     ]
+
+
+@app.get("/api/allocation/dates")
+def allocation_dates():
+    """Snapshot dates that can be reviewed (monthly from Mar 2026, quarterly before)."""
+    return tools.snapshot_dates()
+
+
+class AllocationIn(BaseModel):
+    as_of: date
+
+
+@app.post("/api/allocation")
+def allocation(body: AllocationIn):
+    """Part B: allocation review for one snapshot date: moves, SKUs with no source, stranded batches."""
+    return run_allocation(body.as_of)
 
 
 @app.get("/")

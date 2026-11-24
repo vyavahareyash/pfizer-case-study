@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_stock(load_stock)
+	find_stranded(find_stranded)
+	measure_fefo(measure_fefo)
+	plan_moves(plan_moves)
+	decide(decide)
+	explain(explain)
+	guard(guard)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> find_stranded;
+	__start__ --> load_stock;
+	__start__ --> measure_fefo;
+	decide --> explain;
+	explain --> guard;
+	find_stranded --> decide;
+	load_stock --> plan_moves;
+	measure_fefo --> decide;
+	plan_moves --> decide;
+	guard --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

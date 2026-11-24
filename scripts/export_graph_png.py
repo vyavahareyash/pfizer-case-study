@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from agent.allocation import allocation_graph
 from agent.graph import email_graph, graph
 
 MODEL_NODES = {"explain", "extract_claim"}  # every other node is plain code
@@ -50,7 +51,11 @@ def to_dot(g) -> str:
 
 
 def main(out_dir: Path = ROOT / "docs"):
-    for name, compiled in {"claims_graph": graph, "email_graph": email_graph}.items():
+    for name, compiled in {
+        "claims_graph": graph,
+        "email_graph": email_graph,
+        "allocation_graph": allocation_graph,
+    }.items():
         g = compiled.get_graph()
         (out_dir / f"{name}.mmd").write_text(g.draw_mermaid())
         png = out_dir / f"{name}.png"

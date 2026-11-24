@@ -169,3 +169,12 @@ def test_inbox_lists_the_30_emails_newest_first():
     inbox = TestClient(app).get("/api/emails").json()
     assert len(inbox) == 30
     assert inbox[0]["received_date"] >= inbox[-1]["received_date"]
+
+
+def test_number_guard_reads_thousands_separators_but_stays_strict():
+    facts = '{"packs": 18002, "date": "2027-03-01"}'
+    assert g.numbers_grounded("Move 18,002 packs by 2027-03-01.", facts)
+    assert not g.numbers_grounded("Move 18,003 packs.", facts)
+    assert not g.numbers_grounded(
+        "Blocked from 1 March 2027.", facts
+    )  # "1" is not in the facts

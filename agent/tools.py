@@ -132,3 +132,111 @@ def claim_status(claim_no: str) -> dict:
         "remarks",
     ]
     return {"found": True, **_plain(hit.iloc[0][cols])}
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Part B: C&F stock (cnf_stock_snapshot.csv). Quantities are summed per batch; outward is per C&F x SKU and
+# repeats on every batch row, so it is taken once (nb03 D-04, nb07 A-03).
+
+
+def snapshot_dates() -> list:
+    return sorted(d.date() for d in tables()["snapshot"].snapshot_date.unique())
+
+
+def cnf_stock(as_of) -> dict:
+    """Stock at every C&F on one snapshot date: per C&F x SKU (qty, outward) and per batch on hand."""
+    snap = tables()["snapshot"]
+    s = snap[snap.snapshot_date == pd.Timestamp(as_of)]
+    if s.empty:
+        return {"found": False, "as_of": as_of}
+    pairs = s.groupby(["cnf_code", "sku_code"], as_index=False).agg(
+        cnf_city=("cnf_city", "first"),
+        qty=("qty_on_hand_packs", "sum"),
+        outward=("avg_monthly_outward_packs", "first"),
+    )
+    on_hand = s[~s.stock_out]
+    batches = (
+        on_hand.groupby(["cnf_code", "batch_no"], as_index=False)
+        .agg(
+            sku_code=("sku_code", "first"),
+            expiry_date=("expiry_date", "first"),
+            qty=("qty_on_hand_packs", "sum"),
+        )
+        .astype({"qty": int})
+    )
+    return {
+        "found": True,
+        "as_of": pd.Timestamp(as_of).date(),
+        "pairs": [_plain(r) for _, r in pairs.astype({"qty": int}).iterrows()],
+        "batches": [_plain(r) for _, r in batches.iterrows()],
+    }
+
+
+def batch_qty_history(as_of, n: int) -> dict:
+    """Qty per (C&F, batch) on the last n snapshot dates up to as_of: {"dates": [...], "rows": [...]}."""
+    dates = [d for d in snapshot_dates() if d <= pd.Timestamp(as_of).date()][-n:]
+    snap = tables()["snapshot"]
+    s = snap[snap.snapshot_date.isin(pd.to_datetime(dates)) & ~snap.stock_out]
+    q = s.pivot_table(
+        index=["cnf_code", "batch_no"],
+        columns="snapshot_date",
+        values="qty_on_hand_packs",
+        aggfunc="sum",
+    )
+    rows = [
+        {"cnf_code": c, "batch_no": b, "qtys": [_num(v) for v in r.tolist()]}
+        for (c, b), r in q.iterrows()
+    ]
+    return {"dates": dates, "rows": rows}
+
+
+def _num(v):
+    return None if pd.isna(v) else int(v)
+
+
+def fefo_breach(as_of) -> dict:
+    """Share of packs each C&F dispatched in the month before as_of while an older batch of the same SKU stayed
+    on hand from the start to the end of the month (nb03 D-03). Needs the previous snapshot."""
+    dates = [d for d in snapshot_dates() if d <= pd.Timestamp(as_of).date()][-2:]
+    if (
+        len(dates) < 2 or (dates[1] - dates[0]).days > 31
+    ):  # before Mar 2026 snapshots are quarterly
+        return {
+            "found": False,
+            "as_of": as_of,
+            "note": "Needs the previous month's snapshot",
+        }
+    start, end = (pd.Timestamp(d) for d in dates)
+    t = tables()
+    snap, sales, batch = t["snapshot"], t["sales"], t["batch"]
+    inv = (
+        snap[snap.snapshot_date.isin([start, end]) & ~snap.stock_out]
+        .groupby(["snapshot_date", "cnf_code", "batch_no"], as_index=False)
+        .agg(sku_code=("sku_code", "first"), expiry=("expiry_date", "first"))
+    )
+    stayed = inv[inv.snapshot_date == start].merge(
+        inv[inv.snapshot_date == end], on=["cnf_code", "batch_no", "sku_code"]
+    )
+    oldest = stayed.groupby(["cnf_code", "sku_code"]).expiry_x.min().rename("oldest")
+    lines = sales[
+        ~sales.not_supplied & (sales.invoice_date > start) & (sales.invoice_date <= end)
+    ].copy()
+    lines["packs"] = lines.invoiced_qty + lines.free_qty
+    lines["expiry"] = lines.batch_no.map(batch.set_index("batch_no").expiry_date)
+    m = lines.join(oldest, on=["cnf_code", "sku_code"])
+    m["breach"] = m.expiry > m.oldest
+    per = m.groupby("cnf_code").apply(
+        lambda d: round(d[d.breach].packs.sum() / d.packs.sum() * 100, 1),
+        include_groups=False,
+    )
+    return {
+        "found": True,
+        "from": start.date(),
+        "to": end.date(),
+        "breach_pct": {k: float(v) for k, v in per.items()},
+    }
+
+
+def pts(sku_code: str) -> float | None:
+    hit = tables()["sku"].set_index("sku_code").pts_inr.get(_code(sku_code))
+    return None if hit is None or pd.isna(hit) else float(hit)
