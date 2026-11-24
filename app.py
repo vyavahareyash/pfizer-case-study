@@ -5,20 +5,28 @@ On Vercel:     the files in public/ are served from the CDN; /api/* reaches this
 """
 
 import os
+from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 
-from agent.graph import run_question
+from agent.graph import run_claim
 
 app = FastAPI(title="Project Sankalp pilot")
 ROOT = Path(__file__).resolve().parent
 
 
-class Ask(BaseModel):
-    question: str
+class ClaimIn(BaseModel):
+    claim_no: str = ""
+    claim_date: date
+    stockist_code: str = Field(min_length=1)
+    batch_no: str = Field(min_length=1)
+    qty: int = Field(gt=0)
+    claim_type: str
+    invoice_ref: str = ""
+    expiry_claimed: date | None = None
 
 
 @app.get("/api/health")
@@ -27,13 +35,10 @@ def health():
     return {"ok": True, "model_key_set": bool(os.getenv("OPENROUTER_API_KEY"))}
 
 
-@app.post("/api/ask")
-def ask(body: Ask):
-    """Run one question through the graph and return the answer and the evidence."""
-    try:
-        return run_question(body.question)
-    except ValueError as err:  # missing key or bad input: say so instead of a bare 500
-        return JSONResponse({"error": str(err)}, status_code=503)
+@app.post("/api/claim")
+def claim(body: ClaimIn):
+    """Check one claim line: verdict, explanation and each check's result. Works without a model key."""
+    return run_claim(body.model_dump())
 
 
 @app.get("/")

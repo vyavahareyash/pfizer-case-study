@@ -7,3 +7,11 @@ form { display: flex; gap: 8px; margin-top: 16px; }
 input { flex: 1; padding: 10px 12px; border: 1px solid #cfd3e2; border-radius: 6px; font-size: 15px; }
 button { padding: 10px 16px; border: 0; border-radius: 6px; background: #020B21; color: #fff; font-size: 15px; cursor: pointer; }
 pre { background: #fff; border: 1px solid #e4e1ee; border-radius: 6px; padding: 12px; white-space: pre-wrap; font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5a6078; }
+select { padding: 10px 12px; border: 1px solid #cfd3e2; border-radius: 6px; font-size: 15px; background: #fff; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e4e1ee; vertical-align: top; }
+tr.fail td:nth-child(2) { color: #b3261e; font-weight: 600; }
+tr.doubt td:nth-child(2) { color: #8a5a00; font-weight: 600; }
+tr.pass td:nth-child(2) { color: #1e7a3c; }

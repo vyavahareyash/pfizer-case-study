@@ -9,14 +9,27 @@
 <body>
 <main>
   <h1>Project Sankalp pilot</h1>
-  <p class="hint">Starter page. Replace it with the screen your user needs.</p>
-  <form id="ask">
-    <input id="q" placeholder="Try: what is the expiry date of batch K2300101?" autocomplete="off">
-    <button>Ask</button>
+  <p class="hint">Claims checker: one claim line in, a recommendation out. A person decides the credit note.</p>
+  <form id="claim" class="grid">
+    <label>Claim date <input name="claim_date" type="date" required></label>
+    <label>Stockist code <input name="stockist_code" required placeholder="STK0025"></label>
+    <label>Batch no. <input name="batch_no" required placeholder="F2440122"></label>
+    <label>Packs claimed <input name="qty" type="number" min="1" required></label>
+    <label>Claim type
+      <select name="claim_type">
+        <option>Near expiry</option><option>Expired</option>
+        <option>Breakage in transit</option><option>Short supply</option>
+      </select>
+    </label>
+    <label>Invoice ref. <input name="invoice_ref" placeholder="blank if none"></label>
+    <label>Expiry as claimed <input name="expiry_claimed" type="date"></label>
+    <label>Claim no. <input name="claim_no" placeholder="blank for a new claim"></label>
+    <button>Check claim</button>
   </form>
   <section id="out" hidden>
-    <h2>Answer</h2><p id="answer"></p>
-    <h2>Evidence from the data</h2><pre id="evidence"></pre>
+    <h2>Recommendation: <span id="verdict"></span></h2><p id="explanation"></p>
+    <h2>Checks</h2>
+    <table><thead><tr><th>Check</th><th>Result</th><th>Reason</th></tr></thead><tbody id="checks"></tbody></table>
   </section>
   <p id="status" class="hint"></p>
 </main>

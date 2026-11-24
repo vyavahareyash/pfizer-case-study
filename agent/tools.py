@@ -5,7 +5,6 @@ used (invoice_no, claim_no) so every number on screen has its evidence.
 """
 
 import pandas as pd
-from langchain_core.tools import tool
 
 from agent.data import tables
 
@@ -126,14 +125,3 @@ def claim_status(claim_no: str) -> dict:
         "remarks",
     ]
     return {"found": True, **_plain(hit.iloc[0][cols])}
-
-
-@tool
-def lookup_batch(batch_no: str) -> dict:
-    """Look up one batch in the batch master. Returns the SKU, product, manufacturing date,
-    expiry date and price to stockist, or found=False if the batch does not exist.
-    Use it whenever a question mentions a batch number."""
-    return batch_record(batch_no)
-
-
-TOOLS = [lookup_batch]
