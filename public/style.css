@@ -60,7 +60,8 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-
 }
 .brand-name { font-weight: 650; font-size: 14.5px; line-height: 1.2; }
 .brand-sub { color: var(--ink-3); font-size: 11.5px; }
-.nav { display: flex; gap: 2px; overflow-x: auto; }
+.nav { display: flex; gap: 2px; overflow-x: auto; min-width: 0; }
+.topbar .pill { flex: none; }
 .nav a {
   padding: 7px 12px; border-radius: 8px; color: var(--ink-2); font-weight: 550; white-space: nowrap;
 }
@@ -182,8 +183,8 @@ label.field { display: grid; gap: 5px; font-size: 12.5px; font-weight: 550; colo
 .check summary { display: grid; grid-template-columns: 14px 170px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 14px; cursor: pointer; list-style: none; }
 .check summary::-webkit-details-marker { display: none; }
 .check summary:hover { background: var(--surface-2); }
-.dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
-.dot.PASS { background: var(--ok); } .dot.DOUBT { background: var(--warn); } .dot.FAIL { background: var(--bad); } .dot.INFO { background: var(--ink-3); }
+.led { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.led.PASS { background: var(--ok); } .led.DOUBT { background: var(--warn); } .led.FAIL { background: var(--bad); } .led.INFO { background: var(--ink-3); }
 .check-name { font-weight: 600; }
 .check-reason { color: var(--ink-2); }
 .check-count { font-size: 12px; color: var(--ink-3); }
@@ -286,6 +287,7 @@ pre.block { margin: 0; padding: 12px 14px; background: var(--surface-2); border:
 }
 @media (max-width: 640px) {
   .topbar { padding: 8px 16px; gap: 10px; flex-wrap: wrap; }
+  .nav { order: 3; flex-basis: 100%; }
   .brand-sub { display: none; }
   .page { padding: 14px 16px 48px; }
   .graphs { grid-template-columns: 1fr; }
@@ -297,3 +299,5 @@ pre.block { margin: 0; padding: 12px 14px; background: var(--surface-2); border:
   .bar-row { grid-template-columns: 90px minmax(0, 1fr) 46px; }
   .hero h1 { font-size: 22px; }
 }
+.item .top > :last-child { flex: none; }
+.lab-table code { white-space: nowrap; }

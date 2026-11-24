@@ -121,6 +121,7 @@ scripts/            graph image export, document extraction, voice-note transcri
 ## Common tasks
 
 ```bash
+uv run --with playwright --with uvicorn --with pytest --with httpx pytest tests/test_ui.py -q  # browser tests in your Chrome: console errors, failed requests, clicks, phone width (UI_SHOTS=dir saves screenshots)
 uv run python scripts/run_batch.py --part all  # the scheduled job: re-make runs/ (about 3 min, about $0.06 with the model)
 uv run python scripts/export_graph_png.py     # redraw docs/*_graph.png after changing the graph (needs: brew install graphviz)
 uv run ruff check . && uv run ruff format .   # lint and format

@@ -162,7 +162,7 @@ const UI = (() => {
       const ev = c.evidence || [];
       return h("details", { class: "check" },
         h("summary", {},
-          h("span", { class: `dot ${c.result}`, title: c.result }),
+          h("span", { class: `led ${c.result}`, title: c.result }),
           h("span", { class: "check-name" }, CHECK[c.check] || label(c.check)),
           h("span", { class: "check-reason" }, c.reason),
           h("span", { class: "check-count" }, ev.length ? `${ev.length} row${ev.length > 1 ? "s" : ""}` : c.result)),
