@@ -130,6 +130,54 @@ def get_run(part: str, run_id: str = "latest"):
     return run
 
 
+@app.get("/api/prompts")
+def prompts():
+    """Every prompt the model sees, with the version stamp the run records carry."""
+    out = {}
+    for spec in runs.PARTS.values():
+        for name, text in spec["prompts"].items():
+            out[name] = {"version": runs._short_hash(text.encode()), "text": text}
+    return out
+
+
+@app.get("/api/system")
+def system():
+    """How it is built, for the landing page: each graph's steps (code or model), data files, check-set score."""
+    from agent.allocation import allocation_graph
+    from agent.graph import email_graph, graph
+    from agent.schemes import scheme_graph
+
+    model_nodes = {"explain", "extract_claim"}
+    graphs = []
+    for name, part, g in [
+        ("email_graph", "A", email_graph),
+        ("claims_graph", "A", graph),
+        ("allocation_graph", "B", allocation_graph),
+        ("scheme_graph", "C", scheme_graph),
+    ]:
+        nodes = [n for n in g.get_graph().nodes if not n.startswith("__")]
+        graphs.append(
+            {
+                "name": name,
+                "part": part,
+                "image": f"/graphs/{name}.png",
+                "nodes": [
+                    {"id": n, "kind": "model" if n in model_nodes else "code"}
+                    for n in nodes
+                ],
+            }
+        )
+    lab = runs.load_run("scenarios")
+    return {
+        "graphs": graphs,
+        "data_files": runs._data_files(runs.PARTS["scenarios"]["data"]),
+        "check_set": lab["result"]["score"] | {"run_id": lab["run_id"]}
+        if lab
+        else None,
+        "runs": runs.list_runs(),
+    }
+
+
 @app.get("/api/scenarios")
 def list_scenarios():
     """The scenario catalog = the check set: input, expected result, why, and who agreed it."""

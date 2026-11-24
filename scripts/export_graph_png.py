@@ -67,7 +67,11 @@ def main(out_dir: Path = ROOT / "docs"):
             text=True,
             check=True,
         )
-        print(f"Wrote {png} and {png.with_suffix('.mmd')}")
+        # The screens show the same pictures; Vercel serves only public/, so copy them there.
+        web = ROOT / "public" / "graphs" / f"{name}.png"
+        web.parent.mkdir(exist_ok=True)
+        web.write_bytes(png.read_bytes())
+        print(f"Wrote {png}, {png.with_suffix('.mmd')} and {web.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

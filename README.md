@@ -15,12 +15,24 @@ You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/), and an OpenRout
 ```bash
 uv sync --dev                       # creates .venv from pyproject.toml / uv.lock
 cp .env.example .env                # then set OPENROUTER_API_KEY in .env
-uv run --with pytest --with httpx pytest -q   # 35 tests, no API key or network needed
+uv run --with pytest --with httpx pytest -q   # about 100 tests incl. 31 scenarios, no API key or network needed
 uv run uvicorn app:app --reload
 ```
 
-Open http://127.0.0.1:8000, pick an email in the inbox and press **Check email**.
-A link like http://127.0.0.1:8000/?email=EML-017 opens and checks one email directly.
+Open http://127.0.0.1:8000. Each screen opens instantly on its latest saved run (`runs/`); nothing calls the
+model until you ask for a live run.
+
+| Screen | Who | What they do there |
+|---|---|---|
+| `/` Overview | the panel | Three users, how it is built (graphs, code vs model steps, data files), saved runs, check-set score |
+| `/claims.html` | Neha Bansal, Controller | 07:00 run as a worklist: confirm rejections, needs a person, ready to approve, status queries; **Check one now** for an urgent email |
+| `/allocation.html` | Vaishali Kapoor, Kavita Rao | Monthly review: cover by C&F, FEFO, moves via CDC, short with no source, stranded batches; other dates run live |
+| `/schemes.html` | Arjun Sethi, NSM | Quarter-end replay: cap meter, stockists ranked, each order's verdict; other quarters run live |
+| `/lab.html` | the panel | The agreed check set: filter, run any selection live, expected vs actual for each scenario |
+
+Every recommendation has **Why?**: what the model did (input, output, prompt and its version), what the code
+decided (each check with its clause), the data rows behind it, the guards that ran, and the process trace.
+Approve / Override (reason required) / Escalate are kept in the browser only: the pilot posts nothing to SAP.
 
 **Without an API key** the six checks and the verdict still run (they are plain code). Single claim lines
 (`/api/claim`) get a template explanation instead of a model-written one; emails (`/api/email`) go to
@@ -99,7 +111,7 @@ agent/data.py       loads and cleans the CSVs once (same cleaning as eda/common.
 agent/extract.py    email reading schema, conversions and verification
 agent/graph.py      the two LangGraph graphs and the trace
 agent/llm.py        the only file that knows the model provider (OpenRouter)
-public/             the Claims Desk page: plain HTML, CSS, JS, no build step
+public/             five screens (overview, claims, allocation, schemes, lab): plain HTML, CSS, JS, no build step
 data/               CSVs from the data pack
 eda/                analysis notebooks; findings in case_details/FACT_BOOK.md
 tests/              pytest; the model is faked, no key needed

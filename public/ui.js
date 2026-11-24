@@ -1,0 +1,306 @@
+// Shared by every screen: DOM helper, API, formatting, run bar, process trace, the four-layer "Why?" drawer,
+// and the person's decisions (kept in this browser only: the pilot posts nothing to SAP).
+// Every server value is written with textContent, never innerHTML.
+
+const UI = (() => {
+  const $ = (id) => document.getElementById(id);
+
+  function h(tag, attrs = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const c of children.flat(Infinity)) {
+      if (c == null || c === false) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+
+  async function api(path, body) {
+    const res = await fetch(path, body
+      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
+      : {});
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const d = Array.isArray(data.detail) ? data.detail.map((x) => x.msg).join("; ") : data.detail || data.error;
+      throw new Error(d || `Server returned ${res.status}`);
+    }
+    return data;
+  }
+
+  // ---------- formatting ----------
+  const num = (n) => (n == null ? "–" : Number(n).toLocaleString("en-IN"));
+  function inr(n) {
+    if (n == null) return "–";
+    const a = Math.abs(n);
+    if (a >= 1e7) return `₹${(n / 1e7).toFixed(2)} cr`;
+    if (a >= 1e5) return `₹${(n / 1e5).toFixed(2)} lakh`;
+    return `₹${Math.round(n).toLocaleString("en-IN")}`;
+  }
+  function date(iso) {
+    if (!iso) return "";
+    const d = new Date(String(iso).length === 10 ? iso + "T00:00:00" : iso);
+    return isNaN(d) ? String(iso) : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  }
+  function dateTime(iso) {
+    const d = new Date(iso);
+    return isNaN(d) ? String(iso) : d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  const label = (s) => String(s).replaceAll("_", " ");
+  const TONE = {
+    ELIGIBLE: "ok", "APPROVE TERMS": "ok", "PROPOSE MOVE": "ok", PASS: "ok", STATUS: "info",
+    "NEEDS A PERSON": "warn", "NEEDS CFO APPROVAL": "warn", "NO SOURCE": "warn", DOUBT: "warn", "RAISE WITH C&F": "warn",
+    REJECT: "bad", "HOLD SCHEME TERMS": "bad", FAIL: "bad", INFO: "info",
+  };
+  const tone = (v) => TONE[v] || "info";
+  const verdictPill = (v) => h("span", { class: `pill dot tone-${tone(v)}` }, v);
+  const kindBadge = (k) => h("span", { class: `kind tone-${k === "model" ? "model" : "code"}` }, k);
+
+  // ---------- states ----------
+  const loading = (text) => h("div", { class: "loading" }, h("div", { class: "spinner" }), text || "Loading…");
+  const errorBox = (err) => h("div", { class: "callout bad" }, h("h3", {}, "Something went wrong"),
+    h("p", {}, err.message || String(err)), h("p", { class: "small" }, "Nothing was decided. Try again, or check /api/health."));
+
+  // ---------- health in the top bar ----------
+  function health() {
+    const pill = $("health");
+    if (!pill) return;
+    api("/api/health").then((x) => {
+      pill.className = `pill dot ${x.model_key_set ? "tone-ok" : "tone-warn"}`;
+      pill.textContent = x.model_key_set ? "Model connected" : "Model off · code still runs";
+    }).catch(() => { pill.className = "pill dot tone-bad"; pill.textContent = "Server unreachable"; });
+  }
+
+  // ---------- run bar ----------
+  function runFacts(rec, extra = []) {
+    if (!rec) return [];
+    const c = rec.tokens_and_cost || {};
+    return [
+      ...extra,
+      fact("Generated", dateTime(rec.generated_at)),
+      fact("Model calls", num(rec.model_calls)),
+      fact("Tokens", num((c.input_tokens || 0) + (c.output_tokens || 0))),
+      fact("Cost", c.usd == null ? "–" : `$${c.usd} · ₹${c.inr}`),
+      fact("Time", `${rec.seconds} s`),
+      h("button", { class: "btn small", onclick: () => openRecord(rec) }, "Run record"),
+    ];
+  }
+  const fact = (lbl, value) => h("div", { class: "fact" }, h("b", {}, value), h("span", {}, lbl));
+
+  function openRecord(rec) {
+    const c = rec.tokens_and_cost || {};
+    drawer(`Run record · ${rec.part}`, "What produced this result, and what it cost.", [
+      h("div", { class: "layer" }, h("div", { class: "layer-body" }, h("dl", { class: "kv" },
+        kv("Schedule", rec.schedule), kv("Parameters", JSON.stringify(rec.params)),
+        kv("Generated", dateTime(rec.generated_at)), kv("Seconds", rec.seconds),
+        kv("Model", rec.model), kv("Model calls", rec.model_calls),
+        kv("Tokens in / out", `${num(c.input_tokens)} / ${num(c.output_tokens)}`),
+        kv("Estimated cost", c.usd == null ? "–" : `$${c.usd} (₹${c.inr})`), kv("Price basis", rec.price_basis),
+        kv("Code commit", rec.code_commit)))),
+      h("div", { class: "layer" }, h("div", { class: "layer-head" }, h("h3", {}, "Prompt versions")),
+        h("div", { class: "layer-body" }, h("dl", { class: "kv" },
+          Object.entries(rec.prompts || {}).map(([k, v]) => kv(label(k), h("code", {}, v)))),
+          h("p", { class: "small muted" }, "A version is a fingerprint of the exact prompt text: any change to the prompt changes it."))),
+      h("div", { class: "layer" }, h("div", { class: "layer-head" }, h("h3", {}, "Data files read")),
+        h("div", { class: "layer-body table-wrap" }, table(["File", "Rows", "Fingerprint"],
+          (rec.data_files || []).map((f) => [f.file, num(f.rows), h("code", {}, f.sha256)])))),
+    ]);
+  }
+  const kv = (k, v) => [h("dt", {}, k), h("dd", {}, v)];
+
+  function table(head, rows, opts = {}) {
+    return h("table", {},
+      h("thead", {}, h("tr", {}, head.map((x, i) => h("th", { class: opts.num?.includes(i) ? "num" : null }, x)))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c, i) => h("td", { class: opts.num?.includes(i) ? "num" : null }, c))))));
+  }
+
+  // ---------- process trace ----------
+  const NODE = {
+    extract_claim: "Read email", verify_extraction: "Verify reading", check_lines: "Check lines", lookup_claim: "Look up claim",
+    check_stockist: "Stockist", check_batch: "Batch & expiry", check_window: "Claim window", check_quantity: "Quantity",
+    check_earlier_claims: "Earlier claims", check_invoice: "Invoice", decide: "Decide", explain: "Explain",
+    guard_explanation: "Number guard", guard: "Number guard", load_stock: "Load stock", find_stranded: "Find stranded",
+    measure_fefo: "Measure FEFO", plan_moves: "Plan moves", load_orders: "Load orders", load_primary: "Load primary sales",
+    load_claim_back: "Claim-back history", group: "Group by stockist",
+  };
+  const PARALLEL = new Set(["check_stockist", "check_batch", "check_window", "check_quantity", "check_earlier_claims",
+    "check_invoice", "load_stock", "find_stranded", "measure_fefo", "load_orders", "load_primary", "load_claim_back"]);
+
+  function step(t) {
+    return h("li", { class: `step ${t.kind === "model" ? "model" : ""}` },
+      h("span", { class: "step-name" }, NODE[t.node] || t.node),
+      h("span", { class: "step-meta" }, kindBadge(t.kind), `${t.ms} ms`),
+      t.outcome != null ? h("span", { class: "step-out" }, String(t.outcome)) : null);
+  }
+
+  function trace(steps) {
+    if (!steps || !steps.length) return h("p", { class: "muted small" }, "No trace.");
+    const par = steps.filter((t) => PARALLEL.has(t.node));
+    const rest = steps.filter((t) => !PARALLEL.has(t.node));
+    const parts = [];
+    if (par.length) parts.push(h("li", { class: "step", style: "border-style:dashed;background:transparent" },
+      h("span", { class: "step-meta" }, `In parallel (${par.length})`), h("ul", { class: "steps" }, par.map(step))));
+    rest.forEach((t) => { if (parts.length) parts.push(h("li", { class: "arrow" }, "→")); parts.push(step(t)); });
+    return h("ol", { class: "steps" }, parts);
+  }
+
+  // ---------- checks and evidence ----------
+  const CHECK = {
+    stockist: "Stockist known", batch: "Batch & expiry", window: "Claim window", quantity: "Quantity vs supplied",
+    earlier_claims: "Earlier claims", invoice: "Invoice", receiver_short: "Receiver is short", sender_long: "Sender is long",
+    pickable_on_arrival: "Pickable on arrival", shipment_size: "Shipment size", route: "Route", source: "Source",
+    unmoved: "Unmoved", block_date: "60-day block", fefo: "FEFO at this C&F", min_order: "Minimum order", cap: "3% cap",
+    stockist_stock: "Stockist stock (§4.5)", no_history: "Purchase history", claim_back: "Claim-back history",
+  };
+
+  function checks(list) {
+    return h("div", { class: "checks" }, list.map((c) => {
+      const ev = c.evidence || [];
+      return h("details", { class: "check" },
+        h("summary", {},
+          h("span", { class: `dot ${c.result}`, title: c.result }),
+          h("span", { class: "check-name" }, CHECK[c.check] || label(c.check)),
+          h("span", { class: "check-reason" }, c.reason),
+          h("span", { class: "check-count" }, ev.length ? `${ev.length} row${ev.length > 1 ? "s" : ""}` : c.result)),
+        h("div", { class: "evidence" }, ev.length ? evidence(ev) : h("p", { class: "muted small" }, "No data rows for this check.")));
+    }));
+  }
+
+  function evidence(rows) {
+    return h("div", { class: "table-wrap" }, table(["Source", "Row", "Values used"], rows.map((r) => [
+      r.source, h("code", {}, r.id),
+      Object.entries(r.values || {}).filter(([k, v]) => v !== null && v !== "" && k !== "found")
+        .map(([k, v]) => `${label(k)}: ${v}`).join(" · "),
+    ])));
+  }
+
+  // ---------- the person's decision ----------
+  const STORE = "sankalp.decisions.v1";
+  function loadDecisions() { try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch { return {}; } }
+  function saveDecision(key, d) {
+    const all = loadDecisions();
+    if (d) all[key] = d; else delete all[key];
+    try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* storage blocked: decision lasts this page only */ }
+  }
+  const decision = (key) => loadDecisions()[key];
+
+  // actions: [{id, label, primary?, needsReason?}]
+  function decisionBar(key, who, actions, onChange) {
+    const box = h("div", { class: "actions" });
+    const draw = () => {
+      const d = decision(key);
+      if (d) {
+        box.replaceChildren(
+          h("span", { class: "audit" }, h("b", {}, `✓ ${d.label}`), ` by ${who} · ${dateTime(d.at)}`, d.reason ? ` · reason: ${d.reason}` : ""),
+          h("span", { class: "spacer" }),
+          h("button", { class: "btn small ghost", onclick: () => { saveDecision(key, null); draw(); onChange?.(); } }, "Undo"),
+          h("span", { class: "small muted" }, "Demo: kept in this browser, not sent to SAP"));
+        return;
+      }
+      box.replaceChildren(...actions.map((a) => h("button", {
+        class: `btn ${a.primary ? "primary" : ""}`,
+        onclick: () => a.needsReason ? askReason(a) : commit(a, ""),
+      }, a.label)), h("span", { class: "spacer" }), h("span", { class: "small muted" }, `Decides: ${who}`));
+    };
+    const commit = (a, reason) => { saveDecision(key, { action: a.id, label: a.label, reason, at: new Date().toISOString() }); draw(); onChange?.(); };
+    const askReason = (a) => {
+      const input = h("input", { placeholder: `Reason for "${a.label}" (required)`, "aria-label": "Reason" });
+      const ok = h("button", { class: "btn primary", onclick: () => input.value.trim() ? commit(a, input.value.trim()) : input.focus() }, "Save");
+      box.replaceChildren(h("div", { class: "reason-box" }, input, ok, h("button", { class: "btn", onclick: draw }, "Cancel")));
+      input.focus();
+    };
+    draw();
+    return box;
+  }
+
+  // ---------- drawer ----------
+  function drawer(title, subtitle, body) {
+    closeDrawer();
+    const back = h("div", { class: "drawer-back", id: "drawer-back", onclick: closeDrawer });
+    const panel = h("aside", { class: "drawer", id: "drawer", role: "dialog", "aria-label": title },
+      h("div", { class: "drawer-head" },
+        h("div", { style: "flex:1" }, h("div", { class: "eyebrow" }, "Traceability"), h("h2", {}, title),
+          subtitle ? h("div", { class: "small muted" }, subtitle) : null),
+        h("button", { class: "btn small", onclick: closeDrawer, "aria-label": "Close" }, "Close")),
+      h("div", { class: "drawer-body" }, body));
+    document.body.append(back, panel);
+    document.addEventListener("keydown", escClose);
+  }
+  const escClose = (e) => { if (e.key === "Escape") closeDrawer(); };
+  function closeDrawer() {
+    $("drawer")?.remove(); $("drawer-back")?.remove();
+    document.removeEventListener("keydown", escClose);
+  }
+
+  let promptCache = null;
+  const prompts = () => (promptCache ||= api("/api/prompts").catch(() => ({})));
+
+  function layer(n, cls, title, sub, ...body) {
+    return h("section", { class: `layer ${cls}` },
+      h("div", { class: "layer-head" }, h("span", { class: "layer-num" }, n), h("div", {}, h("h3", {}, title),
+        sub ? h("div", { class: "small muted" }, sub) : null)),
+      h("div", { class: "layer-body" }, body));
+  }
+  const guardRow = (state, text) => h("div", { class: "guard-row" },
+    h("span", { class: `icon ${state}` }, state === "ok" ? "✓" : state === "bad" ? "✕" : "!"), h("span", {}, text));
+
+  // why: {title, subtitle, verdict, model: [{name, prompt, input, output}], explanation, explainedBy,
+  //       checks, evidence (extra rows), guards: [[state, text]], trace, record, decisionsByModel}
+  async function why(w) {
+    const ps = await prompts();
+    const promptBlock = (name) => ps[name] ? h("details", {}, h("summary", { class: "small" }, `Prompt "${label(name)}" · version `, h("code", {}, ps[name].version)),
+      h("pre", { class: "block" }, ps[name].text)) : null;
+    const allEvidence = [...(w.checks || []).flatMap((c) => c.evidence || []), ...(w.evidence || [])];
+    drawer(w.title, w.subtitle, [
+      w.verdict ? h("div", { class: "row" }, h("span", { class: "small muted" }, "Recommendation"), verdictPill(w.verdict),
+        h("span", { class: "small muted" }, `· model decisions: ${w.decisionsByModel || 0}`)) : null,
+      layer(1, "model", "What the model did", "Reads messy text into a fixed form, and explains a result. It decides nothing.",
+        (w.model || []).map((m) => h("div", { class: "stack", style: "gap:6px" },
+          h("div", { class: "row" }, kindBadge("model"), h("b", {}, m.name)), m.input ? h("div", { class: "small muted" }, "Input") : null,
+          m.input ? h("pre", { class: "block" }, m.input) : null, m.output ? h("div", { class: "small muted" }, "Output") : null,
+          m.output ? h("pre", { class: "block" }, m.output) : null, promptBlock(m.prompt))),
+        h("div", { class: "stack", style: "gap:6px" },
+          h("div", { class: "row" }, kindBadge(w.explainedBy === "model" ? "model" : "code"),
+            h("b", {}, w.explainedBy === "model" ? "Explanation written by the model" : "Explanation from the template (code)")),
+          h("p", { class: "explanation", style: "font-size:14px" }, w.explanation || "–"), promptBlock(w.explainPrompt))),
+      layer(2, "code", "What the code decided", "Every rule is plain Python with a test; the policy clause is in each reason.",
+        w.checks?.length ? checks(w.checks) : h("p", { class: "muted" }, "No checks ran.")),
+      layer(3, "data", "The data behind it", `${allEvidence.length} rows from the data pack. Each value on screen comes from one of these.`,
+        allEvidence.length ? evidence(allEvidence) : h("p", { class: "muted" }, "No rows.")),
+      layer(4, "guard", "Guards that ran", "What stops a wrong or invented answer from reaching a person.",
+        (w.guards || []).map(([s, t]) => guardRow(s, t))),
+      h("section", { class: "layer" }, h("div", { class: "layer-head" }, h("h3", {}, "Process"),
+        h("span", { class: "small muted" }, "every step, code or model, with its time")), h("div", { class: "layer-body" }, trace(w.trace))),
+      w.record ? h("button", { class: "btn", onclick: () => openRecord(w.record) }, "Open the run record") : null,
+    ]);
+  }
+
+  function numberGuard(explainedBy, extra = "") {
+    return explainedBy === "model"
+      ? ["ok", `Number guard passed: every number in the model's explanation appears in the check results${extra}.`]
+      : ["warn", "Model text not used: the model was unavailable or its text had a number not in the results, so the template explains."];
+  }
+
+  const PAGES = [
+    ["home", "/", "Overview"], ["claims", "/claims.html", "Claims · Neha"],
+    ["allocation", "/allocation.html", "Allocation · Vaishali & Kavita"], ["schemes", "/schemes.html", "Schemes · Arjun"],
+    ["lab", "/lab.html", "Scenario Lab"],
+  ];
+  function nav(active) {
+    const top = h("header", { class: "topbar" },
+      h("a", { class: "brand", href: "/" }, h("span", { class: "logo", "aria-hidden": "true" }, "S"),
+        h("div", {}, h("div", { class: "brand-name" }, "Project Sankalp"), h("div", { class: "brand-sub" }, "Pfizer GM trade channel pilot"))),
+      h("nav", { class: "nav", "aria-label": "Screens" }, PAGES.map(([id, href, text]) =>
+        h("a", { href, class: id === active ? "active" : null, "aria-current": id === active ? "page" : null }, text))),
+      h("span", { class: "spacer" }), h("span", { id: "health", class: "pill dot" }, "Checking…"));
+    document.body.prepend(top);
+    health();
+  }
+
+  return { $, h, api, num, inr, date, dateTime, label, tone, verdictPill, kindBadge, loading, errorBox, runFacts, fact,
+    openRecord, table, trace, checks, evidence, decision, decisionBar, drawer, closeDrawer, why, guardRow, numberGuard, nav };
+})();

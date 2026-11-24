@@ -220,3 +220,42 @@ def test_guard_sees_policy_clauses_and_rupees_as_written():
     assert not g.numbers_grounded(
         "Rule 00 applies.", facts
     )  # no fake digits from escapes
+
+
+def test_prompts_and_system_overview():
+    c = TestClient(app)
+    p = c.get("/api/prompts").json()
+    assert {
+        "extract_claim",
+        "explain_claim",
+        "explain_allocation",
+        "explain_scheme",
+    } <= set(p)
+    assert all(len(v["version"]) == 12 and v["text"] for v in p.values())
+    s = c.get("/api/system").json()
+    kinds = {n["id"]: n["kind"] for g in s["graphs"] for n in g["nodes"]}
+    assert (
+        kinds["extract_claim"] == "model"
+        and kinds["explain"] == "model"
+        and kinds["decide"] == "code"
+    )
+    assert {g["image"] for g in s["graphs"]} == {
+        "/graphs/email_graph.png",
+        "/graphs/claims_graph.png",
+        "/graphs/allocation_graph.png",
+        "/graphs/scheme_graph.png",
+    }
+
+
+def test_every_screen_is_served():
+    c = TestClient(app)
+    for page in [
+        "/",
+        "/claims.html",
+        "/allocation.html",
+        "/schemes.html",
+        "/lab.html",
+        "/ui.js",
+        "/graphs/email_graph.png",
+    ]:
+        assert c.get(page).status_code == 200, page

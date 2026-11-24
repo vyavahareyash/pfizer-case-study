@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims Desk · Project Sankalp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="page" id="main">
+  <section class="card">
+    <div class="persona">
+      <div class="avatar">NB</div>
+      <div style="flex:1">
+        <h1>Claims Desk</h1>
+        <div class="job">Neha Bansal · Controller, Commercial Finance · and the claims team</div>
+        <div class="decides">Decides the credit note on every expiry, breakage and short-supply claim line (CO-POL-014 §5).</div>
+      </div>
+      <button class="btn" id="now-toggle">Check one now</button>
+    </div>
+  </section>
+  <section class="card runbar" id="runbar"></section>
+  <section class="card" id="now" hidden></section>
+  <section class="tiles" id="tiles"></section>
+  <section class="work">
+    <aside class="card flush list" id="list" aria-label="Worklist"></aside>
+    <div class="stack" id="detail"></div>
+  </section>
+</main>
+<script src="/ui.js"></script>
+<script src="/claims.js"></script>
+</body>
+</html>
