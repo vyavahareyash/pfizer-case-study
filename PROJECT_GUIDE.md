@@ -76,7 +76,7 @@ The core system must be a **LangGraph** graph (`agent/graph.py`). If a formula o
 Current workspace layout and target module responsibilities:
 
 ```
-fizer-case-study/
+pfizer-case-study/
 ├── app.py                     # FastAPI routes only (e.g. POST /api/ask, GET /api/health) — no business logic
 ├── config.py                  # Policy limits, thresholds, and page references
 ├── agent/

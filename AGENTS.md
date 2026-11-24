@@ -1,8 +1,8 @@
 # Instructions for the coding agent
 
 Read this file before every task. Keep it short and keep it true.
-See [PROJECT_GUIDE.md](file:///Users/yash/Documents/FDE/CodeRepo/fizer-case-study/PROJECT_GUIDE.md) for full channel context, accuracy bar, and design constraints.
-See [GLOSSARY.md](file:///Users/yash/Documents/FDE/CodeRepo/fizer-case-study/GLOSSARY.md) for pharma trade, pricing, logistics, and regulatory definitions.
+See [PROJECT_GUIDE.md](file:///Users/yash/Documents/FDE/CodeRepo/pfizer-case-study/PROJECT_GUIDE.md) for full channel context, accuracy bar, and design constraints.
+See [GLOSSARY.md](file:///Users/yash/Documents/FDE/CodeRepo/pfizer-case-study/GLOSSARY.md) for pharma trade, pricing, logistics, and regulatory definitions.
 
 ## What we are building
 <One paragraph: the user, the job they do every week, and what this tool changes for them.>
