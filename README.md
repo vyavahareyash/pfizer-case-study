@@ -54,6 +54,10 @@ All from `data/claim_emails.csv`:
 | `GET /api/emails` | The claim inbox (30 emails), newest first |
 | `POST /api/email` | Read one email, check each line, or answer a status query |
 | `POST /api/claim` | Check one claim line given as fields (no email reading) |
+| `POST /api/allocation` | Part B: allocation review for a snapshot date (`GET /api/allocation/dates`) |
+| `POST /api/schemes` | Part C: quarter-end scheme review replay (`GET /api/schemes/quarters`) |
+| `GET /api/runs` | Records of the saved scheduled runs (model, prompt versions, data, commit, tokens, cost) |
+| `GET /api/runs/{part}/latest` | One saved run with its results (`claims`, `allocation`, `schemes`) |
 
 ```bash
 curl -s -X POST localhost:8000/api/claim -H 'Content-Type: application/json' -d '{
@@ -103,6 +107,7 @@ scripts/            graph image export, document extraction, voice-note transcri
 ## Common tasks
 
 ```bash
+uv run python scripts/run_batch.py --part all  # the scheduled job: re-make runs/ (about 3 min, about $0.06 with the model)
 uv run python scripts/export_graph_png.py     # redraw docs/*_graph.png after changing the graph (needs: brew install graphviz)
 uv run ruff check . && uv run ruff format .   # lint and format
 uv run pre-commit install                     # run ruff + tests on every commit
