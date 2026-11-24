@@ -1,0 +1,35 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	check_stockist(check_stockist)
+	check_batch(check_batch)
+	check_window(check_window)
+	check_quantity(check_quantity)
+	check_earlier_claims(check_earlier_claims)
+	check_invoice(check_invoice)
+	decide(decide)
+	explain(explain)
+	guard_explanation(guard_explanation)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> check_batch;
+	__start__ --> check_earlier_claims;
+	__start__ --> check_invoice;
+	__start__ --> check_quantity;
+	__start__ --> check_stockist;
+	__start__ --> check_window;
+	check_batch --> decide;
+	check_earlier_claims --> decide;
+	check_invoice --> decide;
+	check_quantity --> decide;
+	check_stockist --> decide;
+	check_window --> decide;
+	decide --> explain;
+	explain --> guard_explanation;
+	guard_explanation --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
