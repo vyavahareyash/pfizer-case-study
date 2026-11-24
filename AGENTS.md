@@ -33,9 +33,10 @@ diagram from your architecture note.>
 - Guides: `case_details/guides/`
 
 ## How to run
-pip install -r requirements.txt uvicorn pytest httpx
-pytest -q
-uvicorn app:app --reload
+uv sync --dev
+uv run --with pytest --with httpx pytest -q
+uv run uvicorn app:app --reload
+(Full developer guide: README.md.)
 
 ## Current task
 <Paste the slice you are working on, with what "done" means.>
