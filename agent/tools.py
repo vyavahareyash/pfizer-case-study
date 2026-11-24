@@ -60,11 +60,18 @@ def supplied_packs(stockist_code: str, batch_no: str) -> dict:
         (s.stockist_code == _code(stockist_code)) & (s.batch_no == _code(batch_no))
     ]
     invoiced, free = int(rows.invoiced_qty.sum()), int(rows.free_qty.sum())
+    per_invoice = (
+        rows.groupby(["invoice_no", "invoice_date"], as_index=False)[
+            ["invoiced_qty", "free_qty"]
+        ]
+        .sum()
+        .sort_values("invoice_date")
+    )
     return {
         "invoiced": invoiced,
         "free": free,
         "supplied": invoiced + free,
-        "invoices": sorted(rows.invoice_no.unique()),
+        "invoices": [_plain(r) for _, r in per_invoice.iterrows()],
     }
 
 

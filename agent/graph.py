@@ -7,9 +7,11 @@ Code does every lookup, rule and route. The model only writes the explanation, a
 text away if it holds a number that is not in the check results (architecture note §1).
 """
 
+import functools
 import json
 import operator
 import re
+import time
 from datetime import date
 from typing import Annotated, TypedDict
 
@@ -45,6 +47,7 @@ class State(TypedDict, total=False):
     explanation: str
     explained_by: str  # "model" or "template"
     model_calls: int
+    trace: Annotated[list[dict], operator.add]  # one entry per node run (traced)
 
 
 def _earlier(c: Claim) -> list[dict]:
@@ -57,54 +60,153 @@ def _invoice(c: Claim) -> dict | None:
     return T.invoice_record(c["invoice_ref"]) if c["invoice_ref"] else None
 
 
+def traced(kind: str):
+    """Record each node run in state['trace'] (node, code/model, ms, outcome) so the UI can show the process."""
+
+    def wrap(fn):
+        @functools.wraps(fn)
+        def run(s):
+            t0 = time.perf_counter()
+            out = fn(s)
+            step = {
+                "node": fn.__name__,
+                "kind": kind,
+                "ms": round((time.perf_counter() - t0) * 1000),
+            }
+            if out.get("checks"):
+                step["outcome"] = out["checks"][0]["result"]
+            if out.get("read"):
+                step["outcome"] = out["read"].kind
+            if "problems" in out:
+                n = len(out["problems"])
+                step["outcome"] = f"{n} problem(s)" if n else "ok"
+            if "lines" in out:
+                step["outcome"] = f"{len(out['lines'])} line(s) checked"
+            if "status" in out:
+                step["outcome"] = f"{len(out['status'])} found"
+            for key in ("verdict", "explained_by"):
+                if key in out:
+                    step["outcome"] = out[key]
+            return {**out, "trace": [step]}
+
+        return run
+
+    return wrap
+
+
+def _row(source: str, row_id: str, **values) -> dict:
+    """One evidence row: the file, the row's id in it, and the values the check used."""
+    return {"source": source, "id": row_id, "values": values}
+
+
+def _claims_ev(earlier: list[dict]) -> list[dict]:
+    return [
+        _row(
+            "this email" if c["status"] == "In this email" else "expiry_claims.csv",
+            c["claim_no"],
+            claim_date=c.get("claim_date"),
+            qty_claimed=c["qty_claimed"],
+            status=c["status"],
+            credit_note_no=c.get("credit_note_no"),
+        )
+        for c in earlier
+    ]
+
+
+def _check(result: dict, evidence: list[dict]) -> dict:
+    return {"checks": [{**result, "evidence": evidence}]}
+
+
+@traced("code")
 def check_stockist(s: State) -> dict:
-    return {
-        "checks": [R.check_stockist(T.stockist_record(s["claim"]["stockist_code"]))]
-    }
+    st = T.stockist_record(s["claim"]["stockist_code"])
+    ev = [
+        _row(
+            "stockist_master.csv",
+            st["stockist_code"],
+            **{k: st[k] for k in ("stockist_name", "cnf_code", "city", "state")},
+        )
+    ]
+    return _check(R.check_stockist(st), ev if st["found"] else [])
 
 
+@traced("code")
 def check_batch(s: State) -> dict:
     c = s["claim"]
-    return {
-        "checks": [R.check_batch(T.batch_record(c["batch_no"]), c["expiry_claimed"])]
-    }
+    b = T.batch_record(c["batch_no"])
+    ev = [
+        _row(
+            "batch_master.csv",
+            b["batch_no"],
+            **{
+                k: b.get(k)
+                for k in ("sku_code", "product_description", "mfg_date", "expiry_date")
+            },
+        )
+    ]
+    return _check(R.check_batch(b, c["expiry_claimed"]), ev if b["found"] else [])
 
 
+@traced("code")
 def check_window(s: State) -> dict:
     c = s["claim"]
     b = T.batch_record(c["batch_no"])
     expiry = b["expiry_date"] if b["found"] else c["expiry_claimed"]
     inv = _invoice(c)
     inv_date = inv["invoice_date"] if inv and inv["found"] else None
-    return {
-        "checks": [R.check_window(c["claim_type"], c["claim_date"], expiry, inv_date)]
-    }
+    ev = []
+    if b["found"]:
+        ev.append(_row("batch_master.csv", b["batch_no"], expiry_date=expiry))
+    if inv_date:
+        ev.append(_row("primary_sales.csv", inv["invoice_no"], invoice_date=inv_date))
+    result = R.check_window(c["claim_type"], c["claim_date"], expiry, inv_date)
+    return _check(result, ev)
 
 
+@traced("code")
 def check_quantity(s: State) -> dict:
     c = s["claim"]
     supplied = T.supplied_packs(c["stockist_code"], c["batch_no"])
-    return {"checks": [R.check_quantity(c["qty"], supplied, _earlier(c))]}
+    earlier = _earlier(c)
+    ev = [
+        _row(
+            "primary_sales.csv",
+            r["invoice_no"],
+            invoice_date=r["invoice_date"],
+            invoiced_qty=r["invoiced_qty"],
+            free_qty=r["free_qty"],
+        )
+        for r in supplied["invoices"]
+    ] + _claims_ev(earlier)
+    return _check(R.check_quantity(c["qty"], supplied, earlier), ev)
 
 
+@traced("code")
 def check_earlier_claims(s: State) -> dict:
     c = s["claim"]
-    return {
-        "checks": [
-            R.check_earlier_claims(c["qty"], _earlier(c), c.get("said_resend", False))
-        ]
-    }
+    earlier = _earlier(c)
+    result = R.check_earlier_claims(c["qty"], earlier, c.get("said_resend", False))
+    return _check(result, _claims_ev(earlier))
 
 
+@traced("code")
 def check_invoice(s: State) -> dict:
     c = s["claim"]
-    return {
-        "checks": [
-            R.check_invoice(
-                c["invoice_ref"], _invoice(c), c["stockist_code"], c["batch_no"]
+    inv = _invoice(c)
+    ev = []
+    if inv and inv["found"]:
+        ev.append(
+            _row(
+                "primary_sales.csv",
+                inv["invoice_no"],
+                invoice_date=inv["invoice_date"],
+                stockist_code=inv["stockist_code"],
+                cnf_code=inv["cnf_code"],
+                batches=", ".join(inv["batches"]),
             )
-        ]
-    }
+        )
+    result = R.check_invoice(c["invoice_ref"], inv, c["stockist_code"], c["batch_no"])
+    return _check(result, ev)
 
 
 CHECKS = [
@@ -117,6 +219,7 @@ CHECKS = [
 ]
 
 
+@traced("code")
 def decide(s: State) -> dict:
     return {"verdict": R.decide(s["checks"])}
 
@@ -131,12 +234,14 @@ EXPLAIN = (
 
 
 def _facts(s: State) -> str:
+    """What the model sees and the guard checks against: claim, verdict, check reasons (no evidence rows)."""
+    checks = [{k: c[k] for k in ("check", "result", "reason")} for c in s["checks"]]
     return json.dumps(
-        {"claim": s["claim"], "verdict": s["verdict"], "checks": s["checks"]},
-        default=str,
+        {"claim": s["claim"], "verdict": s["verdict"], "checks": checks}, default=str
     )
 
 
+@traced("model")
 def explain(s: State) -> dict:
     try:
         reply = get_llm().invoke([("system", EXPLAIN), ("human", _facts(s))])
@@ -155,6 +260,7 @@ def template(s: State) -> str:
     return f"{s['verdict']}: " + "; ".join(c["reason"] for c in not_passed) + "."
 
 
+@traced("code")
 def guard_explanation(s: State) -> dict:
     text = s["explanation"]
     if text and numbers_grounded(text, _facts(s)):
@@ -184,6 +290,7 @@ def _claim_result(final: dict) -> dict:
         "explained_by": final["explained_by"],
         "checks": sorted(final["checks"], key=lambda c: order[c["check"]]),
         "model_calls": final["model_calls"],
+        "trace": final["trace"],
     }
 
 
@@ -210,8 +317,10 @@ class EmailState(TypedDict, total=False):
     lines: list[dict]
     status: list[dict]
     model_calls: int
+    trace: Annotated[list[dict], operator.add]  # one entry per node run (traced)
 
 
+@traced("model")
 def extract_claim(s: EmailState) -> dict:
     """The only model call that fills a form code acts on. One retry on invalid output (architecture §4)."""
     e = s["email"]
@@ -241,6 +350,7 @@ def extract_claim(s: EmailState) -> dict:
     }
 
 
+@traced("code")
 def verify_extraction(s: EmailState) -> dict:
     if s["read"] is None:
         return {}
@@ -257,6 +367,7 @@ def route_email(s: EmailState) -> str:
     return "lookup_claim" if s["read"].kind == "status_query" else "check_lines"
 
 
+@traced("code")
 def lookup_claim(s: EmailState) -> dict:
     """Status query: by claim number, or by stockist + batch when the stockist has no number (EML-026)."""
     e, v = s["email"], s["verified"]
@@ -286,6 +397,7 @@ def _claim_type(line: dict, received: date) -> str:
     return config.EXPIRED if expiry and expiry < received else config.NEAR_EXPIRY
 
 
+@traced("code")
 def check_lines(s: EmailState) -> dict:
     e = s["email"]
     said_resend = bool(RESEND.search(e["subject"] + " " + e["body"]))
@@ -356,4 +468,5 @@ def run_email(email: Email) -> dict:
         "lines": final.get("lines", []),
         "status": final.get("status", []),
         "model_calls": final.get("model_calls", 0),
+        "trace": final.get("trace", []),
     }

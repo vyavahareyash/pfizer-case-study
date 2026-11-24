@@ -12,6 +12,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from agent.data import tables
 from agent.graph import run_claim, run_email
 
 app = FastAPI(title="Project Sankalp pilot")
@@ -52,6 +53,23 @@ class EmailIn(BaseModel):
 def email(body: EmailIn):
     """Read one claim email and check each claim line, or answer a status query, or hand it to a person."""
     return run_email(body.model_dump())
+
+
+@app.get("/api/emails")
+def emails():
+    """The claim inbox from the data pack (claim_emails.csv), newest first, for the claims team's screen."""
+    e = tables()["emails"].sort_values(["received_date", "email_id"], ascending=False)
+    return [
+        {
+            "email_id": r.email_id,
+            "received_date": r.received_date.date(),
+            "from_name": r.from_name,
+            "stockist_code": r.stockist_code_by_mailbox_rule,
+            "subject": r.subject,
+            "body": r.body,
+        }
+        for r in e.itertuples()
+    ]
 
 
 @app.get("/")

@@ -151,3 +151,21 @@ def test_email_without_model_key_goes_to_a_person(monkeypatch):
     )
     assert r.json()["outcome"] == "NEEDS A PERSON"
     assert r.json()["model_calls"] == 0
+
+
+def test_claim_result_carries_evidence_rows_and_a_trace(monkeypatch):
+    body = _post(monkeypatch, None)
+    earlier = next(c for c in body["checks"] if c["check"] == "earlier_claims")
+    assert {"source": "expiry_claims.csv", "id": "CLM-2603-01616"}.items() <= earlier[
+        "evidence"
+    ][0].items()
+    nodes = [t["node"] for t in body["trace"]]
+    assert set(nodes[:6]) == {f.__name__ for f in g.CHECKS}  # the six ran first
+    assert nodes[6:] == ["decide", "explain", "guard_explanation"]
+    assert {t["kind"] for t in body["trace"]} == {"code", "model"}
+
+
+def test_inbox_lists_the_30_emails_newest_first():
+    inbox = TestClient(app).get("/api/emails").json()
+    assert len(inbox) == 30
+    assert inbox[0]["received_date"] >= inbox[-1]["received_date"]
