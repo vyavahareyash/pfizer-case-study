@@ -289,3 +289,6 @@ pre.block { margin: 0; padding: 12px 14px; background: var(--surface-2); border-
 }
 .focus table td, .focus table th { white-space: nowrap; }
 .ws-tl, #tl { border-radius: 0 16px 16px 0; }
+.drawer-body > * { min-width: 0; }
+.drawer-body { grid-auto-rows: max-content; }  /* sections keep their height; the body scrolls */
+.drawer .pill { white-space: normal; }

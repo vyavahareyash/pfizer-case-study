@@ -82,9 +82,11 @@ def _open(browser, url, **ctx):
     return page, problems
 
 
-def _shot(page, name):
+def _shot(page, name, full=True):
     if d := os.getenv("UI_SHOTS"):
-        page.screenshot(path=os.path.join(d, f"{name}.png"), full_page=True)
+        page.screenshot(
+            path=os.path.join(d, f"{name}.png"), full_page=full, animations="disabled"
+        )
 
 
 @pytest.mark.parametrize("path", PAGES)
@@ -158,4 +160,163 @@ def test_lab_score_and_live_run(browser, base_url):
     assert row.locator(".status").inner_text() == "PASS"
     row.get_by_role("button", name="Open").click()
     assert page.locator("#drawer .cmp td.ok").count() >= 2  # expected vs actual
+    assert problems == []
+
+
+# ---------- side panels: every drawer, desktop and phone ----------
+LAYERS = [
+    "What the model did",
+    "What the code decided",
+    "The data behind it",
+    "Guards that ran",
+    "Process",
+]
+
+
+def _drawer_ok(page, name, phone=False):
+    """The open drawer has content, fits its width, and closes three ways."""
+    d = page.locator("#drawer")
+    d.wait_for()
+    _shot(page, ("phone_" if phone else "") + "drawer_" + name, full=False)
+    body = d.locator(".drawer-body")
+    assert body.inner_text().strip(), f"{name}: empty drawer"
+    over = body.evaluate("e => e.scrollWidth - e.clientWidth")
+    assert over <= 1, f"{name}: drawer content {over}px wider than the panel"
+    clipped = body.evaluate(
+        "e => [...e.querySelectorAll('.layer')].filter(l => l.scrollHeight > l.clientHeight + 1).length"
+    )
+    assert clipped == 0, f"{name}: {clipped} section(s) cut off inside the panel"
+    return d
+
+
+def _close_all_ways(page):
+    page.get_by_role("button", name="Close").click()
+    assert page.locator("#drawer").count() == 0
+    return page
+
+
+def _open_items(page, group_title):
+    """Click the first worklist item under a sidebar group."""
+    head = page.locator(".group-head", has_text=group_title)
+    head.locator("xpath=following-sibling::ul[1]//button").first.click()
+
+
+@pytest.mark.parametrize("phone", [False, True], ids=["desktop", "phone"])
+@pytest.mark.parametrize(
+    "path,group",
+    [
+        ("/claims.html", "Confirm rejections"),
+        ("/claims.html", "Needs a person"),
+        ("/claims.html", "Ready to approve"),
+        ("/claims.html", "Status queries"),
+        ("/claims.html", "Not a claim"),
+        ("/allocation.html", "Moves to approve"),
+        ("/allocation.html", "Short, nothing to move"),
+        ("/allocation.html", "Stranded batches"),
+        ("/schemes.html", "Hold terms"),
+        ("/schemes.html", "Needs CFO approval"),
+    ],
+)
+def test_full_trace_drawer(browser, base_url, path, group, phone):
+    ctx = (
+        {"viewport": {"width": 390, "height": 844}, "is_mobile": True} if phone else {}
+    )
+    page, problems = _open(browser, base_url + path, **ctx)
+    page.wait_for_selector(".focus")
+    _open_items(page, group)
+    # timeline beside the decision: code and model steps, ends with the person
+    steps = page.locator("#tl .tl-step")
+    assert steps.count() >= 3 and "person" in steps.last.get_attribute("class")
+    page.get_by_role("button", name="Full trace").first.click()
+    name = f"{path.strip('/').split('.')[0]}_{group.split()[0].lower()}"
+    d = _drawer_ok(page, name, phone)
+    heads = d.locator(".layer-head h3").all_inner_texts()
+    for layer in LAYERS:
+        assert layer in heads, f"{name}: missing layer {layer}"
+    assert d.locator(".guard-row").count() >= 1
+    assert (
+        d.locator(".steps .step").count() >= 2
+    )  # process trace drawn (a non-claim email stops after 2)
+    page.keyboard.press("Escape")
+    assert page.locator("#drawer").count() == 0
+    assert problems == []
+
+
+@pytest.mark.parametrize("path", ["/claims.html", "/allocation.html", "/schemes.html"])
+def test_run_record_drawer(browser, base_url, path):
+    page, problems = _open(browser, base_url + path)
+    page.wait_for_selector(".focus")
+    page.locator(".runline").get_by_role("button", name="Run record").click()
+    d = _drawer_ok(page, "record_" + path.strip("/").split(".")[0])
+    text = d.inner_text()
+    for must in ["Model calls", "Code commit", "Prompt versions", "Data files read"]:
+        assert must in text, must
+    assert d.locator("tbody tr").count() >= 4  # data files with fingerprints
+    page.locator("#drawer-back").click(
+        position={"x": 10, "y": 10}
+    )  # click outside closes
+    assert page.locator("#drawer").count() == 0
+    assert problems == []
+
+
+def test_trace_drawer_prompt_and_data_rows(browser, base_url):
+    page, problems = _open(browser, base_url + "/claims.html")
+    page.wait_for_selector(".focus")
+    page.get_by_role("button", name="Full trace").first.click()
+    d = page.locator("#drawer")
+    d.wait_for()
+    d.locator(
+        "summary", has_text="extract claim"
+    ).click()  # the exact prompt and its version
+    assert "copy fields" in d.inner_text().lower()
+    d.locator(".layer.code details.check").first.locator(
+        "summary"
+    ).click()  # evidence of one check
+    assert d.locator(".layer.code .evidence tbody tr").count() >= 1
+    d.get_by_role("button", name="Open the run record").click()  # drawer to drawer
+    assert "Prompt versions" in page.locator("#drawer").inner_text()
+    _close_all_ways(page)
+    assert problems == []
+
+
+def test_overview_record_drawers(browser, base_url):
+    page, problems = _open(browser, base_url + "/")
+    page.wait_for_selector(".user-card .stat")
+    buttons = page.get_by_role("button", name="Record")
+    assert buttons.count() == 4
+    for i in range(4):
+        buttons.nth(i).click()
+        _drawer_ok(page, f"overview_record_{i}")
+        _close_all_ways(page)
+    assert problems == []
+
+
+@pytest.mark.parametrize("phone", [False, True], ids=["desktop", "phone"])
+@pytest.mark.parametrize(
+    "sid", ["A-16", "A-19", "A-28", "F-03", "F-04", "B-01", "B-07", "C-04", "C-07"]
+)
+def test_lab_scenario_drawer(browser, base_url, sid, phone):
+    ctx = (
+        {"viewport": {"width": 390, "height": 844}, "is_mobile": True} if phone else {}
+    )
+    page, problems = _open(browser, base_url + "/lab.html", **ctx)
+    page.wait_for_selector("#score .num")
+    row = page.locator("tr", has=page.locator("code", has_text=sid))
+    row.get_by_role("button", name="Open").click()
+    d = _drawer_ok(page, "lab_" + sid, phone)
+    assert (
+        d.locator(".cmp td.ok").count() >= 1 and d.locator(".cmp td.bad").count() == 0
+    )
+    assert "Why this scenario matters" in d.inner_text()
+    if sid.startswith("F"):
+        assert "Simulated" in d.inner_text()
+    _close_all_ways(page)
+    assert problems == []
+
+
+def test_lab_saved_run_record(browser, base_url):
+    page, problems = _open(browser, base_url + "/lab.html")
+    page.wait_for_selector("#score .num")
+    page.get_by_role("button", name="Saved run record").click()
+    assert "scenarios" in _drawer_ok(page, "lab_record").inner_text()
     assert problems == []
