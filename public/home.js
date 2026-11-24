@@ -32,7 +32,7 @@ const USERS = [
 
 const main = UI.$("main");
 main.append(
-  h("section", { class: "card hero" },
+  h("section", { class: "hero" },
     h("div", { class: "eyebrow" }, "Project Sankalp · Pilot"),
     h("h1", {}, "Three users, one system"),
     h("p", {}, "Weekly action on claims, stock placement and scheme terms, with a person deciding every time. "

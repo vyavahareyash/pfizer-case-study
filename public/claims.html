@@ -12,23 +12,21 @@
 </head>
 <body>
 <main class="page" id="main">
-  <section class="card">
-    <div class="persona">
-      <div class="avatar">NB</div>
-      <div style="flex:1">
-        <h1>Claims Desk</h1>
-        <div class="job">Neha Bansal · Controller, Commercial Finance · and the claims team</div>
-        <div class="decides">Decides the credit note on every expiry, breakage and short-supply claim line (CO-POL-014 §5).</div>
-      </div>
+  <section class="page-head">
+    <div>
+      <h1>Claims Desk</h1>
+      <div class="who">Neha Bansal · Controller, Commercial Finance · decides every credit note (CO-POL-014 §5)</div>
+    </div>
+    <div class="row">
+      <div id="runline"></div>
       <button class="btn" id="now-toggle">Check one now</button>
     </div>
   </section>
-  <section class="card runbar" id="runbar"></section>
   <section class="card" id="now" hidden></section>
-  <section class="tiles" id="tiles"></section>
-  <section class="work">
-    <aside class="card flush list" id="list" aria-label="Worklist"></aside>
-    <div class="stack" id="detail"></div>
+  <section class="ws">
+    <aside class="list" id="list" aria-label="Worklist"></aside>
+    <div id="detail"></div>
+    <div id="tl"></div>
   </section>
 </main>
 <script src="/ui.js"></script>

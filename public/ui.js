@@ -301,6 +301,79 @@ const UI = (() => {
     health();
   }
 
-  return { $, h, api, num, inr, date, dateTime, label, tone, verdictPill, kindBadge, loading, errorBox, runFacts, fact,
-    openRecord, table, trace, checks, evidence, decision, decisionBar, drawer, closeDrawer, why, guardRow, numberGuard, nav };
+  // ---------- focus layout (design A) with the "How we got here" timeline (design C) ----------
+  function runLine(rec, what) {
+    const c = rec?.tokens_and_cost || {};
+    return h("div", { class: "runline" },
+      h("span", {}, what),
+      rec ? h("span", { class: "muted" }, `${dateTime(rec.generated_at)} · ${num(rec.model_calls)} model calls · $${c.usd} · ${rec.seconds} s`) : null,
+      rec ? h("button", { class: "linkbtn", onclick: () => openRecord(rec) }, "Run record") : null);
+  }
+
+  function progress(done, total, title) {
+    const pct = total ? Math.round(done / total * 100) : 0;
+    return h("div", { class: "progress-block" },
+      h("div", { class: "small muted" }, title),
+      h("div", { class: "progress-num" }, `${done} of ${total} decided`),
+      h("div", { class: "progress" }, h("div", { style: `width:${Math.max(pct, 2)}%` })));
+  }
+
+  // The reasons that matter (failed or in doubt) as tiles; passed checks collapse into one line.
+  // keys: checks to show as tiles even when they pass (the facts behind a positive recommendation)
+  function reasons(list, keys = []) {
+    const shown = list.filter((c) => c.result === "FAIL" || c.result === "DOUBT" || keys.includes(c.check));
+    const passed = list.filter((c) => c.result === "PASS" && !keys.includes(c.check));
+    const info = list.filter((c) => c.result === "INFO");
+    return [
+      shown.length ? h("div", { class: "reason-tiles" }, shown.map((c) =>
+        h("div", { class: `reason-tile ${{ FAIL: "bad", DOUBT: "warn" }[c.result] || "info"}` },
+          h("div", { class: "reason-name" }, CHECK[c.check] || label(c.check)), h("div", { class: "reason-text" }, c.reason)))) : null,
+      passed.length ? h("p", { class: "passed-line" }, `${shown.length ? `${passed.length} other checks passed` : `All ${passed.length} checks passed`}: `,
+        passed.map((c) => (CHECK[c.check] || label(c.check)).toLowerCase()).join(" · ")) : null,
+      info.map((c) => h("p", { class: "passed-line" }, `${CHECK[c.check] || label(c.check)}: ${c.reason}`)),
+    ];
+  }
+
+  // focus({eyebrow, verdict, title, sub, explanation, explainedBy, checks, extra, actions, links})
+  function focus(f) {
+    return h("article", { class: `verdict focus ${tone(f.verdict)}` },
+      h("div", { class: "eyebrow-line" }, f.eyebrow),
+      h("div", { class: "row" }, h("span", { class: `verdict-chip ${tone(f.verdict)}` }, f.verdict), f.clause ? h("span", { class: "small muted" }, f.clause) : null),
+      h("h1", { class: "focus-title" }, f.title),
+      f.sub ? h("p", { class: "focus-sub" }, f.sub) : null,
+      f.explanation ? h("p", { class: "focus-expl" }, f.explanation) : null,
+      reasons(f.checks || [], f.keyChecks),
+      f.extra || null,
+      f.actions || null,
+      f.links?.length ? h("div", { class: "focus-links" }, f.links.map(([text, fn]) => h("button", { class: "linkbtn", onclick: fn }, text))) : null);
+  }
+
+  // steps: [{kind: "model"|"code", title, detail}]
+  function timeline(steps, extra) {
+    return h("aside", { class: "timeline card" },
+      h("h2", { class: "timeline-title" }, "How we got here"),
+      h("ol", { class: "tl" }, steps.map((s) => h("li", { class: `tl-step ${s.kind}` },
+        h("span", { class: "tl-dot", "aria-hidden": "true" }),
+        h("div", {}, h("div", { class: "tl-head" }, s.title), s.detail ? h("div", { class: "tl-detail" }, s.detail) : null)))),
+      extra || null,
+      h("div", { class: "tl-legend" }, h("span", { class: "lg model" }, "Model"), h("span", { class: "lg code" }, "Code"), h("span", { class: "lg person" }, "You")));
+  }
+
+  const checkCounts = (list) => {
+    const n = (r) => list.filter((c) => c.result === r).length;
+    return [n("FAIL") && `${n("FAIL")} failed`, n("DOUBT") && `${n("DOUBT")} in doubt`, n("PASS") && `${n("PASS")} passed`].filter(Boolean).join(" · ");
+  };
+  const explainStep = (by) => by === "model"
+    ? { kind: "model", title: "Model wrote the summary", detail: "Every number in it was checked against the results" }
+    : { kind: "code", title: "Summary from the template", detail: "The model was off, or used a number not in the results" };
+
+  function youStep(key, who) {
+    const d = decision(key);
+    return { kind: "person", title: d ? d.label : `${who} decide${who === "You" ? "" : "s"}`,
+      detail: d ? dateTime(d.at) + (d.reason ? ` · ${d.reason}` : "") : "Nothing is posted to SAP" };
+  }
+
+  return { youStep, $, h, api, num, inr, date, dateTime, label, tone, verdictPill, kindBadge, loading, errorBox, runFacts, fact,
+    openRecord, table, trace, checks, evidence, decision, decisionBar, drawer, closeDrawer, why, guardRow, numberGuard, nav,
+    runLine, progress, focus, timeline, checkCounts, explainStep };
 })();

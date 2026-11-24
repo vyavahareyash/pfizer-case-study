@@ -119,7 +119,7 @@ def test_claims_why_drawer_and_decision(browser, base_url):
         .first.inner_text()
         .startswith("Confirm rejections")
     )
-    page.get_by_role("button", name="Why? See the trace").first.click()
+    page.get_by_role("button", name="Full trace").first.click()
     drawer = page.locator("#drawer")
     drawer.wait_for()
     assert (
