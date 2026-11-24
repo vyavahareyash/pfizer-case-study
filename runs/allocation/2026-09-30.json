@@ -1,0 +1,4471 @@
+{
+ "record": {
+  "part": "allocation",
+  "schedule": "monthly: on each new C&F stock snapshot",
+  "params": {
+   "as_of": "2026-09-30"
+  },
+  "generated_at": "2026-11-24T16:10:20+05:30",
+  "seconds": 20.8,
+  "model": "openai/gpt-4o-mini",
+  "model_calls": 71,
+  "tokens_and_cost": {
+   "input_tokens": 26226,
+   "output_tokens": 5031,
+   "usd": 0.00695,
+   "inr": 0.61
+  },
+  "price_basis": "list price in config.py; check the provider's current price",
+  "prompts": {
+   "explain_allocation": "e4d22c90045c"
+  },
+  "data_files": [
+   {
+    "file": "cnf_stock_snapshot.csv",
+    "rows": 5015,
+    "sha256": "fe8fb03a4d5a"
+   },
+   {
+    "file": "primary_sales.csv",
+    "rows": 93809,
+    "sha256": "2cb05449a40a"
+   },
+   {
+    "file": "batch_master.csv",
+    "rows": 663,
+    "sha256": "ebc970b5dcde"
+   },
+   {
+    "file": "sku_master.csv",
+    "rows": 36,
+    "sha256": "ee24a123b275"
+   }
+  ],
+  "code_commit": "4c780bc"
+ },
+ "result": {
+  "as_of": "2026-09-30",
+  "problems": [],
+  "summary": {
+   "national_cover": 1.9,
+   "cover_by_cnf": {
+    "CF-E01": {
+     "cnf_city": "Kolkata",
+     "qty": 565294,
+     "outward": 148744,
+     "cover": 3.8
+    },
+    "CF-N01": {
+     "cnf_city": "Gurugram",
+     "qty": 256037,
+     "outward": 176919,
+     "cover": 1.45
+    },
+    "CF-N02": {
+     "cnf_city": "Lucknow",
+     "qty": 46177,
+     "outward": 194160,
+     "cover": 0.24
+    },
+    "CF-S01": {
+     "cnf_city": "Chennai",
+     "qty": 376156,
+     "outward": 181153,
+     "cover": 2.08
+    },
+    "CF-S02": {
+     "cnf_city": "Hyderabad",
+     "qty": 335820,
+     "outward": 141868,
+     "cover": 2.37
+    },
+    "CF-W01": {
+     "cnf_city": "Bhiwandi",
+     "qty": 355862,
+     "outward": 176427,
+     "cover": 2.02
+    }
+   },
+   "short_pairs": 56,
+   "moves": 23,
+   "packs_to_move": 152189,
+   "value_to_move_inr": 9033264,
+   "no_source": 34,
+   "stranded": 14,
+   "stranded_value_inr": 2256348
+  },
+  "stranded_note": null,
+  "fefo": {
+   "found": true,
+   "from": "2026-08-31",
+   "to": "2026-09-30",
+   "breach_pct": {
+    "CF-E01": 63.2,
+    "CF-N01": 0.0,
+    "CF-N02": 0.0,
+    "CF-S01": 0.0,
+    "CF-S02": 0.0,
+    "CF-W01": 0.0
+   }
+  },
+  "items": [
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1401",
+    "to_cnf": "CF-N02",
+    "title": "Move 18002 packs of PFL1401 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 2244 packs = 0.15 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 40780 packs = 5.58 months of cover; 26154 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "18002 packs = the smallest of the gap to 2 months (27760), the 1.2 month shipment cap (18002) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 18002,
+    "batches": [
+     {
+      "batch_no": "J2540129",
+      "expiry_date": "2027-08-31",
+      "packs": 11217
+     },
+     {
+      "batch_no": "A2640131",
+      "expiry_date": "2027-12-31",
+      "packs": 2450
+     },
+     {
+      "batch_no": "C2640132",
+      "expiry_date": "2028-02-29",
+      "packs": 4335
+     }
+    ],
+    "value_inr": 1776797,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1401",
+      "values": {
+       "qty": 2244,
+       "avg_monthly_outward": 15002
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1401",
+      "values": {
+       "qty": 40780,
+       "avg_monthly_outward": 7313
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|J2540129",
+      "values": {
+       "packs_to_move": 11217,
+       "expiry_date": "2027-08-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|A2640131",
+      "values": {
+       "packs_to_move": 2450,
+       "expiry_date": "2027-12-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|C2640132",
+      "values": {
+       "packs_to_move": 4335,
+       "expiry_date": "2028-02-29"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1401",
+      "values": {
+       "pts_inr": 98.7
+      }
+     }
+    ],
+    "id": "B-001",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 18002 packs of PFL1401 from CF-E01 to CF-N02, as CF-N02 currently holds only 2244 packs, which is below the 0.5 months cover threshold. The planner should approve this stock move, as all checks have passed, ensuring that the transfer aligns with inventory management guidelines.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1102",
+    "to_cnf": "CF-N01",
+    "title": "Move 17276 packs of PFL1102 from CF-E01 to CF-N01",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 36424 packs = 3.8 months of cover; 17276 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "17276 packs = the smallest of the gap to 2 months (36126), the 1.2 month shipment cap (21675) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 17276,
+    "batches": [
+     {
+      "batch_no": "D2610283",
+      "expiry_date": "2028-03-31",
+      "packs": 17276
+     }
+    ],
+    "value_inr": 1542747,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1102",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 18063
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1102",
+      "values": {
+       "qty": 36424,
+       "avg_monthly_outward": 9574
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|D2610283",
+      "values": {
+       "packs_to_move": 17276,
+       "expiry_date": "2028-03-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1102",
+      "values": {
+       "pts_inr": 89.3
+      }
+     }
+    ],
+    "id": "B-002",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 17,276 packs of PFL1102 from CF-E01 to CF-N01, as CF-N01 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N01 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1201",
+    "to_cnf": "CF-N02",
+    "title": "Move 35300 packs of PFL1201 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 101381 packs = 5.57 months of cover; 64947 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "35300 packs = the smallest of the gap to 2 months (58834), the 1.2 month shipment cap (35300) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 35300,
+    "batches": [
+     {
+      "batch_no": "G2520153",
+      "expiry_date": "2028-06-30",
+      "packs": 2949
+     },
+     {
+      "batch_no": "K2520155",
+      "expiry_date": "2028-09-30",
+      "packs": 19852
+     },
+     {
+      "batch_no": "M2520156",
+      "expiry_date": "2028-11-30",
+      "packs": 1761
+     },
+     {
+      "batch_no": "B2620157",
+      "expiry_date": "2029-01-31",
+      "packs": 10738
+     }
+    ],
+    "value_inr": 780130,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1201",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 29417
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1201",
+      "values": {
+       "qty": 101381,
+       "avg_monthly_outward": 18217
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2520153",
+      "values": {
+       "packs_to_move": 2949,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|K2520155",
+      "values": {
+       "packs_to_move": 19852,
+       "expiry_date": "2028-09-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|M2520156",
+      "values": {
+       "packs_to_move": 1761,
+       "expiry_date": "2028-11-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|B2620157",
+      "values": {
+       "packs_to_move": 10738,
+       "expiry_date": "2029-01-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1201",
+      "values": {
+       "pts_inr": 22.1
+      }
+     }
+    ],
+    "id": "B-003",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 35,300 packs of SKU PFL1201 from CF-E01 to CF-N02, as CF-N02 currently holds no packs and is below the pilot threshold for stock cover. The planner should approve this stock move, as all checks have passed, ensuring that the transfer is necessary and compliant with the guidelines.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1104",
+    "to_cnf": "CF-N02",
+    "title": "Move 7251 packs of PFL1104 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 21837 packs = 5.06 months of cover; 13199 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "7251 packs = the smallest of the gap to 2 months (12086), the 1.2 month shipment cap (7251) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 7251,
+    "batches": [
+     {
+      "batch_no": "L2510420",
+      "expiry_date": "2027-10-31",
+      "packs": 5826
+     },
+     {
+      "batch_no": "A2610421",
+      "expiry_date": "2027-12-31",
+      "packs": 1425
+     }
+    ],
+    "value_inr": 751204,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1104",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6043
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1104",
+      "values": {
+       "qty": 21837,
+       "avg_monthly_outward": 4319
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|L2510420",
+      "values": {
+       "packs_to_move": 5826,
+       "expiry_date": "2027-10-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|A2610421",
+      "values": {
+       "packs_to_move": 1425,
+       "expiry_date": "2027-12-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1104",
+      "values": {
+       "pts_inr": 103.6
+      }
+     }
+    ],
+    "id": "B-004",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 7251 packs of PFL1104 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate coverage, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1103",
+    "to_cnf": "CF-S01",
+    "title": "Move 6880 packs of PFL1103 from CF-E01 to CF-S01",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 23628 packs = 3.62 months of cover; 10562 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "6880 packs = the smallest of the gap to 2 months (11468), the 1.2 month shipment cap (6880) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 6880,
+    "batches": [
+     {
+      "batch_no": "B2610304",
+      "expiry_date": "2027-07-31",
+      "packs": 4556
+     },
+     {
+      "batch_no": "D2610305",
+      "expiry_date": "2027-09-30",
+      "packs": 2324
+     }
+    ],
+    "value_inr": 670112,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1103",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 5734
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1103",
+      "values": {
+       "qty": 23628,
+       "avg_monthly_outward": 6533
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|B2610304",
+      "values": {
+       "packs_to_move": 4556,
+       "expiry_date": "2027-07-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|D2610305",
+      "values": {
+       "packs_to_move": 2324,
+       "expiry_date": "2027-09-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1103",
+      "values": {
+       "pts_inr": 97.4
+      }
+     }
+    ],
+    "id": "B-005",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 6880 packs of PFL1103 from CF-E01 to CF-S01, as CF-S01 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-S01 has adequate coverage, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1507",
+    "to_cnf": "CF-N02",
+    "title": "Move 3192 packs of PFL1507 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 1050 packs = 0.39 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 10436 packs = 6.14 months of cover; 7034 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "3192 packs = the smallest of the gap to 2 months (4270), the 1.2 month shipment cap (3192) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 3192,
+    "batches": [
+     {
+      "batch_no": "D2550717",
+      "expiry_date": "2027-03-31",
+      "packs": 2200
+     },
+     {
+      "batch_no": "F2550718",
+      "expiry_date": "2027-05-31",
+      "packs": 523
+     },
+     {
+      "batch_no": "H2550719",
+      "expiry_date": "2027-07-31",
+      "packs": 469
+     }
+    ],
+    "value_inr": 588286,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1507",
+      "values": {
+       "qty": 1050,
+       "avg_monthly_outward": 2660
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1507",
+      "values": {
+       "qty": 10436,
+       "avg_monthly_outward": 1701
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|D2550717",
+      "values": {
+       "packs_to_move": 2200,
+       "expiry_date": "2027-03-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|F2550718",
+      "values": {
+       "packs_to_move": 523,
+       "expiry_date": "2027-05-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2550719",
+      "values": {
+       "packs_to_move": 469,
+       "expiry_date": "2027-07-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1507",
+      "values": {
+       "pts_inr": 184.3
+      }
+     }
+    ],
+    "id": "B-006",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 3192 packs of PFL1507 from CF-E01 to CF-N02, as CF-N02 currently holds only 1050 packs, which is below the 0.5 months cover threshold. The planner should approve this stock move, as all checks have passed, ensuring that the transfer is necessary and compliant with the guidelines.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1501",
+    "to_cnf": "CF-N02",
+    "title": "Move 6373 packs of PFL1501 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 33106 packs = 6.31 months of cover; 22618 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "6373 packs = the smallest of the gap to 2 months (10622), the 1.2 month shipment cap (6373) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 6373,
+    "batches": [
+     {
+      "batch_no": "G2550105",
+      "expiry_date": "2028-06-30",
+      "packs": 6373
+     }
+    ],
+    "value_inr": 517488,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1501",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 5311
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1501",
+      "values": {
+       "qty": 33106,
+       "avg_monthly_outward": 5244
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2550105",
+      "values": {
+       "packs_to_move": 6373,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1501",
+      "values": {
+       "pts_inr": 81.2
+      }
+     }
+    ],
+    "id": "B-007",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 6373 packs of PFL1501 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1004",
+    "to_cnf": "CF-W01",
+    "title": "Move 2391 packs of PFL1004 from CF-E01 to CF-W01",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-W01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 23720 packs = 5.92 months of cover; 15708 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "2391 packs = the smallest of the gap to 2 months (3986), the 1.2 month shipment cap (2391) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 2391,
+    "batches": [
+     {
+      "batch_no": "H2500465",
+      "expiry_date": "2027-07-31",
+      "packs": 1892
+     },
+     {
+      "batch_no": "A2600468",
+      "expiry_date": "2027-12-31",
+      "packs": 499
+     }
+    ],
+    "value_inr": 447356,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-W01|PFL1004",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1993
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1004",
+      "values": {
+       "qty": 23720,
+       "avg_monthly_outward": 4006
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2500465",
+      "values": {
+       "packs_to_move": 1892,
+       "expiry_date": "2027-07-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|A2600468",
+      "values": {
+       "packs_to_move": 499,
+       "expiry_date": "2027-12-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1004",
+      "values": {
+       "pts_inr": 187.1
+      }
+     }
+    ],
+    "id": "B-008",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 2391 packs of SKU PFL1004 from CF-E01 to CF-W01, as CF-W01 currently holds no packs and is short on stock. The planner should approve this stock move to ensure CF-W01 has adequate inventory coverage.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1302",
+    "to_cnf": "CF-N02",
+    "title": "Move 7003 packs of PFL1302 from CF-S01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-S01 holds 20845 packs = 3.01 months of cover; 7003 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "7003 packs = the smallest of the gap to 2 months (13728), the 1.2 month shipment cap (8236) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-S01",
+    "packs": 7003,
+    "batches": [
+     {
+      "batch_no": "G2630276",
+      "expiry_date": "2028-06-30",
+      "packs": 7003
+     }
+    ],
+    "value_inr": 268915,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1302",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6864
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1302",
+      "values": {
+       "qty": 20845,
+       "avg_monthly_outward": 6921
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|G2630276",
+      "values": {
+       "packs_to_move": 7003,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1302",
+      "values": {
+       "pts_inr": 38.4
+      }
+     }
+    ],
+    "id": "B-009",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 7003 packs of PFL1302 from CF-S01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1101",
+    "to_cnf": "CF-N01",
+    "title": "Move 8097 packs of PFL1101 from CF-E01 to CF-N01",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 42557 packs = 2.9 months of cover; 13235 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "8097 packs = the smallest of the gap to 2 months (13496), the 1.2 month shipment cap (8097) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 8097,
+    "batches": [
+     {
+      "batch_no": "E2610165",
+      "expiry_date": "2027-10-31",
+      "packs": 8097
+     }
+    ],
+    "value_inr": 252626,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1101",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6748
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1101",
+      "values": {
+       "qty": 42557,
+       "avg_monthly_outward": 14661
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2610165",
+      "values": {
+       "packs_to_move": 8097,
+       "expiry_date": "2027-10-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1101",
+      "values": {
+       "pts_inr": 31.2
+      }
+     }
+    ],
+    "id": "B-010",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 8097 packs of PFL1101 from CF-E01 to CF-N01, as CF-N01 currently holds 0 packs and is short under the 0.5 months threshold. The planner should approve this stock move, as all checks have passed, ensuring that the transfer is necessary and compliant with the guidelines.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1503",
+    "to_cnf": "CF-N02",
+    "title": "Move 8780 packs of PFL1503 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 26494 packs = 5.56 months of cover; 16966 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "8780 packs = the smallest of the gap to 2 months (14634), the 1.2 month shipment cap (8780) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 8780,
+    "batches": [
+     {
+      "batch_no": "G2550341",
+      "expiry_date": "2028-06-30",
+      "packs": 7562
+     },
+     {
+      "batch_no": "H2550342",
+      "expiry_date": "2028-07-31",
+      "packs": 1218
+     }
+    ],
+    "value_inr": 251108,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1503",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 7317
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1503",
+      "values": {
+       "qty": 26494,
+       "avg_monthly_outward": 4764
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2550341",
+      "values": {
+       "packs_to_move": 7562,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2550342",
+      "values": {
+       "packs_to_move": 1218,
+       "expiry_date": "2028-07-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1503",
+      "values": {
+       "pts_inr": 28.6
+      }
+     }
+    ],
+    "id": "B-011",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 8780 packs of PFL1503 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1505",
+    "to_cnf": "CF-N02",
+    "title": "Move 6495 packs of PFL1505 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 29029 packs = 5.68 months of cover; 18809 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "6495 packs = the smallest of the gap to 2 months (10826), the 1.2 month shipment cap (6495) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 6495,
+    "batches": [
+     {
+      "batch_no": "G2550578",
+      "expiry_date": "2028-06-30",
+      "packs": 2854
+     },
+     {
+      "batch_no": "H2550579",
+      "expiry_date": "2028-07-31",
+      "packs": 3641
+     }
+    ],
+    "value_inr": 177963,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1505",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 5413
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1505",
+      "values": {
+       "qty": 29029,
+       "avg_monthly_outward": 5110
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2550578",
+      "values": {
+       "packs_to_move": 2854,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2550579",
+      "values": {
+       "packs_to_move": 3641,
+       "expiry_date": "2028-07-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1505",
+      "values": {
+       "pts_inr": 27.4
+      }
+     }
+    ],
+    "id": "B-012",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 6495 packs of PFL1505 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1101",
+    "to_cnf": "CF-N02",
+    "title": "Move 5138 packs of PFL1101 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 42557 packs = 2.9 months of cover; 13235 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "5138 packs = the smallest of the gap to 2 months (46744), the 1.2 month shipment cap (28046) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 5138,
+    "batches": [
+     {
+      "batch_no": "E2610165",
+      "expiry_date": "2027-10-31",
+      "packs": 5138
+     }
+    ],
+    "value_inr": 160306,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1101",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 23372
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1101",
+      "values": {
+       "qty": 42557,
+       "avg_monthly_outward": 14661
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2610165",
+      "values": {
+       "packs_to_move": 5138,
+       "expiry_date": "2027-10-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1101",
+      "values": {
+       "pts_inr": 31.2
+      }
+     }
+    ],
+    "id": "B-013",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 5138 packs of PFL1101 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1205",
+    "to_cnf": "CF-N02",
+    "title": "Move 932 packs of PFL1205 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 6246 packs = 7.03 months of cover; 4470 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "932 packs = the smallest of the gap to 2 months (1554), the 1.2 month shipment cap (932) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 932,
+    "batches": [
+     {
+      "batch_no": "E2520531",
+      "expiry_date": "2027-04-30",
+      "packs": 932
+     }
+    ],
+    "value_inr": 132437,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1205",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 777
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1205",
+      "values": {
+       "qty": 6246,
+       "avg_monthly_outward": 888
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2520531",
+      "values": {
+       "packs_to_move": 932,
+       "expiry_date": "2027-04-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1205",
+      "values": {
+       "pts_inr": 142.1
+      }
+     }
+    ],
+    "id": "B-014",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 932 packs of PFL1205 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1007",
+    "to_cnf": "CF-N02",
+    "title": "Move 2271 packs of PFL1007 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 7859 packs = 5.9 months of cover; 5193 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "2271 packs = the smallest of the gap to 2 months (3786), the 1.2 month shipment cap (2271) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 2271,
+    "batches": [
+     {
+      "batch_no": "G2500723",
+      "expiry_date": "2027-06-30",
+      "packs": 2271
+     }
+    ],
+    "value_inr": 119455,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1007",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1893
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1007",
+      "values": {
+       "qty": 7859,
+       "avg_monthly_outward": 1333
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2500723",
+      "values": {
+       "packs_to_move": 2271,
+       "expiry_date": "2027-06-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1007",
+      "values": {
+       "pts_inr": 52.6
+      }
+     }
+    ],
+    "id": "B-015",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 2271 packs of PFL1007 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1404",
+    "to_cnf": "CF-N02",
+    "title": "Move 2252 packs of PFL1404 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 39 packs = 0.02 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 6957 packs = 6.61 months of cover; 4851 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "2252 packs = the smallest of the gap to 2 months (3715), the 1.2 month shipment cap (2252) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 2252,
+    "batches": [
+     {
+      "batch_no": "E2540483",
+      "expiry_date": "2027-04-30",
+      "packs": 196
+     },
+     {
+      "batch_no": "G2540484",
+      "expiry_date": "2027-06-30",
+      "packs": 207
+     },
+     {
+      "batch_no": "J2540485",
+      "expiry_date": "2027-08-31",
+      "packs": 1752
+     },
+     {
+      "batch_no": "L2540486",
+      "expiry_date": "2027-10-31",
+      "packs": 97
+     }
+    ],
+    "value_inr": 117780,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1404",
+      "values": {
+       "qty": 39,
+       "avg_monthly_outward": 1877
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1404",
+      "values": {
+       "qty": 6957,
+       "avg_monthly_outward": 1053
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2540483",
+      "values": {
+       "packs_to_move": 196,
+       "expiry_date": "2027-04-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2540484",
+      "values": {
+       "packs_to_move": 207,
+       "expiry_date": "2027-06-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|J2540485",
+      "values": {
+       "packs_to_move": 1752,
+       "expiry_date": "2027-08-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|L2540486",
+      "values": {
+       "packs_to_move": 97,
+       "expiry_date": "2027-10-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1404",
+      "values": {
+       "pts_inr": 52.3
+      }
+     }
+    ],
+    "id": "B-016",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 2252 packs of PFL1404 from CF-E01 to CF-N02, which is necessary because CF-N02 currently holds only 39 packs, providing just 0.02 months of cover. The planner should approve this stock move as all checks have passed, ensuring that the transfer aligns with inventory management guidelines.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1005",
+    "to_cnf": "CF-N02",
+    "title": "Move 752 packs of PFL1005 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 4204 packs = 6.11 months of cover; 2828 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "752 packs = the smallest of the gap to 2 months (1254), the 1.2 month shipment cap (752) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 752,
+    "batches": [
+     {
+      "batch_no": "G2500583",
+      "expiry_date": "2027-06-30",
+      "packs": 752
+     }
+    ],
+    "value_inr": 113778,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1005",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 627
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1005",
+      "values": {
+       "qty": 4204,
+       "avg_monthly_outward": 688
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2500583",
+      "values": {
+       "packs_to_move": 752,
+       "expiry_date": "2027-06-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1005",
+      "values": {
+       "pts_inr": 151.3
+      }
+     }
+    ],
+    "id": "B-017",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 752 packs of PFL1005 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short under the 0.5 months threshold. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1006",
+    "to_cnf": "CF-N02",
+    "title": "Move 6542 packs of PFL1006 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 15357 packs = 6.04 months of cover; 10269 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "6542 packs = the smallest of the gap to 2 months (10904), the 1.2 month shipment cap (6542) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 6542,
+    "batches": [
+     {
+      "batch_no": "J2500605",
+      "expiry_date": "2028-08-31",
+      "packs": 1007
+     },
+     {
+      "batch_no": "L2500606",
+      "expiry_date": "2028-10-31",
+      "packs": 3021
+     },
+     {
+      "batch_no": "A2600607",
+      "expiry_date": "2028-12-31",
+      "packs": 2514
+     }
+    ],
+    "value_inr": 97476,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1006",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 5452
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1006",
+      "values": {
+       "qty": 15357,
+       "avg_monthly_outward": 2544
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|J2500605",
+      "values": {
+       "packs_to_move": 1007,
+       "expiry_date": "2028-08-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|L2500606",
+      "values": {
+       "packs_to_move": 3021,
+       "expiry_date": "2028-10-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|A2600607",
+      "values": {
+       "packs_to_move": 2514,
+       "expiry_date": "2028-12-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1006",
+      "values": {
+       "pts_inr": 14.9
+      }
+     }
+    ],
+    "id": "B-018",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 6542 packs of PFL1006 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1103",
+    "to_cnf": "CF-S02",
+    "title": "Move 714 packs of PFL1103 from CF-E01 to CF-S02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 23628 packs = 3.62 months of cover; 10562 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "714 packs = the smallest of the gap to 2 months (1190), the 1.2 month shipment cap (714) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 714,
+    "batches": [
+     {
+      "batch_no": "D2610305",
+      "expiry_date": "2027-09-30",
+      "packs": 714
+     }
+    ],
+    "value_inr": 69544,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1103",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 595
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1103",
+      "values": {
+       "qty": 23628,
+       "avg_monthly_outward": 6533
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|D2610305",
+      "values": {
+       "packs_to_move": 714,
+       "expiry_date": "2027-09-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1103",
+      "values": {
+       "pts_inr": 97.4
+      }
+     }
+    ],
+    "id": "B-019",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 714 packs of PFL1103 from CF-E01 to CF-S02, as CF-S02 currently holds 0 packs and is short under the 0.5 months threshold. The planner should approve this stock move to ensure CF-S02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1603",
+    "to_cnf": "CF-N02",
+    "title": "Move 1879 packs of PFL1603 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 7627 packs = 6.56 months of cover; 5303 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "1879 packs = the smallest of the gap to 2 months (3132), the 1.2 month shipment cap (1879) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 1879,
+    "batches": [
+     {
+      "batch_no": "E2560372",
+      "expiry_date": "2028-04-30",
+      "packs": 319
+     },
+     {
+      "batch_no": "G2560373",
+      "expiry_date": "2028-06-30",
+      "packs": 715
+     },
+     {
+      "batch_no": "H2560374",
+      "expiry_date": "2028-07-31",
+      "packs": 55
+     },
+     {
+      "batch_no": "K2560375",
+      "expiry_date": "2028-09-30",
+      "packs": 790
+     }
+    ],
+    "value_inr": 65577,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1603",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1566
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1603",
+      "values": {
+       "qty": 7627,
+       "avg_monthly_outward": 1162
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2560372",
+      "values": {
+       "packs_to_move": 319,
+       "expiry_date": "2028-04-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2560373",
+      "values": {
+       "packs_to_move": 715,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2560374",
+      "values": {
+       "packs_to_move": 55,
+       "expiry_date": "2028-07-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|K2560375",
+      "values": {
+       "packs_to_move": 790,
+       "expiry_date": "2028-09-30"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1603",
+      "values": {
+       "pts_inr": 34.9
+      }
+     }
+    ],
+    "id": "B-020",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 1879 packs of PFL1603 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1103",
+    "to_cnf": "CF-N01",
+    "title": "Move 584 packs of PFL1103 from CF-E01 to CF-N01",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 23628 packs = 3.62 months of cover; 10562 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "584 packs = the smallest of the gap to 2 months (974), the 1.2 month shipment cap (584) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 584,
+    "batches": [
+     {
+      "batch_no": "B2610304",
+      "expiry_date": "2027-07-31",
+      "packs": 584
+     }
+    ],
+    "value_inr": 56882,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1103",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 487
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1103",
+      "values": {
+       "qty": 23628,
+       "avg_monthly_outward": 6533
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|B2610304",
+      "values": {
+       "packs_to_move": 584,
+       "expiry_date": "2027-07-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1103",
+      "values": {
+       "pts_inr": 97.4
+      }
+     }
+    ],
+    "id": "B-021",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 584 packs of PFL1103 from CF-E01 to CF-N01, as CF-N01 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N01 has adequate supply, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1302",
+    "to_cnf": "CF-N02",
+    "title": "Move 1233 packs of PFL1302 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 8765 packs = 6.97 months of cover; 6251 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "1233 packs = the smallest of the gap to 2 months (13728), the 1.2 month shipment cap (8236) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 1233,
+    "batches": [
+     {
+      "batch_no": "L2530272",
+      "expiry_date": "2027-10-31",
+      "packs": 1233
+     }
+    ],
+    "value_inr": 47347,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1302",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6864
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1302",
+      "values": {
+       "qty": 8765,
+       "avg_monthly_outward": 1257
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|L2530272",
+      "values": {
+       "packs_to_move": 1233,
+       "expiry_date": "2027-10-31"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1302",
+      "values": {
+       "pts_inr": 38.4
+      }
+     }
+    ],
+    "id": "B-022",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 1233 packs of PFL1302 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move, as all checks have passed, ensuring that the transfer is necessary and compliant with the guidelines.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "PROPOSE MOVE",
+    "sku_code": "PFL1008",
+    "to_cnf": "CF-N02",
+    "title": "Move 2852 packs of PFL1008 from CF-E01 to CF-N02",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "sender_long",
+      "result": "PASS",
+      "reason": "CF-E01 holds 10763 packs = 5.22 months of cover; 6643 packs above the 2-month norm (Doc 03 p.3)"
+     },
+     {
+      "check": "pickable_on_arrival",
+      "result": "PASS",
+      "reason": "0 packs left out: batches that enter the 60-day block within the 14-day return (Doc 03 p.3)"
+     },
+     {
+      "check": "shipment_size",
+      "result": "PASS",
+      "reason": "2852 packs = the smallest of the gap to 2 months (4754), the 1.2 month shipment cap (2852) and the usable surplus (Doc 03 p.3)"
+     },
+     {
+      "check": "route",
+      "result": "PASS",
+      "reason": "No direct C&F transfer (Doc 04 p.2): return to CDC, then allocate; 10 to 14 days, Head of Supply Chain approves (Doc 03 p.3)"
+     }
+    ],
+    "from_cnf": "CF-E01",
+    "packs": 2852,
+    "batches": [
+     {
+      "batch_no": "G2500841",
+      "expiry_date": "2028-06-30",
+      "packs": 468
+     },
+     {
+      "batch_no": "L2500843",
+      "expiry_date": "2028-10-31",
+      "packs": 1276
+     },
+     {
+      "batch_no": "A2600844",
+      "expiry_date": "2028-12-31",
+      "packs": 954
+     },
+     {
+      "batch_no": "C2600845",
+      "expiry_date": "2029-02-28",
+      "packs": 154
+     }
+    ],
+    "value_inr": 27950,
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1008",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 2377
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1008",
+      "values": {
+       "qty": 10763,
+       "avg_monthly_outward": 2060
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2500841",
+      "values": {
+       "packs_to_move": 468,
+       "expiry_date": "2028-06-30"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|L2500843",
+      "values": {
+       "packs_to_move": 1276,
+       "expiry_date": "2028-10-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|A2600844",
+      "values": {
+       "packs_to_move": 954,
+       "expiry_date": "2028-12-31"
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|C2600845",
+      "values": {
+       "packs_to_move": 154,
+       "expiry_date": "2029-02-28"
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1008",
+      "values": {
+       "pts_inr": 9.8
+      }
+     }
+    ],
+    "id": "B-023",
+    "verdict": "PROPOSE MOVE",
+    "explanation": "The item is a proposal to move 2852 packs of PFL1008 from CF-E01 to CF-N02, as CF-N02 currently holds 0 packs and is short on stock. The planner should approve this stock move to ensure CF-N02 has adequate coverage, as all checks have passed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1001",
+    "to_cnf": "CF-E01",
+    "title": "PFL1001: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1001",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 7203
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1001",
+      "values": {
+       "pts_inr": 71.4
+      }
+     }
+    ],
+    "id": "B-024",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1001 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and this shortfall is under the 0.5 months pilot threshold. The planner should create a supply plan since there is no other C&F holding pickable stock above the 2-month norm, and no stock move can be approved at this time.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1001",
+    "to_cnf": "CF-N01",
+    "title": "PFL1001: CF-N01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1001",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 931
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1001",
+      "values": {
+       "pts_inr": 71.4
+      }
+     }
+    ],
+    "id": "B-025",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1001 is currently short at CF-N01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1001",
+    "to_cnf": "CF-S01",
+    "title": "PFL1001: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1001",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1793
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1001",
+      "values": {
+       "pts_inr": 71.4
+      }
+     }
+    ],
+    "id": "B-026",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1001 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1001",
+    "to_cnf": "CF-S02",
+    "title": "PFL1001: CF-S02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1001",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6113
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1001",
+      "values": {
+       "pts_inr": 71.4
+      }
+     }
+    ],
+    "id": "B-027",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1001 is currently short at CF-S02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1001",
+    "to_cnf": "CF-W01",
+    "title": "PFL1001: CF-W01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-W01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-W01|PFL1001",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 5350
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1001",
+      "values": {
+       "pts_inr": 71.4
+      }
+     }
+    ],
+    "id": "B-028",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1001 is currently short at CF-W01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1002",
+    "to_cnf": "CF-E01",
+    "title": "PFL1002: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1002",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 7529
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1002",
+      "values": {
+       "pts_inr": 142.8
+      }
+     }
+    ],
+    "id": "B-029",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1002 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm, and no stock move can be approved at this time.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1002",
+    "to_cnf": "CF-N02",
+    "title": "PFL1002: CF-N02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1002",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 7550
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1002",
+      "values": {
+       "pts_inr": 142.8
+      }
+     }
+    ],
+    "id": "B-030",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1002 is currently short at CF-N02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1002",
+    "to_cnf": "CF-S01",
+    "title": "PFL1002: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1002",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 4738
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1002",
+      "values": {
+       "pts_inr": 142.8
+      }
+     }
+    ],
+    "id": "B-031",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1002 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1002",
+    "to_cnf": "CF-S02",
+    "title": "PFL1002: CF-S02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1002",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1717
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1002",
+      "values": {
+       "pts_inr": 142.8
+      }
+     }
+    ],
+    "id": "B-032",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1002 is currently short at CF-S02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1002",
+    "to_cnf": "CF-W01",
+    "title": "PFL1002: CF-W01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-W01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-W01|PFL1002",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 2366
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1002",
+      "values": {
+       "pts_inr": 142.8
+      }
+     }
+    ],
+    "id": "B-033",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1002 is currently short at CF-W01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1003",
+    "to_cnf": "CF-E01",
+    "title": "PFL1003: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1003",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 10335
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1003",
+      "values": {
+       "pts_inr": 128.5
+      }
+     }
+    ],
+    "id": "B-034",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1003 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1003",
+    "to_cnf": "CF-S01",
+    "title": "PFL1003: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1003",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1044
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1003",
+      "values": {
+       "pts_inr": 128.5
+      }
+     }
+    ],
+    "id": "B-035",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1003 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1003",
+    "to_cnf": "CF-S02",
+    "title": "PFL1003: CF-S02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1003",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 2643
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1003",
+      "values": {
+       "pts_inr": 128.5
+      }
+     }
+    ],
+    "id": "B-036",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1003 is currently short at CF-S02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1003",
+    "to_cnf": "CF-W01",
+    "title": "PFL1003: CF-W01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-W01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-W01|PFL1003",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 4925
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1003",
+      "values": {
+       "pts_inr": 128.5
+      }
+     }
+    ],
+    "id": "B-037",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1003 is currently short at CF-W01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1102",
+    "to_cnf": "CF-N02",
+    "title": "PFL1102: CF-N02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: the surplus above the norm is already proposed for C&Fs with less cover; needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1102",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 8356
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1102",
+      "values": {
+       "pts_inr": 89.3
+      }
+     }
+    ],
+    "id": "B-038",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1102: CF-N02 is currently short, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no source available for this item and the surplus above the norm has already been allocated to C&Fs with less cover.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1102",
+    "to_cnf": "CF-S01",
+    "title": "PFL1102: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: the surplus above the norm is already proposed for C&Fs with less cover; needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1102",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 17881
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1102",
+      "values": {
+       "pts_inr": 89.3
+      }
+     }
+    ],
+    "id": "B-039",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1102 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no source available for this item and the surplus above the norm has already been allocated to C&Fs with less cover.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1102",
+    "to_cnf": "CF-S02",
+    "title": "PFL1102: CF-S02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: the surplus above the norm is already proposed for C&Fs with less cover; needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1102",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1050
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1102",
+      "values": {
+       "pts_inr": 89.3
+      }
+     }
+    ],
+    "id": "B-040",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1102 is currently short at CF-S02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no source available for this item, as the surplus above the norm has already been allocated to C&Fs with less cover.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1102",
+    "to_cnf": "CF-W01",
+    "title": "PFL1102: CF-W01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-W01 holds 3926 packs = 0.45 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: the surplus above the norm is already proposed for C&Fs with less cover; needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-W01|PFL1102",
+      "values": {
+       "qty": 3926,
+       "avg_monthly_outward": 8715
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1102",
+      "values": {
+       "pts_inr": 89.3
+      }
+     }
+    ],
+    "id": "B-041",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1102 is currently short at CF-W01, holding only 3926 packs which equates to 0.45 months of cover, below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no source available and the surplus above the norm is already allocated to C&Fs with less cover.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1105",
+    "to_cnf": "CF-E01",
+    "title": "PFL1105: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1105",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 3158
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1105",
+      "values": {
+       "pts_inr": 118.2
+      }
+     }
+    ],
+    "id": "B-042",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1105 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1202",
+    "to_cnf": "CF-E01",
+    "title": "PFL1202: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1202",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 3135
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1202",
+      "values": {
+       "pts_inr": 61.8
+      }
+     }
+    ],
+    "id": "B-043",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1202 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1202",
+    "to_cnf": "CF-N01",
+    "title": "PFL1202: CF-N01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1202",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 2843
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1202",
+      "values": {
+       "pts_inr": 61.8
+      }
+     }
+    ],
+    "id": "B-044",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1202 is currently short at CF-N01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1202",
+    "to_cnf": "CF-N02",
+    "title": "PFL1202: CF-N02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1202",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 10769
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1202",
+      "values": {
+       "pts_inr": 61.8
+      }
+     }
+    ],
+    "id": "B-045",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1202 is currently short at CF-N02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1202",
+    "to_cnf": "CF-S01",
+    "title": "PFL1202: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1202",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1915
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1202",
+      "values": {
+       "pts_inr": 61.8
+      }
+     }
+    ],
+    "id": "B-046",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1202 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1202",
+    "to_cnf": "CF-S02",
+    "title": "PFL1202: CF-S02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1202",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6112
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1202",
+      "values": {
+       "pts_inr": 61.8
+      }
+     }
+    ],
+    "id": "B-047",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1202 is currently short at CF-S02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1202",
+    "to_cnf": "CF-W01",
+    "title": "PFL1202: CF-W01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-W01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-W01|PFL1202",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 7334
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1202",
+      "values": {
+       "pts_inr": 61.8
+      }
+     }
+    ],
+    "id": "B-048",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1202 is currently short at CF-W01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1301",
+    "to_cnf": "CF-E01",
+    "title": "PFL1301: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1301",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 4394
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1301",
+      "values": {
+       "pts_inr": 157.6
+      }
+     }
+    ],
+    "id": "B-049",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1301 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1301",
+    "to_cnf": "CF-N01",
+    "title": "PFL1301: CF-N01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 6108 packs = 0.41 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1301",
+      "values": {
+       "qty": 6108,
+       "avg_monthly_outward": 14797
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1301",
+      "values": {
+       "pts_inr": 157.6
+      }
+     }
+    ],
+    "id": "B-050",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1301 is currently short at CF-N01, holding only 6108 packs which equates to 0.41 months of cover, below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1301",
+    "to_cnf": "CF-N02",
+    "title": "PFL1301: CF-N02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1301",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 11580
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1301",
+      "values": {
+       "pts_inr": 157.6
+      }
+     }
+    ],
+    "id": "B-051",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1301 is currently short at CF-N02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1301",
+    "to_cnf": "CF-S01",
+    "title": "PFL1301: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1301",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 7574
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1301",
+      "values": {
+       "pts_inr": 157.6
+      }
+     }
+    ],
+    "id": "B-052",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1301 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1301",
+    "to_cnf": "CF-S02",
+    "title": "PFL1301: CF-S02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S02|PFL1301",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1155
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1301",
+      "values": {
+       "pts_inr": 157.6
+      }
+     }
+    ],
+    "id": "B-053",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1301 is currently short at CF-S02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan since there is no other C&F holding pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1303",
+    "to_cnf": "CF-E01",
+    "title": "PFL1303: CF-E01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-E01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|PFL1303",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 1560
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1303",
+      "values": {
+       "pts_inr": 84.7
+      }
+     }
+    ],
+    "id": "B-054",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1303 is currently short at CF-E01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1303",
+    "to_cnf": "CF-N01",
+    "title": "PFL1303: CF-N01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N01 holds 5394 packs = 0.43 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N01|PFL1303",
+      "values": {
+       "qty": 5394,
+       "avg_monthly_outward": 12619
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1303",
+      "values": {
+       "pts_inr": 84.7
+      }
+     }
+    ],
+    "id": "B-055",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1303 is currently short at CF-N01, holding only 5394 packs which equates to 0.43 months of cover, below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm to fulfill this shortage.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1303",
+    "to_cnf": "CF-N02",
+    "title": "PFL1303: CF-N02 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-N02 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-N02|PFL1303",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 5427
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1303",
+      "values": {
+       "pts_inr": 84.7
+      }
+     }
+    ],
+    "id": "B-056",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1303 is currently short at CF-N02, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "NO SOURCE",
+    "sku_code": "PFL1303",
+    "to_cnf": "CF-S01",
+    "title": "PFL1303: CF-S01 is short",
+    "checks": [
+     {
+      "check": "receiver_short",
+      "result": "PASS",
+      "reason": "CF-S01 holds 0 packs = 0.0 months of cover; short is under 0.5 months (pilot threshold)"
+     },
+     {
+      "check": "source",
+      "result": "DOUBT",
+      "reason": "No move: no other C&F holds pickable stock above the 2-month norm (Doc 03 p.3); needs a supply plan"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-S01|PFL1303",
+      "values": {
+       "qty": 0,
+       "avg_monthly_outward": 6664
+      }
+     },
+     {
+      "source": "sku_master.csv",
+      "id": "PFL1303",
+      "values": {
+       "pts_inr": 84.7
+      }
+     }
+    ],
+    "id": "B-057",
+    "verdict": "NO SOURCE",
+    "explanation": "The item PFL1303 is currently short at CF-S01, holding 0 packs which equates to 0.0 months of cover, and is below the pilot threshold of 0.5 months. The planner should create a supply plan as there are no other C&F locations with pickable stock above the 2-month norm.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch E2520531 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "E2520531",
+    "sku_code": "PFL1205",
+    "packs": 3705,
+    "block_date": "2027-03-01",
+    "value_inr": 526480,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "3705 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-04-30; enters the 60-day block on 2027-03-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|E2520531",
+      "values": {
+       "qty": 3705
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|E2520531",
+      "values": {
+       "qty": 3705
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2520531",
+      "values": {
+       "qty": 3705
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "E2520531",
+      "values": {
+       "expiry_date": "2027-04-30"
+      }
+     }
+    ],
+    "id": "B-058",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch E2520531 of SKU PFL1205, which consists of 3705 packs that have not been picked since 2026-07-31 and are set to expire on 2027-04-30. The planner should raise this issue with C&F due to the failure to meet FEFO targets and the impending block date.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch F2550718 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "F2550718",
+    "sku_code": "PFL1507",
+    "packs": 523,
+    "block_date": "2027-04-01",
+    "value_inr": 96389,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "523 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-05-31; enters the 60-day block on 2027-04-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|F2550718",
+      "values": {
+       "qty": 523
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|F2550718",
+      "values": {
+       "qty": 523
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|F2550718",
+      "values": {
+       "qty": 523
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "F2550718",
+      "values": {
+       "expiry_date": "2027-05-31"
+      }
+     }
+    ],
+    "id": "B-059",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch F2550718, which consists of 523 packs of SKU PFL1507 that have remained unmoved at CF-E01 since 2026-07-31. The planner should raise this issue with C&F due to the batch entering a 60-day block on 2027-04-01 and failing to meet the FEFO target, as it has dispatched 63.2% of packs past an older batch.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch H2530411 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "H2530411",
+    "sku_code": "PFL1304",
+    "packs": 234,
+    "block_date": "2027-06-01",
+    "value_inr": 22534,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "234 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-07-31; enters the 60-day block on 2027-06-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|H2530411",
+      "values": {
+       "qty": 234
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|H2530411",
+      "values": {
+       "qty": 234
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2530411",
+      "values": {
+       "qty": 234
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "H2530411",
+      "values": {
+       "expiry_date": "2027-07-31"
+      }
+     }
+    ],
+    "id": "B-060",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch H2530411 (SKU PFL1304) with 234 packs unmoved at CF-E01, which is set to enter a 60-day block on 2027-06-01 due to its expiration on 2027-07-31. The planner should raise this issue with C&F for further action, as the batch has failed the FEFO check and is at risk of being destroyed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch J2540248 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "J2540248",
+    "sku_code": "PFL1402",
+    "packs": 5418,
+    "block_date": "2027-07-02",
+    "value_inr": 737932,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "5418 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-08-31; enters the 60-day block on 2027-07-02 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|J2540248",
+      "values": {
+       "qty": 5418
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|J2540248",
+      "values": {
+       "qty": 5418
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|J2540248",
+      "values": {
+       "qty": 5418
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "J2540248",
+      "values": {
+       "expiry_date": "2027-08-31"
+      }
+     }
+    ],
+    "id": "B-061",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch J2540248 (SKU PFL1402) with 5418 packs unmoved at CF-E01, which has a block date of 2027-07-02 and is valued at 737932 INR. The planner should raise this issue with C&F due to the batch being unmoved, potential expiration concerns, and failing the FEFO check.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch K2520394 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "K2520394",
+    "sku_code": "PFL1203",
+    "packs": 103,
+    "block_date": "2027-08-01",
+    "value_inr": 7684,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "103 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-09-30; enters the 60-day block on 2027-08-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|K2520394",
+      "values": {
+       "qty": 103
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|K2520394",
+      "values": {
+       "qty": 103
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|K2520394",
+      "values": {
+       "qty": 103
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "K2520394",
+      "values": {
+       "expiry_date": "2027-09-30"
+      }
+     }
+    ],
+    "id": "B-062",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch K2520394, which consists of 103 packs of SKU PFL1203 that have not been picked at CF-E01 and are set to enter a 60-day block on 2027-08-01 due to expiration on 2027-09-30. The planner should raise this issue with C&F for further action.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch K2520415 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "K2520415",
+    "sku_code": "PFL1204",
+    "packs": 24,
+    "block_date": "2027-08-01",
+    "value_inr": 3166,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "24 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-09-30; enters the 60-day block on 2027-08-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|K2520415",
+      "values": {
+       "qty": 24
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|K2520415",
+      "values": {
+       "qty": 24
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|K2520415",
+      "values": {
+       "qty": 24
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "K2520415",
+      "values": {
+       "expiry_date": "2027-09-30"
+      }
+     }
+    ],
+    "id": "B-063",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch K2520415 (SKU PFL1204) with 24 packs that have remained unmoved at CF-E01, and it is set to enter a block date on 2027-08-01 due to its expiration on 2027-09-30. The planner should raise this issue with C&F as the batch has failed the FEFO check and is at risk of being destroyed.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch K2550720 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "K2550720",
+    "sku_code": "PFL1507",
+    "packs": 1253,
+    "block_date": "2027-08-01",
+    "value_inr": 230928,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "1253 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2027-09-30; enters the 60-day block on 2027-08-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|K2550720",
+      "values": {
+       "qty": 1253
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|K2550720",
+      "values": {
+       "qty": 1253
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|K2550720",
+      "values": {
+       "qty": 1253
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "K2550720",
+      "values": {
+       "expiry_date": "2027-09-30"
+      }
+     }
+    ],
+    "id": "B-064",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch K2550720 of SKU PFL1507, which has 1253 packs unmoved at CF-E01 and is set to enter a block date on 2027-08-01. The planner should raise this issue with C&F due to the failure to meet the FEFO target and the impending expiration date.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch E2550600 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "E2550600",
+    "sku_code": "PFL1506",
+    "packs": 1749,
+    "block_date": "2028-03-01",
+    "value_inr": 109837,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "1749 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2028-04-30; enters the 60-day block on 2028-03-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|E2550600",
+      "values": {
+       "qty": 1749
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|E2550600",
+      "values": {
+       "qty": 1749
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|E2550600",
+      "values": {
+       "qty": 1749
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "E2550600",
+      "values": {
+       "expiry_date": "2028-04-30"
+      }
+     }
+    ],
+    "id": "B-065",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch E2550600, which consists of 1749 packs located at CF-E01 and is unmoved since every snapshot from 2026-07-31 to 2026-09-30 shows it has not been picked. The planner should raise this issue with C&F due to the doubts about its block date and the failure to meet the FEFO target.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch F2560137 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "F2560137",
+    "sku_code": "PFL1601",
+    "packs": 2768,
+    "block_date": "2028-04-01",
+    "value_inr": 197912,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "2768 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2028-05-31; enters the 60-day block on 2028-04-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|F2560137",
+      "values": {
+       "qty": 2768
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|F2560137",
+      "values": {
+       "qty": 2768
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|F2560137",
+      "values": {
+       "qty": 2768
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "F2560137",
+      "values": {
+       "expiry_date": "2028-05-31"
+      }
+     }
+    ],
+    "id": "B-066",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch F2560137 of SKU PFL1601, which has 2768 packs unmoved at CF-E01 and is set to enter a 60-day block on 2028-04-01 due to its expiration on 2028-05-31. The planner should raise this issue with C&F for further action.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch G2550601 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "G2550601",
+    "sku_code": "PFL1506",
+    "packs": 3428,
+    "block_date": "2028-05-01",
+    "value_inr": 215278,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "3428 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2028-06-30; enters the 60-day block on 2028-05-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|G2550601",
+      "values": {
+       "qty": 3428
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|G2550601",
+      "values": {
+       "qty": 3428
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|G2550601",
+      "values": {
+       "qty": 3428
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "G2550601",
+      "values": {
+       "expiry_date": "2028-06-30"
+      }
+     }
+    ],
+    "id": "B-067",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch G2550601, which consists of 3428 packs located at CF-E01 and has not been picked since 2026-07-31. The planner should raise this issue with C&F due to the doubts regarding the block date and the failure to meet the FEFO target.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch H2560138 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "H2560138",
+    "sku_code": "PFL1601",
+    "packs": 433,
+    "block_date": "2028-06-01",
+    "value_inr": 30960,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "433 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2028-07-31; enters the 60-day block on 2028-06-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|H2560138",
+      "values": {
+       "qty": 433
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|H2560138",
+      "values": {
+       "qty": 433
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|H2560138",
+      "values": {
+       "qty": 433
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "H2560138",
+      "values": {
+       "expiry_date": "2028-07-31"
+      }
+     }
+    ],
+    "id": "B-068",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch H2560138 (SKU PFL1601) with 433 packs that have not been picked at CF-E01, and it is set to enter a 60-day block on 2028-06-01 due to its expiration on 2028-07-31. The planner should raise this issue with C&F for further action.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch L2500606 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "L2500606",
+    "sku_code": "PFL1006",
+    "packs": 3021,
+    "block_date": "2028-09-01",
+    "value_inr": 45013,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "3021 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2028-10-31; enters the 60-day block on 2028-09-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|L2500606",
+      "values": {
+       "qty": 3021
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|L2500606",
+      "values": {
+       "qty": 3021
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|L2500606",
+      "values": {
+       "qty": 3021
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "L2500606",
+      "values": {
+       "expiry_date": "2028-10-31"
+      }
+     }
+    ],
+    "id": "B-069",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch L2500606, which consists of 3021 packs of SKU PFL1006 that have not been picked at CF-E01 since 2026-07-31. The planner should raise this issue with C&F due to the batch entering a 60-day block on 2028-09-01 and failing the FEFO check, as it has dispatched 63.2% of packs past an older batch.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch A2600844 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "A2600844",
+    "sku_code": "PFL1008",
+    "packs": 954,
+    "block_date": "2028-11-01",
+    "value_inr": 9349,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "954 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2028-12-31; enters the 60-day block on 2028-11-01 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|A2600844",
+      "values": {
+       "qty": 954
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|A2600844",
+      "values": {
+       "qty": 954
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|A2600844",
+      "values": {
+       "qty": 954
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "A2600844",
+      "values": {
+       "expiry_date": "2028-12-31"
+      }
+     }
+    ],
+    "id": "B-070",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch A2600844 of SKU code PFL1008, which consists of 954 packs that have not been picked at CF-E01 since 2026-07-31. The planner should raise this issue with C&F due to the batch entering a 60-day block on 2028-11-01 and failing the FEFO check, as it has dispatched 63.2% of packs past an older batch.",
+    "explained_by": "model"
+   },
+   {
+    "kind": "RAISE WITH C&F",
+    "title": "Batch C2600608 unmoved at CF-E01",
+    "cnf_code": "CF-E01",
+    "batch_no": "C2600608",
+    "sku_code": "PFL1006",
+    "packs": 1536,
+    "block_date": "2028-12-30",
+    "value_inr": 22886,
+    "checks": [
+     {
+      "check": "unmoved",
+      "result": "PASS",
+      "reason": "1536 packs on every snapshot from 2026-07-31 to 2026-09-30: not picked (nb03 D-04 rule)"
+     },
+     {
+      "check": "block_date",
+      "result": "DOUBT",
+      "reason": "Expires 2029-02-28; enters the 60-day block on 2028-12-30 and is then destroyed (Doc 03 p.3, Doc 02 p.4)"
+     },
+     {
+      "check": "fefo",
+      "result": "FAIL",
+      "reason": "CF-E01 dispatched 63.2% of packs past an older batch from 2026-08-31 to 2026-09-30; FEFO target is 100% (Doc 03 p.4)"
+     }
+    ],
+    "evidence": [
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-07-31|CF-E01|C2600608",
+      "values": {
+       "qty": 1536
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-08-31|CF-E01|C2600608",
+      "values": {
+       "qty": 1536
+      }
+     },
+     {
+      "source": "cnf_stock_snapshot.csv",
+      "id": "2026-09-30|CF-E01|C2600608",
+      "values": {
+       "qty": 1536
+      }
+     },
+     {
+      "source": "batch_master.csv",
+      "id": "C2600608",
+      "values": {
+       "expiry_date": "2029-02-28"
+      }
+     }
+    ],
+    "id": "B-071",
+    "verdict": "RAISE WITH C&F",
+    "explanation": "The item is Batch C2600608, which consists of 1536 packs that have not been picked at CF-E01 and is set to enter a 60-day block on 2028-12-30 due to its expiration on 2029-02-28. The planner should raise this issue with C&F for further action, as the batch has failed the FEFO check and is unmoved, indicating a need for immediate attention.",
+    "explained_by": "model"
+   }
+  ],
+  "model_calls": 71,
+  "trace": [
+   {
+    "node": "find_stranded",
+    "kind": "code",
+    "ms": 39
+   },
+   {
+    "node": "load_stock",
+    "kind": "code",
+    "ms": 29
+   },
+   {
+    "node": "measure_fefo",
+    "kind": "code",
+    "ms": 40
+   },
+   {
+    "node": "plan_moves",
+    "kind": "code",
+    "ms": 1
+   },
+   {
+    "node": "decide",
+    "kind": "code",
+    "ms": 9
+   },
+   {
+    "node": "explain",
+    "kind": "model",
+    "ms": 20729
+   },
+   {
+    "node": "guard",
+    "kind": "code",
+    "ms": 4
+   }
+  ]
+ }
+}

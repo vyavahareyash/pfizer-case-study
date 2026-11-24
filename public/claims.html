@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Claims Desk · Project Sankalp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="page" id="main">
+  <section class="page-head">
+    <div>
+      <h1>Claims Desk</h1>
+      <div class="who">Neha Bansal · Controller, Commercial Finance · decides every credit note (CO-POL-014 §5)</div>
+    </div>
+    <div class="row">
+      <div id="runline"></div>
+      <button class="btn" id="now-toggle">Check one now</button>
+    </div>
+  </section>
+  <section class="card" id="now" hidden></section>
+  <section class="ws">
+    <aside class="list" id="list" aria-label="Worklist"></aside>
+    <div id="detail"></div>
+    <div id="tl"></div>
+  </section>
+</main>
+<script src="/ui.js"></script>
+<script src="/claims.js"></script>
+</body>
+</html>

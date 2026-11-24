@@ -31,11 +31,13 @@ diagram from your architecture note.>
 - Whiteboard Specification: `case_details/WHITEBOARD_SPEC.md` (Agent owns facts, numbers, card copy, and structure)
 - Visual Whiteboard: `whiteboard.excalidraw` (Human owns visual layout; render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
 - Guides: `case_details/guides/`
+- Panel demo script: `docs/demo_script.md`
 
 ## How to run
-pip install -r requirements.txt uvicorn pytest httpx
-pytest -q
-uvicorn app:app --reload
+uv sync --dev
+uv run --with pytest --with httpx pytest -q
+uv run uvicorn app:app --reload
+(Full developer guide: README.md.)
 
 ## Current task
 <Paste the slice you are working on, with what "done" means.>
