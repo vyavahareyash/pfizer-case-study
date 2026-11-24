@@ -31,6 +31,7 @@ diagram from your architecture note.>
 - Whiteboard Specification: `case_details/WHITEBOARD_SPEC.md` (Agent owns facts, numbers, card copy, and structure)
 - Visual Whiteboard: `whiteboard.excalidraw` (Human owns visual layout; render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
 - Guides: `case_details/guides/`
+- Panel demo script: `docs/demo_script.md`
 
 ## How to run
 uv sync --dev

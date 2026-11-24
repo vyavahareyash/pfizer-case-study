@@ -5,7 +5,7 @@ claim line comes out as **ELIGIBLE**, **NEEDS A PERSON** or **REJECT**, with the
 from the data pack that back it, and a short explanation. A person on the claims team decides the credit
 note; the tool never posts anything.
 
-Design: [docs/architecture_note.md](docs/architecture_note.md) · Problem and sizing:
+Panel demo: [docs/demo_script.md](docs/demo_script.md) · Design: [docs/architecture_note.md](docs/architecture_note.md) · Problem and sizing:
 [docs/discovery_note.md](docs/discovery_note.md) · Rules for coding agents: [AGENTS.md](AGENTS.md)
 
 ## Run it locally
