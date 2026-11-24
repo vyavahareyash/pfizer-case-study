@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Render the compiled LangGraph (agent/graph.py) to docs/claims_graph.png and docs/claims_graph.mmd.
+"""Render the compiled LangGraphs (agent/graph.py) to docs/<name>.png and docs/<name>.mmd:
+claims_graph (one claim line) and email_graph (claim email; each line runs claims_graph).
 
-Draws from graph.get_graph(), so the picture is always the graph that runs. Renders offline with Graphviz
+Draws from get_graph(), so the picture is always the graph that runs. Renders offline with Graphviz
 (`brew install graphviz`); LangGraph's draw_mermaid_png would send the graph to a web service instead.
 
     uv run python scripts/export_graph_png.py
@@ -14,9 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from agent.graph import graph
+from agent.graph import email_graph, graph
 
-MODEL_NODES = {"explain"}  # every other node is plain code
+MODEL_NODES = {"explain", "extract_claim"}  # every other node is plain code
 
 
 def to_dot(g) -> str:
@@ -49,16 +50,17 @@ def to_dot(g) -> str:
 
 
 def main(out_dir: Path = ROOT / "docs"):
-    g = graph.get_graph()
-    (out_dir / "claims_graph.mmd").write_text(g.draw_mermaid())
-    png = out_dir / "claims_graph.png"
-    subprocess.run(
-        ["dot", "-Tpng", "-Gdpi=160", "-o", str(png)],
-        input=to_dot(g),
-        text=True,
-        check=True,
-    )
-    print(f"Wrote {png} and {png.with_suffix('.mmd')}")
+    for name, compiled in {"claims_graph": graph, "email_graph": email_graph}.items():
+        g = compiled.get_graph()
+        (out_dir / f"{name}.mmd").write_text(g.draw_mermaid())
+        png = out_dir / f"{name}.png"
+        subprocess.run(
+            ["dot", "-Tpng", "-Gdpi=160", "-o", str(png)],
+            input=to_dot(g),
+            text=True,
+            check=True,
+        )
+        print(f"Wrote {png} and {png.with_suffix('.mmd')}")
 
 
 if __name__ == "__main__":

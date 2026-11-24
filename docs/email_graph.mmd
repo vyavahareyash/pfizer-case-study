@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	extract_claim(extract_claim)
+	verify_extraction(verify_extraction)
+	lookup_claim(lookup_claim)
+	check_lines(check_lines)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> extract_claim;
+	extract_claim --> verify_extraction;
+	verify_extraction -.-> __end__;
+	verify_extraction -.-> check_lines;
+	verify_extraction -.-> lookup_claim;
+	check_lines --> __end__;
+	lookup_claim --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

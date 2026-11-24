@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from agent.graph import run_claim
+from agent.graph import run_claim, run_email
 
 app = FastAPI(title="Project Sankalp pilot")
 ROOT = Path(__file__).resolve().parent
@@ -39,6 +39,19 @@ def health():
 def claim(body: ClaimIn):
     """Check one claim line: verdict, explanation and each check's result. Works without a model key."""
     return run_claim(body.model_dump())
+
+
+class EmailIn(BaseModel):
+    received_date: date
+    stockist_code: str = ""  # from the mailbox rule; blank when unknown
+    subject: str = ""
+    body: str = Field(min_length=1, max_length=20_000)
+
+
+@app.post("/api/email")
+def email(body: EmailIn):
+    """Read one claim email and check each claim line, or answer a status query, or hand it to a person."""
+    return run_email(body.model_dump())
 
 
 @app.get("/")

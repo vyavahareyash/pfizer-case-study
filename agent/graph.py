@@ -1,4 +1,7 @@
-"""Part A, claims checker: claim → six checks in parallel → decide → explain → guard.
+"""Part A, claims checker. Two graphs:
+- graph: one claim line → six checks in parallel → decide → explain → guard.
+- email_graph: claim email → extract_claim (model) → verify_extraction → each line through graph,
+  or a status lookup, or a person.
 
 Code does every lookup, rule and route. The model only writes the explanation, and the guard throws that
 text away if it holds a number that is not in the check results (architecture note §1).
@@ -12,8 +15,10 @@ from typing import Annotated, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+import config
 from agent import rules as R
 from agent import tools as T
+from agent.extract import EXTRACT_PROMPT, RESEND, EmailRead, regex_batches, verify
 from agent.llm import get_llm
 
 
@@ -26,6 +31,9 @@ class Claim(TypedDict):
     claim_type: str
     invoice_ref: str  # blank when the stockist gave none
     expiry_claimed: date | None
+    # From an email only (optional): earlier lines of the same email, and the stockist saying "resend".
+    earlier_in_email: list[dict]
+    said_resend: bool
 
 
 class State(TypedDict, total=False):
@@ -42,7 +50,7 @@ class State(TypedDict, total=False):
 def _earlier(c: Claim) -> list[dict]:
     return T.claim_history(
         c["stockist_code"], c["batch_no"], before=c["claim_date"], exclude=c["claim_no"]
-    )
+    ) + c.get("earlier_in_email", [])
 
 
 def _invoice(c: Claim) -> dict | None:
@@ -81,7 +89,11 @@ def check_quantity(s: State) -> dict:
 
 def check_earlier_claims(s: State) -> dict:
     c = s["claim"]
-    return {"checks": [R.check_earlier_claims(c["qty"], _earlier(c))]}
+    return {
+        "checks": [
+            R.check_earlier_claims(c["qty"], _earlier(c), c.get("said_resend", False))
+        ]
+    }
 
 
 def check_invoice(s: State) -> dict:
@@ -110,10 +122,11 @@ def decide(s: State) -> dict:
 
 
 EXPLAIN = (
-    "You write for the expiry-claims team at Pfizer Limited. Given a claim, the verdict and the check "
-    "results, explain in two or three plain sentences why the claim got this verdict and what the person "
-    "should do next. For REJECT, name the rule that was broken; for NEEDS A PERSON, say what they must "
-    "check. Use only facts and numbers that appear in the input. Do not change the verdict."
+    "You write for the expiry-claims team at Pfizer Limited, not for the stockist. Given a claim, the "
+    "verdict and the check results, explain in two or three plain sentences why the claim got this verdict "
+    "and what the team should do next. For REJECT, name the rule that was broken and say no credit note "
+    "should be raised; for NEEDS A PERSON, say what they must check; for ELIGIBLE, say a person still "
+    "approves the credit note. Use only facts and numbers that appear in the input. Do not change the verdict."
 )
 
 
@@ -163,8 +176,7 @@ builder.add_edge("guard_explanation", END)
 graph = builder.compile()
 
 
-def run_claim(claim: Claim) -> dict:
-    final = graph.invoke({"claim": claim, "checks": []})
+def _claim_result(final: dict) -> dict:
     order = {fn.__name__.removeprefix("check_"): i for i, fn in enumerate(CHECKS)}
     return {
         "verdict": final["verdict"],
@@ -172,4 +184,176 @@ def run_claim(claim: Claim) -> dict:
         "explained_by": final["explained_by"],
         "checks": sorted(final["checks"], key=lambda c: order[c["check"]]),
         "model_calls": final["model_calls"],
+    }
+
+
+def run_claim(claim: Claim) -> dict:
+    return _claim_result(graph.invoke({"claim": claim, "checks": []}))
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Claim email: extract_claim (model) → verify_extraction (code) → route → check each line / look up status.
+
+
+class Email(TypedDict):
+    received_date: date
+    stockist_code: str  # from the mailbox rule; blank when the sender is unknown
+    subject: str
+    body: str
+
+
+class EmailState(TypedDict, total=False):
+    email: Email
+    read: EmailRead | None
+    verified: dict
+    problems: list[str]
+    lines: list[dict]
+    status: list[dict]
+    model_calls: int
+
+
+def extract_claim(s: EmailState) -> dict:
+    """The only model call that fills a form code acts on. One retry on invalid output (architecture §4)."""
+    e = s["email"]
+    msgs = [
+        ("system", EXTRACT_PROMPT),
+        ("human", f"Subject: {e['subject']}\n\n{e['body']}"),
+    ]
+    try:
+        llm = get_llm().with_structured_output(EmailRead)
+    except ValueError:
+        return {
+            "read": None,
+            "model_calls": 0,
+            "problems": [
+                "Model not configured, so the email cannot be read; enter the lines by hand"
+            ],
+        }
+    for attempt in (1, 2):
+        try:
+            return {"read": llm.invoke(msgs), "model_calls": attempt}
+        except Exception as err:  # noqa: BLE001 — bad output or provider down: a person reads it, never a 500
+            last = err
+    return {
+        "read": None,
+        "model_calls": 2,
+        "problems": [f"Model could not read the email ({type(last).__name__})"],
+    }
+
+
+def verify_extraction(s: EmailState) -> dict:
+    if s["read"] is None:
+        return {}
+    v = verify(s["read"], s["email"]["body"])
+    problems = v["problems"]
+    if s["read"].kind == "other" and not problems:
+        problems = ["Not a claim or a status query; a person should reply"]
+    return {"verified": v, "problems": problems}
+
+
+def route_email(s: EmailState) -> str:
+    if s.get("problems"):
+        return END
+    return "lookup_claim" if s["read"].kind == "status_query" else "check_lines"
+
+
+def lookup_claim(s: EmailState) -> dict:
+    """Status query: by claim number, or by stockist + batch when the stockist has no number (EML-026)."""
+    e, v = s["email"], s["verified"]
+    if v["claim_numbers"]:
+        return {"status": [T.claim_status(n) for n in v["claim_numbers"]]}
+    batches = regex_batches(e["body"])
+    if not batches:
+        return {"problems": ["Status query without a claim number or batch"]}
+    return {
+        "status": [
+            {
+                "stockist_code": e["stockist_code"],
+                "batch_no": b,
+                "claims": T.claim_history(e["stockist_code"], b),
+            }
+            for b in batches
+        ]
+    }
+
+
+def _claim_type(line: dict, received: date) -> str:
+    """Expiry claims are typed by date, in code; transit types only when the email says so."""
+    if line["transit_claim"]:
+        return line["transit_claim"]
+    b = T.batch_record(line["batch_no"])
+    expiry = b["expiry_date"] if b["found"] else line["expiry_claimed"]
+    return config.EXPIRED if expiry and expiry < received else config.NEAR_EXPIRY
+
+
+def check_lines(s: EmailState) -> dict:
+    e = s["email"]
+    said_resend = bool(RESEND.search(e["subject"] + " " + e["body"]))
+    vlines = s["verified"]["lines"]
+    claims = [
+        {
+            "claim_no": "",
+            "claim_date": e["received_date"],
+            "stockist_code": e["stockist_code"],
+            "batch_no": ln["batch_no"],
+            "qty": ln["qty"],
+            "claim_type": _claim_type(ln, e["received_date"]),
+            "invoice_ref": ln["invoice_ref"],
+            "expiry_claimed": ln["expiry_claimed"],
+            # Earlier lines of this email on the same batch count as earlier claims (EML-013).
+            "earlier_in_email": [
+                {
+                    "claim_no": f"line {j} of this email",
+                    "qty_claimed": prev["qty"],
+                    "status": "In this email",
+                }
+                for j, prev in enumerate(vlines[:i], 1)
+                if prev["batch_no"] == ln["batch_no"]
+            ],
+            "said_resend": said_resend,
+        }
+        for i, ln in enumerate(vlines)
+    ]
+    finals = graph.batch([{"claim": c, "checks": []} for c in claims])
+    lines = [
+        {"claim": c, "reading_notes": ln["notes"], **_claim_result(f)}
+        for c, ln, f in zip(claims, s["verified"]["lines"], finals)
+    ]
+    return {
+        "lines": lines,
+        "model_calls": s["model_calls"] + sum(ln["model_calls"] for ln in lines),
+    }
+
+
+email_builder = StateGraph(EmailState)
+email_builder.add_node("extract_claim", extract_claim)
+email_builder.add_node("verify_extraction", verify_extraction)
+email_builder.add_node("lookup_claim", lookup_claim)
+email_builder.add_node("check_lines", check_lines)
+email_builder.add_edge(START, "extract_claim")
+email_builder.add_edge("extract_claim", "verify_extraction")
+email_builder.add_conditional_edges(
+    "verify_extraction",
+    route_email,
+    {"lookup_claim": "lookup_claim", "check_lines": "check_lines", END: END},
+)
+email_builder.add_edge("lookup_claim", END)
+email_builder.add_edge("check_lines", END)
+email_graph = email_builder.compile()
+
+
+def run_email(email: Email) -> dict:
+    final = email_graph.invoke({"email": email, "problems": []})
+    read = final.get("read")
+    if final.get("problems"):
+        outcome = R.NEEDS_PERSON
+    else:
+        outcome = "STATUS" if read.kind == "status_query" else "CLAIM LINES"
+    return {
+        "outcome": outcome,
+        "problems": final.get("problems", []),
+        "read": read.model_dump() if read else None,
+        "lines": final.get("lines", []),
+        "status": final.get("status", []),
+        "model_calls": final.get("model_calls", 0),
     }

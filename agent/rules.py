@@ -129,8 +129,11 @@ def check_quantity(qty: int, supplied: dict, earlier: list[dict]) -> dict:
     )
 
 
-def check_earlier_claims(qty: int, earlier: list[dict]) -> dict:
-    """§5.6: look for an earlier claim on the same stockist and batch. Same quantity, not rejected = a repeat."""
+def check_earlier_claims(
+    qty: int, earlier: list[dict], said_resend: bool = False
+) -> dict:
+    """§5.6: look for an earlier claim on the same stockist and batch. Same quantity, not rejected = a repeat.
+    `earlier` may include earlier lines of the same email; `said_resend` is the stockist saying it is a resend."""
     live = [c for c in earlier if c["status"] != "Rejected"]
     same = [c for c in live if c["qty_claimed"] == qty]
     if same:
@@ -144,6 +147,12 @@ def check_earlier_claims(qty: int, earlier: list[dict]) -> dict:
             "earlier_claims",
             DOUBT,
             f"Earlier claim(s) on this batch: {', '.join(c['claim_no'] for c in live)}",
+        )
+    if said_resend:
+        return _r(
+            "earlier_claims",
+            DOUBT,
+            "Stockist says this is a resend, but no earlier claim is in the register; check the inbox before crediting",
         )
     return _r("earlier_claims", PASS, "No earlier claim on this stockist and batch")
 
@@ -162,6 +171,12 @@ def check_invoice(
             "invoice",
             DOUBT,
             f"Invoice {invoice_ref} not in the sales data (it may predate Apr 2024)",
+        )
+    if not stockist_code:
+        return _r(
+            "invoice",
+            DOUBT,
+            f"Invoice {invoice_ref} was billed to {invoice['stockist_code']}; the sender has no stockist code, so confirm it is them",
         )
     if invoice["stockist_code"] != stockist_code:
         return _r(

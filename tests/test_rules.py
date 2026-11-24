@@ -104,6 +104,8 @@ def test_earlier_claims_same_qty_is_a_repeat():
         == R.PASS
     )
     assert R.check_earlier_claims(272, [])["result"] == R.PASS
+    # Stockist says "resend" but the register has nothing: a person checks the inbox (EML-022).
+    assert R.check_earlier_claims(272, [], said_resend=True)["result"] == R.DOUBT
 
 
 def test_invoice_must_match_stockist_and_batch():
@@ -113,6 +115,8 @@ def test_invoice_must_match_stockist_and_batch():
     )  # §5.4 needs AM approval
     assert R.check_invoice("INV/1", {"found": False}, "STK1", "B1")["result"] == R.DOUBT
     assert R.check_invoice("INV/1", inv, "STK2", "B1")["result"] == R.FAIL
+    # Sender with no stockist code (EML-011): cannot say the invoice is someone else's.
+    assert R.check_invoice("INV/1", inv, "", "B1")["result"] == R.DOUBT
     assert R.check_invoice("INV/1", inv, "STK1", "B2")["result"] == R.FAIL
     assert R.check_invoice("INV/1", inv, "STK1", "B1")["result"] == R.PASS
 

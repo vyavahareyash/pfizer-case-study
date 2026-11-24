@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 
 import agent.graph as g
+from agent.extract import EmailRead, LineRead
 from app import app
 
 # F-039: CLM-2605-04488 repeats CLM-2603-01616 (STK0025, batch F2440122, 272 packs).
@@ -76,3 +77,77 @@ def test_bad_input_is_refused_before_the_graph():
 
 def test_health():
     assert TestClient(app).get("/api/health").json()["ok"] is True
+
+
+# --- /api/email: the fake model returns a fixed reading; everything after it is real code and data.
+class FakeReader(FakeLLM):
+    def __init__(self, read, text="Explained."):
+        super().__init__(text)
+        self.read = read
+
+    def with_structured_output(self, schema):
+        reader = self
+
+        class _R:
+            def invoke(self, messages):
+                return reader.read
+
+        return _R()
+
+
+def _email(monkeypatch, llm, **email):
+    monkeypatch.setattr(g, "get_llm", lambda: llm)
+    r = TestClient(app).post("/api/email", json=email)
+    assert r.status_code == 200
+    return r.json()
+
+
+EML_013 = (
+    "1. Cetirizine syp, batch L2430266, exp Oct-26, 61 strips, inv INV/S02/2504/036190\n"
+    * 2
+)
+
+
+def test_same_line_twice_in_one_email_rejects_the_second(monkeypatch):
+    line = LineRead(
+        batch_as_written="L2430266",
+        qty_as_written="61 strips",
+        expiry_as_written="Oct-26",
+        invoice_as_written="INV/S02/2504/036190",
+    )
+    body = _email(
+        monkeypatch,
+        FakeReader(EmailRead(kind="claim", lines=[line, line])),
+        received_date="2026-10-08",
+        stockist_code="STK0146",
+        body=EML_013,
+    )
+    assert body["outcome"] == "CLAIM LINES"
+    assert [ln["verdict"] for ln in body["lines"]] == ["ELIGIBLE", "REJECT"]
+    assert "line 1 of this email" in body["lines"][1]["checks"][4]["reason"]
+    assert body["model_calls"] == 3  # one reading + one explanation per line
+
+
+def test_status_query_for_unknown_claim_says_not_found(monkeypatch):
+    read = EmailRead(kind="status_query", claim_numbers_as_written=["CLM-2609-99999"])
+    body = _email(
+        monkeypatch,
+        FakeReader(read),
+        received_date="2026-10-10",
+        stockist_code="STK0099",
+        body="Status of claim CLM-2609-99999 please.",
+    )
+    assert body["outcome"] == "STATUS"
+    assert body["status"] == [{"found": False, "claim_no": "CLM-2609-99999"}]
+
+
+def test_email_without_model_key_goes_to_a_person(monkeypatch):
+    def no_key():
+        raise ValueError("OPENROUTER_API_KEY is not set.")
+
+    monkeypatch.setattr(g, "get_llm", no_key)
+    r = TestClient(app).post(
+        "/api/email", json={"received_date": "2026-10-10", "body": "batch K2300101"}
+    )
+    assert r.json()["outcome"] == "NEEDS A PERSON"
+    assert r.json()["model_calls"] == 0
