@@ -57,7 +57,9 @@ All from `data/claim_emails.csv`:
 | `POST /api/allocation` | Part B: allocation review for a snapshot date (`GET /api/allocation/dates`) |
 | `POST /api/schemes` | Part C: quarter-end scheme review replay (`GET /api/schemes/quarters`) |
 | `GET /api/runs` | Records of the saved scheduled runs (model, prompt versions, data, commit, tokens, cost) |
-| `GET /api/runs/{part}/latest` | One saved run with its results (`claims`, `allocation`, `schemes`) |
+| `GET /api/runs/{part}/latest` | One saved run with its results (`claims`, `allocation`, `schemes`, `scenarios`) |
+| `GET /api/scenarios` | The scenario catalog = check set (`checks/check_set.csv`) |
+| `POST /api/scenarios/{id}/run` | Run one scenario: expected vs actual, output, run record |
 
 ```bash
 curl -s -X POST localhost:8000/api/claim -H 'Content-Type: application/json' -d '{
