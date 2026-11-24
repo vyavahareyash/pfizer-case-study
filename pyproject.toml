@@ -10,18 +10,19 @@ dependencies = [
     "langchain-openai==1.7.4",
     "langgraph==1.2.20",
     "python-dotenv==1.2.3",
-    "google-genai>=0.1.0",
     "pandas>=3.1.1",
+]
+
+[dependency-groups]
+# Local tooling (notebooks, scripts, lint); kept out of the Vercel bundle.
+dev = [
+    "nbconvert>=7.17.2",
+    "pre-commit>=4.7.0",
+    "google-genai>=0.1.0",
     "tqdm>=4.70.1",
     "ipykernel>=7.4.0",
     "ruff>=0.17.5",
     "pillow>=13.0.0",
     "pypdf>=7.1.1",
     "matplotlib>=3.11.2",
-]
-
-[dependency-groups]
-dev = [
-    "nbconvert>=7.17.2",
-    "pre-commit>=4.7.0",
 ]
