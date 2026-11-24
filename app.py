@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
-from agent import runs, tools
+from agent import runs, scenarios, tools
 from agent.allocation import run_allocation
 from agent.data import tables
 from agent.graph import run_claim, run_email
@@ -128,6 +128,26 @@ def get_run(part: str, run_id: str = "latest"):
     if run is None:
         return JSONResponse({"error": f"No saved run {part}/{run_id}"}, status_code=404)
     return run
+
+
+@app.get("/api/scenarios")
+def list_scenarios():
+    """The scenario catalog = the check set: input, expected result, why, and who agreed it."""
+    return [
+        {k: v for k, v in r.items() if k != "agreed_by" or v}
+        for r in scenarios.catalog()
+    ]
+
+
+@app.post("/api/scenarios/{scenario_id}/run")
+def run_scenario(scenario_id: str):
+    """Run one scenario through the real product code: expected vs actual, the output and its run record."""
+    out = scenarios.run_scenario(
+        scenario_id, model_available=bool(os.getenv("OPENROUTER_API_KEY"))
+    )
+    if "error" in out:
+        return JSONResponse(out, status_code=404)
+    return out
 
 
 @app.get("/")

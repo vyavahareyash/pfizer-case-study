@@ -57,6 +57,24 @@ PARTS = {
         ],
         "prompts": {"explain_scheme": schemes.EXPLAIN},
     },
+    "scenarios": {
+        "schedule": "on every change, and before the panel: the whole check set",
+        "data": [
+            "claim_emails.csv",
+            "expiry_claims.csv",
+            "primary_sales.csv",
+            "batch_master.csv",
+            "sku_master.csv",
+            "stockist_master.csv",
+            "cnf_stock_snapshot.csv",
+        ],
+        "prompts": {
+            "extract_claim": extract.EXTRACT_PROMPT,
+            "explain_claim": claims_graph.EXPLAIN,
+            "explain_allocation": allocation.EXPLAIN,
+            "explain_scheme": schemes.EXPLAIN,
+        },
+    },
 }
 
 
@@ -201,6 +219,12 @@ def run_part(part: str, params: dict) -> dict:
         return record(part, params, allocation.run_allocation, params["as_of"])
     if part == "schemes":
         return record(part, params, schemes.run_schemes, params["quarter"])
+    if part == "scenarios":
+        from agent import scenarios  # imports this module, so loaded here
+
+        return record(
+            part, params, scenarios.run_all, params.get("model_available", True)
+        )
     raise ValueError(f"Unknown part {part}")
 
 

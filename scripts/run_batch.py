@@ -22,7 +22,9 @@ from agent import runs, tools
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
-        "--part", choices=["claims", "allocation", "schemes", "all"], default="all"
+        "--part",
+        choices=["claims", "allocation", "schemes", "scenarios", "all"],
+        default="all",
     )
     ap.add_argument(
         "--received-to",
@@ -41,12 +43,16 @@ def main():
         "claims": {"received_to": a.received_to},
         "allocation": {"as_of": a.as_of or tools.snapshot_dates()[-1]},
         "schemes": {"quarter": a.quarter or tools.scheme_quarters()[-1]},
+        "scenarios": {},
     }
     for part in jobs if a.part == "all" else [a.part]:
         params = jobs[part]
         run = runs.run_part(part, params)
         if part == "claims":
             run_id = str(run["result"]["summary"]["received_to"])
+        elif part == "scenarios":
+            run_id = run["record"]["generated_at"][:10]  # the day the check set was run
+            print(f"           score: {run['result']['score']}")
         else:
             run_id = str(params.get("as_of") or params.get("quarter"))
         path = runs.save(run, run_id)

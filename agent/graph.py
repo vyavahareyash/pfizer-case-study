@@ -243,9 +243,13 @@ def _facts(s: State) -> str:
 @traced("model")
 def explain(s: State) -> dict:
     try:
-        reply = get_llm().invoke([("system", EXPLAIN), ("human", _facts(s))])
+        llm = get_llm()
     except ValueError:  # no API key: the checks still stand, the template explains them
         return {"explanation": "", "model_calls": 0}
+    try:
+        reply = llm.invoke([("system", EXPLAIN), ("human", _facts(s))])
+    except Exception:  # noqa: BLE001 — provider down or timed out: the verdict stands, the template explains
+        return {"explanation": "", "model_calls": 1}
     return {"explanation": reply.content, "model_calls": 1}
 
 
