@@ -40,7 +40,7 @@ def test_ask_runs_the_tool_loop(monkeypatch):
     )
     assert r.status_code == 200
     body = r.json()
-    assert "30-09-2025" in body["evidence"][0]
+    assert "2025, 9, 30" in body["evidence"][0]  # batch_record now returns real dates
     assert body["model_calls"] == 2
 
 
