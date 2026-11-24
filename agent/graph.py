@@ -252,8 +252,8 @@ def explain(s: State) -> dict:
 
 def numbers_grounded(text: str, facts: str) -> bool:
     """Every digit run in the text must appear in the facts (accuracy bar rule 2).
-    Thousands separators are dropped first, so "18,002" is checked as 18002, not as 18 and 002."""
-    text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
+    Digit-group commas are dropped first, so "18,002" and Indian "2,32,198" are checked as 18002 and 232198."""
+    text = re.sub(r"(?<=\d),(?=\d{2})", "", text)
     return set(re.findall(r"\d+", text)) <= set(re.findall(r"\d+", facts))
 
 

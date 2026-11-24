@@ -388,3 +388,82 @@ def move_checks(p: dict) -> list[dict]:
         ),
     ]
     return checks
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Part C: quarter-end scheme orders. Trade terms policy Doc 02; values in config.py. Plain functions.
+
+INFO = "INFO"  # shown for transparency, never changes a verdict
+APPROVE_TERMS, HOLD_TERMS, CFO_APPROVAL = (
+    "APPROVE TERMS",
+    "HOLD SCHEME TERMS",
+    "NEEDS CFO APPROVAL",
+)
+
+
+def free_if_filled(ordered: int, scheme_code: str, pts_inr: float) -> float:
+    """Free goods at PTS the order earns if filled in full (tier from the code's last letter)."""
+    return ordered * config.SCHEME_FREE_PER_PACK.get(scheme_code[-1:], 0) * pts_inr
+
+
+def check_min_order(ordered: int, prev_months: list[dict]) -> dict:
+    """Doc 02 p.5: at least 1.5x the stockist's average monthly purchase of the SKU over the previous 3 months."""
+    months = ", ".join(f"{m['month']}: {m['invoiced']}" for m in prev_months)
+    avg = sum(m["invoiced"] for m in prev_months) / len(prev_months)
+    if avg == 0:
+        return _r(
+            "min_order",
+            DOUBT,
+            f"No purchases of this SKU in the previous {len(prev_months)} months ({months}); the minimum cannot "
+            "be set, a person decides",
+        )
+    multiple = round(ordered / avg, 2)
+    minimum = math.ceil(config.SCHEME_MIN_ORDER_MULTIPLE * avg)
+    verdict = PASS if multiple >= config.SCHEME_MIN_ORDER_MULTIPLE else FAIL
+    return _r(
+        "min_order",
+        verdict,
+        f"Ordered {ordered} = {multiple}x the 3-month average of {round(avg, 1)} ({months}); minimum is "
+        f"{config.SCHEME_MIN_ORDER_MULTIPLE}x = {minimum} packs (Doc 02 p.5)",
+    )
+
+
+def check_cap(committed_after: float, quarter_primary: float) -> dict:
+    """Doc 02 p.2: free goods in the quarter at PTS within 3% of the quarter's primary; above it needs the CFO."""
+    pct = round(committed_after / quarter_primary * 100, 2) if quarter_primary else None
+    over = pct is not None and pct > config.SCHEME_CAP_PCT
+    return _r(
+        "cap",
+        DOUBT if over else PASS,
+        f"Free goods committed this quarter incl. this order: ₹{round(committed_after)} = {pct}% of the "
+        f"quarter's primary ₹{round(quarter_primary)}; cap {config.SCHEME_CAP_PCT:g}%"
+        + (
+            "; above the cap needs CFO approval as well as the NSM (Doc 02 p.2)"
+            if over
+            else " (Doc 02 p.2)"
+        ),
+    )
+
+
+def check_stock_norm() -> dict:
+    return _r(
+        "stockist_stock",
+        INFO,
+        "Cannot be checked: no scheme if the stockist holds more than 2.5 months of secondary sales (Doc 02 p.3), "
+        "but no secondary sales data is received",
+    )
+
+
+def decide_scheme_line(checks: list[dict]) -> str:
+    """Below the minimum → hold terms; no history → a person; over the cap → CFO; else approve terms."""
+    by = {c["check"]: c["result"] for c in checks}
+    if by.get("min_order") == FAIL:
+        return HOLD_TERMS
+    if by.get("min_order") == DOUBT:
+        return NEEDS_PERSON
+    if by.get("cap") == DOUBT:
+        return CFO_APPROVAL
+    return APPROVE_TERMS
+
+
+SCHEME_SEVERITY = [HOLD_TERMS, NEEDS_PERSON, CFO_APPROVAL, APPROVE_TERMS]

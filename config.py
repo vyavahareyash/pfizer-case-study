@@ -28,3 +28,14 @@ SHORT_COVER_MONTHS = 0.5  # pilot threshold, not policy: below half a month of c
 STRANDED_SNAPSHOTS = (
     3  # pilot rule (nb03 D-04): qty unchanged across three monthly snapshots
 )
+
+# Part C, schemes. Trade terms policy Doc 02 unless marked otherwise.
+SCHEME_CAP_PCT = 3.0  # p.2: free goods at PTS in a quarter "must not exceed 3% of the quarter's primary sales value"
+SCHEME_MIN_ORDER_MULTIPLE = (
+    1.5  # p.5: minimum order is "1.5 times the stockist's average monthly purchase"
+)
+SCHEME_HISTORY_MONTHS = 3  # p.5: "over the previous three months"
+SCHEME_FREE_PER_PACK = {
+    "A": 2 / 10,
+    "B": 1 / 10,
+}  # circular tiers 10+2 and 10+1 (nb02 S-02)

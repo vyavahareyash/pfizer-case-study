@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_orders(load_orders)
+	load_primary(load_primary)
+	load_claim_back(load_claim_back)
+	check_lines(check_lines)
+	group(group)
+	explain(explain)
+	guard(guard)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_claim_back;
+	__start__ --> load_orders;
+	__start__ --> load_primary;
+	check_lines --> group;
+	explain --> guard;
+	group --> explain;
+	load_claim_back --> check_lines;
+	load_orders --> check_lines;
+	load_primary --> check_lines;
+	guard --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

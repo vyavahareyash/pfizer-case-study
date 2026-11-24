@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from agent.allocation import allocation_graph
 from agent.graph import email_graph, graph
+from agent.schemes import scheme_graph
 
 MODEL_NODES = {"explain", "extract_claim"}  # every other node is plain code
 
@@ -55,6 +56,7 @@ def main(out_dir: Path = ROOT / "docs"):
         "claims_graph": graph,
         "email_graph": email_graph,
         "allocation_graph": allocation_graph,
+        "scheme_graph": scheme_graph,
     }.items():
         g = compiled.get_graph()
         (out_dir / f"{name}.mmd").write_text(g.draw_mermaid())

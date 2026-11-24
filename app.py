@@ -16,6 +16,7 @@ from agent import tools
 from agent.allocation import run_allocation
 from agent.data import tables
 from agent.graph import run_claim, run_email
+from agent.schemes import run_schemes
 
 app = FastAPI(title="Project Sankalp pilot")
 ROOT = Path(__file__).resolve().parent
@@ -88,6 +89,22 @@ class AllocationIn(BaseModel):
 def allocation(body: AllocationIn):
     """Part B: allocation review for one snapshot date: moves, SKUs with no source, stranded batches."""
     return run_allocation(body.as_of)
+
+
+@app.get("/api/schemes/quarters")
+def scheme_quarters():
+    """Quarters with scheme orders and 3 months of purchase history before them."""
+    return tools.scheme_quarters()
+
+
+class SchemesIn(BaseModel):
+    quarter: str = Field(pattern=r"^FY\d{2}Q[1-4]$")
+
+
+@app.post("/api/schemes")
+def schemes(body: SchemesIn):
+    """Part C: quarter-end scheme review (replay): every scheme order line checked, grouped by stockist."""
+    return run_schemes(body.quarter)
 
 
 @app.get("/")

@@ -4,6 +4,8 @@ Each lookup is a plain function over the cleaned tables (agent/data.py) and retu
 used (invoice_no, claim_no) so every number on screen has its evidence.
 """
 
+import functools
+
 import pandas as pd
 
 from agent.data import tables
@@ -240,3 +242,126 @@ def fefo_breach(as_of) -> dict:
 def pts(sku_code: str) -> float | None:
     hit = tables()["sku"].set_index("sku_code").pts_inr.get(_code(sku_code))
     return None if hit is None or pd.isna(hit) else float(hit)
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Part C: quarter-end scheme orders (primary_sales.csv lines with a scheme_code). No scheme master exists in
+# the data pack; tiers come from the scheme code's last letter (A = 10+2, B = 10+1).
+
+
+@functools.lru_cache(maxsize=1)
+def _monthly_purchases() -> pd.DataFrame:
+    """Packs invoiced per stockist x SKU x month (all lines, scheme or not), months as columns."""
+    s = tables()["sales"]
+    return (
+        s.assign(month=s.invoice_date.dt.to_period("M"))
+        .groupby(["stockist_code", "sku_code", "month"])
+        .invoiced_qty.sum()
+        .unstack(fill_value=0)
+    )
+
+
+def scheme_quarters() -> list[str]:
+    """Quarters whose scheme orders have three full months of purchase history before them."""
+    s = tables()["sales"]
+    first = s.invoice_date.min().to_period("M")
+    q = (
+        s[s.scheme_code != ""]
+        .groupby("fy_quarter")
+        .invoice_date.min()
+        .dt.to_period("M")
+    )
+    return sorted(k for k, m in q.items() if (m - first).n >= 3)
+
+
+def scheme_orders(quarter: str, months_back: int = 3) -> list[dict]:
+    """Every scheme order line in a quarter (first row of each order line), oldest first, with what was
+    shipped on the whole line and the stockist's purchases of that SKU in each of the previous months."""
+    s = tables()["sales"]
+    q = s[(s.fy_quarter == quarter) & (s.scheme_code != "")]
+    shipped = q.groupby("order_line").agg(
+        invoiced_total=("invoiced_qty", "sum"), free_total=("free_qty", "sum")
+    )
+    first = q[q.ordered_qty > 0].join(shipped, on="order_line")
+    monthly = _monthly_purchases()
+    out = []
+    for _, r in first.sort_values(
+        ["invoice_date", "invoice_no", "sku_code"]
+    ).iterrows():
+        m = r.invoice_date.to_period("M")
+        prev = [m - k for k in range(months_back, 0, -1)]
+        hist = (
+            monthly.loc[(r.stockist_code, r.sku_code)]
+            if (r.stockist_code, r.sku_code) in monthly.index
+            else None
+        )
+        out.append(
+            {
+                **_plain(
+                    r[
+                        [
+                            "invoice_no",
+                            "invoice_date",
+                            "cnf_code",
+                            "stockist_code",
+                            "sku_code",
+                            "ordered_qty",
+                            "invoiced_total",
+                            "free_total",
+                            "pts_inr",
+                            "scheme_code",
+                        ]
+                    ]
+                ),
+                "prev_months": [
+                    {
+                        "month": str(p),
+                        "invoiced": int(hist.get(p, 0)) if hist is not None else 0,
+                    }
+                    for p in prev
+                ],
+            }
+        )
+    return out
+
+
+def quarter_primary(quarter: str) -> float:
+    s = tables()["sales"]
+    return float(s[s.fy_quarter == quarter].net_value_inr.sum())
+
+
+def claim_back_rates(before) -> dict:
+    """Per stockist: packs supplied on batches they received under a scheme and that expired before `before`,
+    and the near-expiry/expired packs claimed back on those batches (not rejected). Evidence only."""
+    t = tables()
+    s, c, b = t["sales"], t["claims"], t["batch"]
+    expiry = b.set_index("batch_no").expiry_date
+    lines = s[~s.not_supplied].assign(packs=lambda d: d.invoiced_qty + d.free_qty)
+    pairs = set(
+        zip(
+            lines[lines.scheme_code != ""].stockist_code,
+            lines[lines.scheme_code != ""].batch_no,
+        )
+    )
+    lines = lines[[p in pairs for p in zip(lines.stockist_code, lines.batch_no)]]
+    lines = lines[lines.batch_no.map(expiry) < pd.Timestamp(before)]
+    supplied = lines.groupby("stockist_code").packs.sum()
+    ne = c[c.claim_type.isin(["Near expiry", "Expired"]) & (c.status != "Rejected")]
+    ne = ne[[p in pairs for p in zip(ne.stockist_code, ne.batch_no)]]
+    ne = ne[ne.batch_no.map(expiry) < pd.Timestamp(before)]
+    claimed = ne.groupby("stockist_code").qty_claimed.sum()
+    return {
+        k: {
+            "scheme_batch_packs": int(v),
+            "claimed_packs": int(claimed.get(k, 0)),
+            "rate_pct": round(claimed.get(k, 0) / v * 100, 2) if v else None,
+        }
+        for k, v in supplied.items()
+    }
+
+
+def quarter_start(quarter: str):
+    """First invoice date in the quarter (None if the quarter has no sales)."""
+    s = tables()["sales"]
+    d = s[s.fy_quarter == quarter].invoice_date.min()
+    return None if pd.isna(d) else d.date()
