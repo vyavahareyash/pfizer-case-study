@@ -8,53 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="note.css">
-<style>
-  /* Submission version: exactly two A4 pages (brief: "Discovery note, 2 pages").
-     Screen shows the two sheets as they print; under 900px it falls back to one column. */
-  body { max-width: none; padding: 24px 16px 60px; background: #e9e7e1; font-size: 12px; line-height: 1.45; }
-  .sheet { width: 210mm; height: 297mm; margin: 0 auto 24px; padding: 12mm 13mm; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.12); overflow: hidden; display: flex; flex-direction: column; }
-  h1 { font-size: 25px; }
-  h2 { font-size: 16px; margin: 12px 0 5px; display: flex; gap: 8px; align-items: baseline; }
-  h2 .n { font: 600 11px/1 var(--sans); color: var(--ink-3); letter-spacing: 0.08em; }
-  p { margin: 0 0 6px; }
-  .dek { font-size: 13.5px; margin-top: 6px; }
-  .masthead { padding-bottom: 9px; margin-bottom: 4px; }
-  .masthead .meta { margin-top: 7px; font-size: 10.5px; }
-  table { font-size: 10.5px; margin: 4px 0 2px; }
-  th { font-size: 8.5px; padding: 4px 6px 4px 0; }
-  td { padding: 5px 6px 5px 0; line-height: 1.35; }
-  td.ev { font: 400 9px/1.4 var(--mono); color: var(--ink-2); }
-  .rank { font-size: 15px; }
-  .note { font-size: 10.5px; color: var(--ink-2); }
-  .box { padding: 9px 12px; margin: 8px 0; }
-  .quote { margin: 6px 0; }
-  .quote p { font-size: 13px; }
-  .stack { height: 22px; margin: 6px 0 4px; }
-  .stack-key { font-size: 10px; gap: 8px; }
-  .stack-key b { font-size: 14px; }
-  .pagefoot { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 9px; color: var(--ink-3); }
-  ul.tight { margin: 0; padding-left: 16px; }
-  ul.tight li { margin: 1px 0; }
-  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
-  @media screen and (max-width: 900px) {
-    body { background: var(--paper); padding: 24px 16px; }
-    .sheet { width: auto; height: auto; padding: 0; box-shadow: none; overflow: visible; margin-bottom: 32px; }
-    .two { grid-template-columns: 1fr; }
-    .tablewrap { overflow-x: auto; }
-    .tablewrap table { min-width: 640px; }
-  }
-  @page { size: A4; margin: 0; }
-  @media print {
-    body { background: #fff; padding: 0; font-size: 12px; }
-    .sheet { margin: 0; box-shadow: none; break-after: page; }
-    h1 { font-size: 25px; }
-    h2 { font-size: 16px; }
-    .dek { font-size: 13.5px; }
-    table { font-size: 10.5px; }
-    .quote p { font-size: 13px; }
-    .src { font-size: 9px; }
-  }
-</style>
+<link rel="stylesheet" href="paged.css">
 </head>
 <body>
 

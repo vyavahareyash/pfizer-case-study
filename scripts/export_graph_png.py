@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the compiled LangGraphs (agent/graph.py) to docs/<name>.png and docs/<name>.mmd:
+"""Render the compiled LangGraphs (agent/graph.py) to docs/<name>.png, .svg and .mmd:
 claims_graph (one claim line) and email_graph (claim email; each line runs claims_graph).
 
 Draws from get_graph(), so the picture is always the graph that runs. Renders offline with Graphviz
@@ -61,9 +61,17 @@ def main(out_dir: Path = ROOT / "docs"):
         g = compiled.get_graph()
         (out_dir / f"{name}.mmd").write_text(g.draw_mermaid())
         png = out_dir / f"{name}.png"
+        dot = to_dot(g)
         subprocess.run(
             ["dot", "-Tpng", "-Gdpi=160", "-o", str(png)],
-            input=to_dot(g),
+            input=dot,
+            text=True,
+            check=True,
+        )
+        # SVG for the architecture note (docs/architecture_note.html): sharp in print.
+        subprocess.run(
+            ["dot", "-Tsvg", "-o", str(png.with_suffix(".svg"))],
+            input=dot,
             text=True,
             check=True,
         )
