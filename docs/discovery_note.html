@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankalp Discovery Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="note.css">
+<script src="charts.js"></script>
+</head>
+<body>
+
+<!-- ============================== MASTHEAD ============================== -->
+<header class="masthead">
+  <div class="kicker">Project Sankalp · Discovery note · Deliverable 1</div>
+  <h1 style="margin-top:12px">Short and long at the same time, and the forecast is not why</h1>
+  <p class="dek">The CFO asked for an AI forecasting tool. We followed the claims, the stock and the schemes
+    through six client documents, six voice notes, thirty claim emails and two and a half years of transactions.
+    The money is lost in places a forecast does not reach: quarter-end schemes, a frozen allocation split, a
+    warehouse system nobody checked, and claims nobody compares with history.</p>
+  <div class="meta">
+    <span><b>For</b> Rohan Mehta (CFO) and the Sankalp SteerCo</span>
+    <span><b>Version</b> 1.0 · 25 Nov 2026</span>
+    <span><b>Money</b> ₹ at PTS per year (FY26Q3–FY27Q2) unless marked one-off</span>
+  </div>
+</header>
+
+<div class="heroes">
+  <div class="hero">
+    <div class="big num">0.33% <small>→</small> 3.05%</div>
+    <div class="what">Near-expiry and expiry claims as a share of primary sales, FY25 H1 → FY27 H1. The CFO's alarm is real.</div>
+    <div class="src">F-021 · nb01</div>
+  </div>
+  <div class="hero">
+    <div class="big num">88.4%</div>
+    <div class="what">of the claim bill sits on stock that was sold under a quarter-end scheme.</div>
+    <div class="src">F-045 · nb07</div>
+  </div>
+  <div class="hero">
+    <div class="big num">0.24 <small>vs</small> 3.80</div>
+    <div class="what">Months of stock cover at Lucknow vs Hooghly on 30 Sep 2026. National cover is 1.9 months.</div>
+    <div class="src">F-035, F-038 · nb04, nb07</div>
+  </div>
+  <div class="hero">
+    <div class="big num">7.9%</div>
+    <div class="what">of claim value is ordinary expiry that a better forecast could touch: ₹42.89 lakh of ₹5.46 cr.</div>
+    <div class="src">F-045 · nb07</div>
+  </div>
+</div>
+
+<!-- ============================== IN BRIEF ============================== -->
+<section>
+  <div class="kicker">In brief</div>
+  <h2 style="margin-top:8px">Six problems, ranked by money</h2>
+  <p class="muted" style="font-size:0.9em">Kinds of money differ (revenue lost, credit notes paid, stock at risk), so they are shown side by side and never added.
+    Bars share one ₹ scale. Every figure traces to a Fact Book row (F-…) and the notebook that computed it (nb…).</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>Problem</th><th class="r" style="width:118px">₹ a year</th><th>Kind</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td class="rank">1</td><td><b>The North runs out while its orders grow.</b> Lucknow's share of orders rose from 15.3% to 20.7%; on 30 Sep 2026 it had 0.24 months of cover and 23 of 36 SKUs out. <span class="src">F-035–37 · nb04</span></td>
+        <td class="r num">₹12.68 cr<div class="inrbar rev" style="width:100%"></div></td><td>revenue at risk</td><td>Vaishali Kapoor, Kavita Rao</td></tr>
+      <tr><td class="rank">2</td><td><b>Scheme stock comes back as expiry claims.</b> Claimed at 7.47% of packs vs 1.16% without a scheme, a median 13 months later. <span class="src">F-028, F-045 · nb02, nb07</span></td>
+        <td class="r num">₹4.83 cr<div class="inrbar" style="width:38%"></div></td><td>credit notes</td><td>Arjun Sethi, Rohan Mehta</td></tr>
+      <tr><td class="rank">3</td><td><b>Stock sits in the wrong place.</b> Hooghly holds more than 2 months of 18 of the 23 SKUs the North lacks. <span class="src">F-038 · nb07</span></td>
+        <td class="r num">₹1.47 cr<div class="inrbar ctx" style="width:11.6%"></div></td><td>inventory, one-off</td><td>Kavita Rao</td></tr>
+      <tr><td class="rank">4</td><td><b>Free goods above the 3% cap</b> every quarter FY25Q3–FY27Q1; FY27Q2 dipped under only because half the scheme orders went unfilled. <span class="src">F-027 · nb02</span></td>
+        <td class="r num">₹68.26 lakh<div class="inrbar" style="width:5.4%"></div></td><td>trade spend</td><td>Rohan Mehta</td></tr>
+      <tr><td class="rank">5</td><td><b>Hooghly's new warehouse system broke FEFO.</b> 63–81% of packs ship past an older batch (0% elsewhere); 14 batches unmoved Jul–Sep. <span class="src">F-032–33 · nb03</span></td>
+        <td class="r num">₹22.56 lakh<div class="inrbar ctx" style="width:1.8%"></div></td><td>inventory, one-off</td><td>Subhajit Banerjee</td></tr>
+      <tr><td class="rank">6</td><td><b>Claims credited against policy.</b> 61 repeats credited twice; 64 credited after the 90-day cut-off, rising each quarter. <span class="src">F-039–41 · nb05</span></td>
+        <td class="r num">₹20.42 lakh<div class="inrbar" style="width:1.6%"></div></td><td>credit notes</td><td>Neha Bansal</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--series-2)"></i>revenue at risk</span><span><i style="background:var(--series-1)"></i>cost paid out</span><span><i style="background:var(--context)"></i>stock at risk (one-off)</span></div>
+
+  <div class="box">
+    <h3>What we recommend</h3>
+    <p>Not a forecasting tool. A weekly loop, with a named person deciding, that does three things: <b>checks every claim against
+      history before a credit note</b> (Neha Bansal's team), <b>flags short and long C&amp;Fs with the packs to move</b>
+      (Vaishali Kapoor, Kavita Rao), and <b>flags scheme orders below the policy minimum before quarter-end</b> (Arjun Sethi).
+      Sized at ₹2.45–4.98 cr a year of cost and ₹4.85–9.69 cr of revenue (nb08). Detail on the last pages.</p>
+  </div>
+</section>
+
+<!-- ============================== 1. THE QUESTION ============================== -->
+<section class="chapter">
+  <span class="kicker">1 · The question we were given</span>
+  <h2>"If we are short and long at the same time, our forecast is wrong"</h2>
+  <p class="lede">Project Sankalp began with two numbers getting worse together: expiry returns from the trade, and the fill rate to
+    stockists. The CFO read them as one failure, a forecast that sends stock to the wrong place, and asked for a tool to fix it.</p>
+
+  <div class="quotes">
+    <div class="quote"><p>"I want an AI forecasting tool in place before the Q4 scheme cycle starts in January."</p><div class="who">Rohan Mehta, CFO · D01 p.5</div></div>
+    <div class="quote"><p>"One number going down. Expiry returns as a percentage of sales, back towards 1%."</p><div class="who">Rohan Mehta, CFO, on what success means · D04 p.1</div></div>
+  </div>
+  <p>A vendor was already in the inbox promising "up to 30% improvement in forecast accuracy … within 90 days" (D05 p.5), and the CFO
+    had said "if that is half true, it pays for itself" (D04 p.1). Our first job was to check whether the two symptoms were real, and
+    our second was to find out what was actually causing them.</p>
+
+  <div class="cols">
+    <figure>
+      <figcaption><div class="t">Claims grew ninefold in two years</div><div class="s">Near-expiry + expiry claims, % of primary sales, by half-year</div></figcaption>
+      <div class="chart" id="c-claims"></div>
+      <div class="src">nb01 cell "half-year"; F-021. Blank claim values = qty × PTS (the only rule that reproduces the QBR, F-020).</div>
+    </figure>
+    <figure>
+      <figcaption><div class="t">Fill rate fell, and the QBR overstates it</div><div class="s">Packs invoiced ÷ ordered, % by quarter: our rebuild from raw lines vs the QBR figure</div></figcaption>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Raw data</span><span><i style="background:var(--context)"></i>QBR pack</span></div>
+      <div class="chart" id="c-fill"></div>
+      <div class="src">nb01 fill-rate cells; F-023, Q-009. The QBR has no FY27Q2 figure.</div>
+    </figure>
+  </div>
+  <p><b>Both symptoms hold.</b> Claims rose from 0.33% to 3.05% of primary, which confirms the CFO's "under 1% … about 3%". The fill rate is worse
+    than reported: the QBR says 99.5% for FY26Q1 and the raw lines say 91.7%, under all five definitions we tried. On lines that got
+    any stock at all, fill stays at 92–93%. <b>The fall comes from whole order lines getting nothing</b> (F-023). That was the
+    first hint that the problem is where stock is, not how much was planned.</p>
+</section>
+
+<!-- ============================== 2. HOW WE WORKED ============================== -->
+<section class="chapter">
+  <span class="kicker">2 · How we worked</span>
+  <h2>Listen first, then make every belief face the rows</h2>
+  <p class="lede">Each person we spoke to had a theory, and most theories pointed at another department. We wrote every belief down as a
+    hypothesis, rebuilt the client's own numbers from raw data to check we could trust it, and then tested each belief against
+    the transactions.</p>
+
+  <div class="sources">
+    <div><b>6</b><span>client documents: company overview, trade terms policy, C&amp;F agreement, interview notes, inbox export, QBR pack (D01–D06)</span></div>
+    <div><b>6</b><span>voice notes in 5 languages (Punjabi, Telugu, English, Bengali, Hindi), transcribed and translated</span></div>
+    <div><b>30</b><span>stockist claim emails, read line by line</span></div>
+    <div><b>93,063</b><span>sales lines (Apr 2024–Sep 2026), 4,503 claims, 14 C&amp;F stock snapshots</span></div>
+    <div><b>9</b><span>analysis notebooks → 48 sourced facts and 8 tested beliefs in the Fact Book</span></div>
+  </div>
+
+  <div class="method">
+    <div><b>Listen</b>Interviews, voice notes and email: who believes what, in their words</div>
+    <div><b>Trust check</b>Rebuild the QBR from raw rows before using the data</div>
+    <div><b>Test</b>Turn each belief into a query on sales, claims and stock</div>
+    <div><b>Size</b>Put a ₹ figure on each confirmed problem, with its method</div>
+    <div><b>Own</b>Name the person who can act on it every week</div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Can we trust the data? Mostly, yes</h3>
+      <p style="font-size:0.9em">We rebuilt the eight QBR lines from raw rows for FY26Q1–FY27Q1. Seven match in all five quarters, to the
+        reported precision. The one that doesn't is fill rate. We quote our own figure and its method, and we have asked how the QBR
+        number is made (Q-009).</p>
+      <div class="trust" id="trust"></div>
+      <div class="src">nb01 "Reconciliation summary"; F-019</div>
+    </div>
+    <div>
+      <h3>What the data cannot tell us</h3>
+      <ul style="font-size:0.9em;padding-left:18px;margin:0">
+        <li><b>971 claims</b> are on batches made before Oct 2023, outside the batch master, and 768 of them quote invoices from before the
+          sales file starts. The pilot must say "cannot be verified" (Q-005).</li>
+        <li><b>No forecast or allocation plan</b> is in the data pack, so forecast accuracy can only be taken on trust (Q-012).</li>
+        <li><b>No secondary sales.</b> What stockists sell on to chemists is invisible to Pfizer (F-009), so we infer it from orders and claims.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 3. WHAT PEOPLE TOLD US ============================== -->
+<section class="chapter">
+  <span class="kicker">3 · What people told us</span>
+  <h2>Eight beliefs, eight tests</h2>
+  <p class="lede">Interviews ran 21–23 Oct 2026 across Finance, Supply Chain, Sales, Claims, Distribution and Planning. Field voice notes
+    and the inbox added stockists, a godown supervisor and a sales manager. This is the scoreboard after testing.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Belief</th><th>Who</th><th>What the rows say</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Claims up and fill rate down = a forecasting failure</td><td>Rohan Mehta, CFO</td><td>Both symptoms are real, but 88.4% of claims are scheme stock and national cover is 1.9 months. Only 7.9% of claims are ordinary expiry. <span class="src">H-001</span></td><td><span class="chip no">Refuted as cause</span></td></tr>
+      <tr><td>Quarter-end scheme primary "is not demand"</td><td>Kavita Rao, Supply Chain</td><td>Scheme stock is claimed back at 6× the rate of other stock. <span class="src">H-003</span></td><td><span class="chip yes">Confirmed</span></td></tr>
+      <tr><td>Allocation still on the FY25 split; review never done</td><td>Kavita Rao, Vaishali Kapoor</td><td>Lucknow's order share rose by 5.4 points while its stock fell to 0.24 months of cover. <span class="src">H-005</span></td><td><span class="chip yes">Confirmed</span></td></tr>
+      <tr><td>The same batch is claimed twice "more than once"</td><td>Neha Bansal, Controller</td><td>61 repeats were credited a second time. <span class="src">H-007</span></td><td><span class="chip yes">Confirmed</span></td></tr>
+      <tr><td>Returns cluster in some therapy areas and in short-dated stock</td><td>Field, documents</td><td>Clustered in the schemed areas (Vitamins, Anti-infectives, Respiratory). Short-dated dispatch raises claims but is 0.4% of value. <span class="src">H-002</span></td><td><span class="chip part">Partly</span></td></tr>
+      <tr><td>"Expiry is a supply chain problem. Bengal stockists receive short-dated stock"</td><td>Arjun Sethi, Sales</td><td>No line ever shipped under 60 days to expiry; East below-60% shelf life is 2.33% of packs. The regional manager hears "maybe one a month". <span class="src">H-004</span></td><td><span class="chip no">Refuted</span></td></tr>
+      <tr><td>Hooghly's new WMS "went smoothly"; scorecard FEFO "Yes"</td><td>Kavita Rao; C&amp;F scorecard</td><td>63–81% of Hooghly's packs ship past an older batch every month. <span class="src">H-006</span></td><td><span class="chip no">Refuted</span></td></tr>
+      <tr><td>Breakage claims are a transporter problem in Odisha and Assam</td><td>Neha Bansal, Subhajit Banerjee</td><td>Breakage + short supply are 1.1% of claim value; not material. <span class="src">H-008</span></td><td><span class="chip no">Refuted</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px">The pattern: <b>each function blames the next one along</b>. Sales points at Supply Chain, Finance points at transporters,
+    and the CFO points at the forecast. The four findings that follow are the beliefs that survived testing, plus one nobody raised: the
+    warehouse system.</p>
+</section>
+
+<!-- ============================== 4. FINDING: SCHEMES ============================== -->
+<section class="chapter">
+  <span class="kicker">4 · Finding one</span>
+  <h2>Scheme stock comes back as expiry, about 13 months later</h2>
+  <p class="lede">From the December 2024 quarter, quarter-end schemes went from 10 SKUs to 15 and to "10 plus 2". Billing piled into the
+    last ten days of each quarter. The stock didn't sell through. It came back as claims a year later.</p>
+
+  <div class="quotes">
+    <div class="quote voice"><p>"The payout is only on 100% primary. At 96%, it's zero … Don't worry about expiry, the company takes it back. File the claim."</p><div class="who">Kiran, field sales, to a colleague · VN AUD-20261003 (Telugu)</div></div>
+    <div class="quote voice"><p>"Your MR loaded around 150 extra strips of Monte LC on us along with 1000 strips under your 10+2 scheme. Our normal sale is not even 500 to 600 strips."</p><div class="who">Gurpreet, Ganesh Pharma Traders, Ludhiana · VN AUD-20261001 (Punjabi)</div></div>
+  </div>
+
+  <div class="cols">
+    <figure>
+      <figcaption><div class="t">A third of each quarter is billed in its last ten days</div><div class="s">Share of quarter's primary invoiced in the last 10 days, %</div></figcaption>
+      <div class="chart" id="c-last10"></div>
+      <div class="src">nb02 S-01/S-05; F-026. Schemes widened to 15 SKUs from FY25Q3 (orange).</div>
+    </figure>
+    <figure>
+      <figcaption><div class="t">The more scheme stock a stockist got, the more it claimed back</div><div class="s">Packs claimed as % of packs supplied, by the scheme share of a stockist-batch's supply</div></figcaption>
+      <div class="chart" id="c-dose"></div>
+      <div class="src">nb02 S-03; F-028. 9,994 stockist-batch pairs whose claim window has closed.</div>
+    </figure>
+  </div>
+
+  <div class="trail">
+    <div class="step">Why we believe it</div>
+    <div class="body"><ul>
+      <li><b>It rises with the dose.</b> Claim rate climbs from 1.16% with no scheme supply to 9.31% when three-quarters or more of the stock came on scheme.</li>
+      <li><b>It holds on the same batch.</b> 67 batches were sold both with and without a scheme. On 65 of them, the scheme stockists claimed more.</li>
+      <li><b>The timing fits.</b> A median of 13.0 months passes from the scheme sale to the claim, about the time unsold stock takes to reach its expiry window.</li>
+      <li><b>The stories are in the rows.</b> Every case the field described can be found in the invoices, below.</li>
+    </ul></div>
+    <div class="step">Checked in the rows</div>
+    <div class="body">
+      <div class="case"><b>Ludhiana, Monte LC (STK0007, PFL1301):</b> 1,000 packs in Sep 2026, including 739 + 148 free on QS-FY27Q2-A. In Feb–Aug the same stockist bought 226–932 a month. <span class="src">nb02 S-07; F-031</span></div>
+      <div class="case"><b>Guntur, "almost 8 lakhs last week" (STK0140):</b> ₹11.28 lakh invoiced 22–30 Sep 2026. <span class="src">nb02 S-07; VN AUD-20261003</span></div>
+      <div class="case"><b>Guwahati, B-complex batch H2510160 (STK0063):</b> 3,222 + 644 free on 28 Dec 2025. Ten months later: "more than half is still lying unsold … please do not put B-complex in our December offer." <span class="src">nb02 S-07; D05 p.6</span></div>
+    </div>
+    <div class="step">The cap</div>
+    <div class="body">
+      <p>Policy CO-POL-014 caps free goods at 3% of the quarter's primary. It was breached every quarter from FY25Q3 to FY27Q1, by CFO exception:
+        "I approve the cap exceptions because I am told the quarter needs them" (D04 p.1), and in September "Approved, last time" (D05 p.4).
+        Only 47.0% of scheme order lines met the policy's own 1.5× minimum order (F-030).</p>
+      <figure style="margin:8px 0 0">
+        <figcaption><div class="t">Free goods vs the 3% cap</div><div class="s">Free goods at PTS, % of quarter primary</div></figcaption>
+        <div class="chart" id="c-cap"></div>
+        <div class="src">nb02 S-02; F-027. FY27Q2 fell to 2.82% because scheme orders were only 50.2% filled. Filled in full, it would have been 7.08%.</div>
+      </figure>
+    </div>
+    <div class="step">Size · owner</div>
+    <div class="body"><p><b>₹4.83 cr a year</b> of claims on scheme stock and <b>₹68.26 lakh</b> above the cap. Owners: <b>Arjun Sethi</b> (scheme design) and <b>Rohan Mehta</b> (cap exceptions).
+      Root cause: an incentive that pays only at 100% of quarterly primary, which turns the last ten days into a loading exercise.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 5. FINDING: ALLOCATION ============================== -->
+<section class="chapter">
+  <span class="kicker">5 · Finding two</span>
+  <h2>The North is empty while the East is full</h2>
+  <p class="lede">Six new stockists opened in Uttar Pradesh and Bengal lost two big hospital accounts. Demand moved north. The allocation
+    sheet that splits national stock across C&amp;Fs was last reviewed in FY25, and moving stock between C&amp;Fs is nearly impossible.</p>
+
+  <div class="quotes">
+    <div class="quote voice"><p>"You keep sending circulars about schemes like 10+2, but if there is no stock itself, what will we do with the scheme? We don't want schemes, we want stock."</p><div class="who">Gupta, Royal Pharma, Gorakhpur · VN CALL_REC_9935 (Hindi)</div></div>
+    <div class="quote voice"><p>"Hooghly on the other hand wants to hold August and September, which also reminds, the allocation tab is still on the FY25 split."</p><div class="who">Vaishali Kapoor, Demand Planning · VN AUD-20261013</div></div>
+    <div class="quote"><p>"At July month-end we had zero stock on 20 of 36 SKUs. Six new stockists are ordering every week."</p><div class="who">S. Tiwari, Lucknow C&amp;F · D05 p.4</div></div>
+    <div class="quote"><p>"No direct IDT, only return to CDC … We did two returns to CDC last year."</p><div class="who">Kavita Rao, Supply Chain · D04 p.2</div></div>
+  </div>
+
+  <div class="cols">
+    <figure>
+      <figcaption><div class="t">Orders moved to Lucknow, away from Hooghly</div><div class="s">Share of all packs ordered, % by financial year</div></figcaption>
+      <div class="legend"><span><i style="background:var(--series-2)"></i>Lucknow (CF-N02)</span><span><i style="background:var(--series-1)"></i>Hooghly (CF-E01)</span></div>
+      <div class="chart" id="c-share"></div>
+      <div class="src">nb04 A-04; F-035</div>
+    </figure>
+    <figure>
+      <figcaption><div class="t">Stock did not follow</div><div class="s">Months of cover at each C&amp;F on 30 Sep 2026 (stock ÷ monthly outward)</div></figcaption>
+      <div class="chart" id="c-cover"></div>
+      <div class="src">nb04 A-05; F-035, F-038. Norm: topped up to 2 months (D03 p.3). Short: under 0.5 months (pilot threshold).</div>
+    </figure>
+  </div>
+
+  <div class="trail">
+    <div class="step">Why we believe it</div>
+    <div class="body"><ul>
+      <li><b>There is enough stock in total.</b> National cover is 1.9 months. The shortage is where the stock is, not how much there is.</li>
+      <li><b>The surplus matches the shortage.</b> On 30 Sep 2026, Hooghly held more than 2 months of 18 of the 23 SKUs the North was short of. That has been true for 9 to 23 SKUs every month since March.</li>
+      <li><b>The demand shift is real and explained.</b> The six new UP stockists (all on Lucknow, appointed Nov 2025–Feb 2026) are about 14% of Lucknow's orders. In the East, two Kolkata hospital pharmacies switched supplier around Oct 2025 (D04 p.3), and Hooghly's regular orders fell from about a million packs a quarter in FY25 to 775k in FY27Q2 (nb04).</li>
+      <li><b>A better forecast wouldn't change it.</b> "The forecast is national. The allocation sheet splits it." (Vaishali Kapoor, D04 p.3). The split is the stale part.</li>
+    </ul></div>
+    <div class="step">What it costs</div>
+    <div class="body">
+      <figure style="margin:0">
+        <figcaption><div class="t">Lucknow stock-outs keep climbing</div><div class="s">SKUs with zero stock at Lucknow, of 36</div></figcaption>
+        <div class="chart" id="c-stockout"></div>
+        <div class="src">nb04 A-05; F-036. The July figure matches the C&amp;F's own email (D05 p.4).</div>
+      </figure>
+      <p style="margin-top:8px">₹12.68 cr of regular (non-scheme) orders went unsupplied in the last four quarters, ₹4.03 cr of it at Lucknow. In FY27Q2, regular orders were
+        99.1% filled at Hooghly and 85.8% at Lucknow. During the 2026 monsoon, Lucknow filled 48.6% of anti-infective orders (F-037).
+        The Gorakhpur stockist "gave the September anti-infective order to another company".</p>
+    </div>
+    <div class="step">Size · owner</div>
+    <div class="body"><p><b>₹12.68 cr a year</b> of revenue at risk, plus <b>₹1.47 cr</b> of Hooghly stock above its norm on exactly the SKUs the North lacks.
+      Owners: <b>Vaishali Kapoor</b> (allocation split) and <b>Kavita Rao</b> (stock moves).</p></div>
+  </div>
+</section>
+
+<!-- ============================== 6. FINDING: FEFO ============================== -->
+<section class="chapter">
+  <span class="kicker">6 · Finding three</span>
+  <h2>Hooghly's new warehouse system stopped FEFO, and the scorecard can't see it</h2>
+  <p class="lede">Nobody raised this one in an interview. It came from a godown supervisor's voice note, in Bengali, and the stock snapshots confirmed it.</p>
+
+  <div class="quote voice"><p>"Ever since the new software was launched, pickers pick stock from whichever bin the system directs them to … towards the back of aisle 14, old lots are still lying there. Most of them are Cardio and Pain … otherwise later we will have to destroy all of them."</p><div class="who">Tapasi, Hooghly godown, to Subhajit Banerjee · VN AUD-20261014 (Bengali)</div></div>
+
+  <div class="cols">
+    <figure>
+      <figcaption><div class="t">Most of Hooghly's dispatches skip an older batch</div><div class="s">Dispatched packs where an older batch of the same SKU stayed on the shelf all month, %</div></figcaption>
+      <div class="chart" id="c-fefo"></div>
+      <div class="src">nb03 D-02; F-032. The other five C&amp;Fs: 0.0% in every month.</div>
+    </figure>
+    <figure>
+      <figcaption><div class="t">Batches pile up behind the front rack</div><div class="s">Batches held per SKU at Hooghly. The other five C&amp;Fs stay between 1.0 and 1.6</div></figcaption>
+      <div class="chart" id="c-batches"></div>
+      <div class="src">nb03 D-03; F-032. New WMS went live in Feb 2026.</div>
+    </figure>
+  </div>
+
+  <div class="trail">
+    <div class="step">Why the scorecard missed it</div>
+    <div class="body"><p>The C&amp;F agreement requires FEFO picking at batch level (D03 p.2). But the scorecard measures FEFO compliance as <b>"picks matching
+      the WMS proposal"</b> (D03 p.4). When the WMS proposes the front bin, every pick "complies". Hooghly reported FEFO "Yes" for Q1 FY27, and
+      Supply Chain was told the system "went smoothly" (D04 p.2).</p></div>
+    <div class="step">Checked in the rows</div>
+    <div class="body"><div class="case"><b>One SKU, one month (PFL1201, Sep 2026):</b> batch B2620157 (expiry Jan 2029) sat at 26,044 packs on both 31 Aug and 30 Sep,
+      while the newer E2620159 (expiry Apr 2029) shipped 38,011 packs. <span class="src">nb03 "Rows behind it"</span></div>
+      <p>This is a holding problem, not a dispatch problem. Shelf life at dispatch from Hooghly looks like every other C&amp;F (nb03).</p></div>
+    <div class="step">Size · owner</div>
+    <div class="body"><p><b>₹22.56 lakh one-off:</b> 14 batches unmoved Jul–Sep 2026 (Gastro, Cardio, Pain). ₹5.26 lakh of it enters the 60-day block by
+      31 Mar 2027, the first on 1 Mar 2027 (F-033). The software team has promised batch rules for "Phase 2 … in January". Owner: <b>Subhajit Banerjee</b>.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 7. FINDING: CLAIMS ============================== -->
+<section class="chapter">
+  <span class="kicker">7 · Finding four</span>
+  <h2>Claims are paid without checking history</h2>
+  <p class="lede">Two people settle about 4,000 claim lines a year from monthly C&amp;F spreadsheets. They can't check each claim against earlier
+    claims or the original invoice, and stockists have learned to resend.</p>
+
+  <div class="quotes">
+    <div class="quote voice"><p>"Your Hyderabad C&amp;F person mentioned that if the credit note doesn't arrive, resend the claim because sometimes the first one gets missed. Many parties are doing the same; should we also resend?"</p><div class="who">Srinivas, Matrix Medicos, Vijayawada · VN CALL_REC_8662 (Telugu)</div></div>
+    <div class="quote"><p>"Four thousand lines a year, two people, plus month-end close."</p><div class="who">Neha Bansal, Controller · D04 p.2</div></div>
+  </div>
+
+  <div class="cols">
+    <figure>
+      <figcaption><div class="t">Claims past the 90-day hard cut-off, by quarter</div><div class="s">Expired claims filed more than 90 days after expiry (credited or not)</div></figcaption>
+      <div class="chart" id="c-cutoff"></div>
+      <div class="src">nb05 C-04; F-040. 64 of them were credited, ₹10.72 lakh.</div>
+    </figure>
+    <div>
+      <h3 style="margin-top:0">What the register shows</h3>
+      <ul style="padding-left:18px;font-size:0.93em;margin:0">
+        <li><b>61 repeat claims credited twice</b>, ₹11.20 lakh. They came a median of 38 days after the first claim, and 35 had no invoice reference (F-039).</li>
+        <li>The inbox case is in the rows: <b>CLM-2605-04488 repeats CLM-2603-01616</b>, same batch, 272 packs, both credited (D05 p.2; nb05).</li>
+        <li><b>36 stockist-batch pairs</b> were claimed above what was ever supplied, ₹1.82 lakh (F-041).</li>
+        <li><b>75.8%</b> of credits settle after the 30-day policy (median 42 days). <b>360 claims</b> worth ₹95.95 lakh are pending, and stockists are holding payments in return. Matrix Medicos is holding payment over ₹68,004 (F-043).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="trail">
+    <div class="step">What came back clean</div>
+    <div class="body"><p>Every claim with a traceable invoice matches its stockist, C&amp;F and batch. No credit was ever above its claim value (F-042).
+      The process isn't corrupt. It just has no memory, and the exact rules (window, cut-off, quantity, earlier claims) are easy for code to check.</p></div>
+    <div class="step">The inbox</div>
+    <div class="body"><p>We read all 30 claim emails and applied the policy as of each email's date. They held 26 claim lines in 21 emails, 4 status queries and 5 other messages.
+      Of the 26 lines, <b>8 are eligible, 11 need a person, and 7 should be rejected</b> (F-044). These became the first cases in our hand-agreed check set.</p></div>
+    <div class="step">Size · owner</div>
+    <div class="body"><p><b>₹20.42 lakh a year</b> credited that exact rules forbid (₹18.60 lakh repeats and late claims, ₹1.82 lakh above supply). Owner: <b>Neha Bansal</b>.
+      It is the smallest problem in rupees, but the fastest to fix, and it frees two people for the settlement backlog.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 8. THE CLAIM RUPEE ============================== -->
+<section class="chapter">
+  <span class="kicker">8 · Putting it together</span>
+  <h2>Where the claim rupee goes</h2>
+  <p class="lede">We put every near-expiry and expiry claim from the last four quarters, ₹5.46 cr, into exactly one bucket. This one chart is our answer to the CFO's question.</p>
+  <figure>
+    <div class="stack" id="stack"></div>
+    <div class="stack-key">
+      <div><i style="background:var(--series-1)"></i>Scheme stock<b class="num">88.4%</b><span class="muted">₹4.83 cr</span></div>
+      <div><i style="background:var(--series-2)"></i>Everything else: what a forecast could touch<b class="num">7.9%</b><span class="muted">₹42.89 lakh</span></div>
+      <div><i style="background:var(--ink)"></i>Should not have been paid<b class="num">3.4%</b><span class="muted">₹18.60 lakh</span></div>
+      <div><i style="background:var(--context)"></i>Short shelf life at dispatch<b class="num">0.4%</b><span class="muted">₹2.04 lakh</span></div>
+    </div>
+    <div class="src" style="margin-top:8px">nb07 F-01; F-045. Buckets are assigned in order: rule breaches first, then scheme exposure, then shelf life below 60% at first dispatch.</div>
+  </figure>
+</section>
+
+<!-- ============================== 9. OUR VIEW ============================== -->
+<section class="chapter">
+  <span class="kicker">9 · Our view on the CFO's ask</span>
+  <h2>The forecast is not wrong. Stock is pushed, parked and paid in ways no forecast sees</h2>
+  <div class="cols">
+    <div>
+      <h3>Why a forecasting tool would not move the number</h3>
+      <ul style="padding-left:18px;margin:0">
+        <li><b>Expiry is scheme-driven.</b> A forecast can only touch ordinary expiry, 7.9% of the bill. It cannot stop end-of-quarter loading, which an incentive drives.</li>
+        <li><b>The shortage is about place, not quantity.</b> The North is empty and Hooghly is full of the same SKUs. A national forecast gets split by a stale sheet either way.</li>
+        <li><b>Its benefit can't be measured.</b> There is no forecast data in the pack. The "around 14" MAPE is self-reported (VN AUD-20261013), and the vendor's 30% is a sales claim.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What would move it</h3>
+      <p>Weekly action on the three levers above, each with a named owner and a person approving every rupee. The data to do this already
+        exists in the extracts Pfizer has today. It needs exact rules and a routine, not a new model. The CFO's own target, expiry returns back
+        towards 1% of sales, depends mostly on the scheme lever: 88.4% of the bill.</p>
+      <p class="muted" style="font-size:0.9em">One caveat we owe the CFO: we have not seen the forecast itself. If a forecast file appears (Q-012), we will test it the same way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 10. THE PILOT ============================== -->
+<section class="chapter">
+  <span class="kicker">10 · What the pilot addresses</span>
+  <h2>Three users, three weekly decisions</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Part</th><th>User · when</th><th>Decides</th><th>Problems</th><th class="r">Recoverable a year</th></tr></thead>
+    <tbody>
+      <tr><td><b>A · Claims checker.</b> Claim email → eligible / needs a person / reject, with the reasons and the rows behind them</td><td>Neha Bansal's team · daily</td><td>credit note</td><td>#6</td><td class="r num"><b>₹19.28 lakh</b><br><span class="muted">cost</span></td></tr>
+      <tr><td><b>B · Allocation alert.</b> Short vs long C&amp;Fs, packs to move, stranded batches</td><td>Vaishali Kapoor, Kavita Rao · weekly</td><td>stock transfer / return to CDC</td><td>#1, #3, #5</td><td class="r num"><b>₹4.85–9.69 cr</b><br><span class="muted">revenue, + ₹22.56 lakh one-off</span></td></tr>
+      <tr><td><b>C · Scheme check.</b> Orders below the 1.5× minimum, projection against the cap</td><td>Arjun Sethi, Sales Ops · quarter-end</td><td>scheme terms</td><td>#2, #4</td><td class="r num"><b>₹2.26–4.79 cr</b><br><span class="muted">cost</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:0.9em;margin-top:10px"><b>How each figure is estimated</b> (F-046–48, nb08). <b>A:</b> credits paid that exact rules forbid. <b>B:</b> each month, the smaller of other C&amp;Fs'
+    stock above the 2-month norm and the next month's unfilled regular orders; the low end assumes half arrives in time. <b>C:</b> the low end is free goods on
+    lines below the minimum; the high end adds the expiry claims those lines would have caused. <b>Total: ₹2.45–4.98 cr cost and ₹4.85–9.69 cr revenue a year.</b></p>
+  <p style="font-size:0.9em"><b>Out of scope:</b> writing to SAP, a forecasting model, and any decision without a person.</p>
+
+  <h3>Open questions for the client</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th>Question</th><th>Ask</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>How is the QBR fill rate calculated? Raw data gives 91.7% for FY26Q1, not 99.5%. <span class="src">D06 p.1; Q-009</span></td><td>Kavita Rao / MIS</td><td>Quote the right baseline</td></tr>
+      <tr><td>2</td><td>Was 30 days' notice given for Hooghly's WMS change? Who signed FEFO "Yes"? When is "Phase 2" live? <span class="src">D03 p.2, p.4; Q-010</span></td><td>Kavita Rao, Subhajit Banerjee</td><td>How long stranding continues</td></tr>
+      <tr><td>3</td><td>Can we get the allocation tab and monthly stock transfer quantities per C&amp;F? <span class="src">D04 p.3; Q-012</span></td><td>Vaishali Kapoor</td><td>Replace inferred allocation in part B</td></tr>
+      <tr><td>4</td><td>Where are Area Manager approvals for no-invoice claims kept? <span class="src">D02 §5.4; Q-011</span></td><td>Neha Bansal</td><td>Whether part A can ever clear them</td></tr>
+      <tr><td>5</td><td>If scheme terms were held back on orders below the 1.5× minimum, what happens to the field incentive? <span class="src">D02 §4.2; VN AUD-20261003</span></td><td>Arjun Sethi</td><td>Frame part C so Sales accepts it</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================== SOURCES ============================== -->
+<section class="chapter">
+  <span class="kicker">Appendix</span>
+  <h2>Sources</h2>
+  <div class="cols" style="font-size:0.86em">
+    <div>
+      <h3>Client documents</h3>
+      <table><tbody>
+        <tr><td class="src">D01</td><td>Company and channel overview, project charter, CFO requirements</td></tr>
+        <tr><td class="src">D02</td><td>Trade terms and returns policy (CO-POL-014)</td></tr>
+        <tr><td class="src">D03</td><td>C&amp;F agreement, SOP and Q1 FY27 scorecard</td></tr>
+        <tr><td class="src">D04</td><td>Stakeholder interview notes, 21–23 Oct 2026</td></tr>
+        <tr><td class="src">D05</td><td>Inbox export, Aug–Oct 2026</td></tr>
+        <tr><td class="src">D06</td><td>QBR, finance and MIS pack</td></tr>
+      </tbody></table>
+      <h3>Voice notes (transcribed and translated)</h3>
+      <table><tbody>
+        <tr><td class="src">AUD-20261001</td><td>Gurpreet, stockist, Ludhiana · Punjabi</td></tr>
+        <tr><td class="src">AUD-20261003</td><td>Kiran, field sales, Andhra · Telugu</td></tr>
+        <tr><td class="src">AUD-20261013</td><td>Vaishali Kapoor, Demand Planning · English</td></tr>
+        <tr><td class="src">AUD-20261014</td><td>Tapasi, Hooghly godown · Bengali</td></tr>
+        <tr><td class="src">CALL_REC_8662</td><td>Srinivas, stockist accounts, Vijayawada · Telugu</td></tr>
+        <tr><td class="src">CALL_REC_9935</td><td>Gupta, stockist, Gorakhpur · Hindi</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>Data (read-only extracts)</h3>
+      <table><tbody>
+        <tr><td class="src">primary_sales</td><td>93,063 lines after cleaning, 1 Apr 2024 – 30 Sep 2026</td></tr>
+        <tr><td class="src">expiry_claims</td><td>4,503 claims after removing 23 export repeats</td></tr>
+        <tr><td class="src">cnf_stock_snapshot</td><td>14 snapshots, Jun 2024 – Sep 2026 (quarterly, then monthly from Mar 2026)</td></tr>
+        <tr><td class="src">claim_emails</td><td>30 emails</td></tr>
+        <tr><td class="src">masters</td><td>SKUs (36), stockists (156), batches</td></tr>
+      </tbody></table>
+      <h3>Analysis notebooks (eda/)</h3>
+      <table><tbody>
+        <tr><td class="src">nb00</td><td>Data quality and cleaning log</td></tr>
+        <tr><td class="src">nb01</td><td>Baseline scorecard and QBR rebuild</td></tr>
+        <tr><td class="src">nb02</td><td>Schemes and expiry</td></tr>
+        <tr><td class="src">nb03</td><td>Dispatch, shelf life and FEFO</td></tr>
+        <tr><td class="src">nb04</td><td>Allocation and fill rate</td></tr>
+        <tr><td class="src">nb05</td><td>Claim integrity</td></tr>
+        <tr><td class="src">nb06</td><td>Claim emails</td></tr>
+        <tr><td class="src">nb07</td><td>Synthesis and ranking</td></tr>
+        <tr><td class="src">nb08</td><td>Recoverable value</td></tr>
+      </tbody></table>
+      <p class="muted" style="margin-top:8px">Fact Book: case_details/FACT_BOOK.md (F = verified fact, H = tested belief, Q = open question).</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const BLUE = css("--series-1"), ORANGE = css("--series-2"), GRAY = css("--context"), INK = css("--ink");
+  const pct = (d = 1) => (v) => v.toFixed(d) + "%";
+
+  // 1. Symptoms (nb01)
+  lineChart("c-claims", {
+    labels: ["FY25 H1", "FY25 H2", "FY26 H1", "FY26 H2", "FY27 H1"],
+    series: [{ name: "Claims, % of primary", label: "3.05%", values: [0.33, 0.75, 1.41, 2.37, 3.05], color: BLUE }],
+    max: 4, fmt: pct(0), tipFmt: pct(2), ref: { value: 1, label: "CFO target ~1%" },
+  });
+  lineChart("c-fill", {
+    labels: ["FY26Q1", "Q2", "Q3", "Q4", "FY27Q1", "Q2"],
+    series: [
+      { name: "QBR pack", label: "QBR", values: [99.5, 94.6, 91.5, 90.3, 90.9, null], color: GRAY },
+      { name: "Raw data", label: "80.3%", values: [91.7, 87.6, 85.1, 84.7, 85.3, 80.3], color: BLUE },
+    ],
+    min: 75, max: 100, ticks: 5, fmt: pct(0), tipFmt: pct(1),
+  });
+
+  // 2. Trust check (nb01 reconciliation)
+  const lines = [["Primary sales", 5], ["Growth vs last year", 5], ["Free goods %", 5], ["Expiry claims ₹", 5], ["Claims % of primary", 5], ["Claim-to-credit days", 5], ["C&F inventory", 5], ["Fill rate", 0]];
+  document.getElementById("trust").innerHTML = lines.map(([n, k]) =>
+    `<span>${n}</span><span class="dots" title="${k} of 5 quarters match">${"<i></i>".repeat(k)}${'<i class="miss"></i>'.repeat(5 - k)}</span>`).join("");
+
+  // 4. Schemes (nb02)
+  const Q = ["FY25Q1", "Q2", "Q3", "Q4", "FY26Q1", "Q2", "Q3", "Q4", "FY27Q1", "Q2"];
+  const QL = ["FY25Q1", "FY25Q2", "FY25Q3", "FY25Q4", "FY26Q1", "FY26Q2", "FY26Q3", "FY26Q4", "FY27Q1", "FY27Q2"];
+  const last10 = [21.4, 21.9, 34.5, 33.4, 33.9, 30.0, 28.5, 27.1, 30.0, 25.6];
+  barChart("c-last10", {
+    labels: QL, every: 3, values: last10, max: 40, fmt: pct(0), label: [0, 2, 9],
+    color: (i) => (i < 2 ? GRAY : ORANGE),
+    tip: (i) => `<b>${QL[i]}</b><br>Last 10 days: <b>${last10[i].toFixed(1)}%</b> of the quarter<br>${i < 2 ? "10 SKUs on scheme" : "15 SKUs on scheme"}`,
+  });
+  barChart("c-dose", {
+    labels: ["None", "1–25%", "26–50%", "51–75%", "76–100%"], values: [1.16, 4.91, 7.32, 7.8, 9.31], max: 10,
+    ticks: 5, fmt: pct(0), labelFmt: pct(2), label: [0, 1, 2, 3, 4], color: (i) => (i ? BLUE : GRAY),
+    tip: (i) => `<b>Scheme share of supply: ${["none", "1–25%", "26–50%", "51–75%", "76–100%"][i]}</b><br>Claimed: <b>${[1.16, 4.91, 7.32, 7.8, 9.31][i].toFixed(2)}%</b> of packs supplied`,
+  });
+  const foc = [1.18, 1.25, 4.95, 4.69, 4.68, 3.75, 3.47, 3.19, 3.69, 2.82];
+  const above = ["₹0", "₹0", "₹1.10 cr", "₹89.69 lakh", "₹88.47 lakh", "₹38.72 lakh", "₹23.48 lakh", "₹9.36 lakh", "₹35.42 lakh", "₹0"];
+  barChart("c-cap", {
+    labels: Q, values: foc, max: 6, fmt: pct(0), labelFmt: pct(2), label: [2, 9], h: 180,
+    color: (i) => (foc[i] > 3 ? BLUE : GRAY), ref: { value: 3, label: "3% cap" },
+    tip: (i) => `<b>${QL[i]}</b><br>Free goods: <b>${foc[i].toFixed(2)}%</b> of primary<br>Above the cap: ${above[i]}`,
+  });
+
+  // 5. Allocation (nb04)
+  lineChart("c-share", {
+    labels: ["FY25", "FY26", "FY27 (H1)"],
+    series: [
+      { name: "Hooghly (CF-E01)", label: "13.0%", values: [17.9, 16.7, 13.0], color: BLUE },
+      { name: "Lucknow (CF-N02)", label: "20.7%", values: [15.3, 16.8, 20.7], color: ORANGE },
+    ],
+    max: 24, fmt: pct(0), tipFmt: pct(1),
+  });
+  const cover = [["Hooghly (CF-E01)", 3.8], ["Hyderabad (CF-S02)", 2.37], ["Chennai (CF-S01)", 2.08], ["West (CF-W01)", 2.02], ["Gurugram (CF-N01)", 1.45], ["Lucknow (CF-N02)", 0.24]];
+  hbarChart("c-cover", {
+    rows: cover.map(([label, value]) => ({ label, value, color: value < 0.5 ? ORANGE : value > 2 && label.startsWith("Hooghly") ? BLUE : GRAY })),
+    max: 4, fmt: (v) => v.toFixed(2) + " mo", refs: [{ value: 2, label: "2-month norm" }, { value: 0.5, label: "short" }], rowH: 28,
+  });
+  barChart("c-stockout", {
+    labels: ["Dec 25", "Mar 26", "Apr", "May", "Jun", "Jul", "Aug", "Sep"], values: [5, 12, 11, 14, 19, 20, 19, 23],
+    max: 36, fmt: (v) => String(Math.round(v)), label: [0, 5, 7], color: ORANGE, h: 160,
+    tip: (i) => `<b>${["31 Dec 2025", "31 Mar 2026", "30 Apr 2026", "31 May 2026", "30 Jun 2026", "31 Jul 2026", "31 Aug 2026", "30 Sep 2026"][i]}</b><br>${[5, 12, 11, 14, 19, 20, 19, 23][i]} of 36 SKUs out at Lucknow`,
+  });
+
+  // 6. FEFO (nb03)
+  const fefo = [78.4, 72.0, 73.7, 81.4, 81.4, 63.2];
+  barChart("c-fefo", {
+    labels: ["Apr 26", "May", "Jun", "Jul", "Aug", "Sep"], values: fefo, max: 100, fmt: pct(0), label: [0, 3, 5], color: BLUE,
+    tip: (i) => `<b>${["Apr", "May", "Jun", "Jul", "Aug", "Sep"][i]} 2026</b><br>Hooghly: <b>${fefo[i].toFixed(1)}%</b> of packs skip an older batch<br>Other five C&amp;Fs: 0.0%`,
+  });
+  lineChart("c-batches", {
+    labels: ["Jun 25", "Sep 25", "Dec 25", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26"],
+    series: [{ name: "Hooghly batches per SKU", label: "4.45", values: [1.33, 1.21, 1.48, 2.29, 2.36, 2.64, 3.28, 3.33, 3.61, 4.45], color: BLUE }],
+    max: 5, fmt: (v) => v.toFixed(0), tipFmt: (v) => v.toFixed(2), every: 3,
+  });
+
+  // 7. Claims cut-off (nb05)
+  const cut = [0, 0, 0, 0, 0, 5, 12, 21, 19, 24];
+  barChart("c-cutoff", {
+    labels: QL, every: 3, values: cut, max: 32, fmt: (v) => String(Math.round(v)), label: [5, 7, 9], color: (i) => (cut[i] ? BLUE : GRAY),
+    tip: (i) => `<b>${QL[i]}</b><br>${cut[i]} claims more than 90 days after expiry`,
+  });
+
+  // 8. The claim rupee (nb07)
+  document.getElementById("stack").innerHTML = [[88.4, BLUE], [7.9, ORANGE], [3.4, INK], [0.4, GRAY]]
+    .map(([w, c]) => `<div style="flex:${w};background:${c}" title="${w}%"></div>`).join("");
+</script>
+</body>
+</html>
