@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankalp SteerCo Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="note.css">
+<script src="charts.js"></script>
+<style>
+  /* 16:9 deck. Every size inside a slide is in em of .in, and .in is 1.45cqw: about 18.5px on a 1280px slide, so the
+     layout is identical on any screen and in the PDF (1280 × 720 px pages). Brief: 12 slides at most + appendix. */
+  body { max-width: none; padding: 20px 16px 60px; background: #2a2a28; }
+  .slide { container-type: inline-size; width: min(100%, 1280px); aspect-ratio: 16 / 9; margin: 0 auto 20px; background: var(--paper); border-radius: 4px; overflow: hidden; position: relative; }
+  .in { font-size: 1.45cqw; height: 100%; padding: 2.2em 2.8em 1.8em; display: flex; flex-direction: column; line-height: 1.4; }
+  .in h1 { font-size: 3.1em; letter-spacing: -0.02em; }
+  .in h2 { font-size: 2.05em; margin: 0.15em 0 0.35em; letter-spacing: -0.01em; }
+  .in h3 { font-size: 1.12em; margin: 0 0 0.35em; }
+  .in p { margin: 0 0 0.55em; }
+  .in .kicker { font-size: 0.72em; }
+  .in .lede { font-size: 1.12em; margin-bottom: 0.7em; }
+  .in .src { font-size: 0.62em; }
+  .in td.src { font-size: 0.78em; }
+  .body { flex: 1; min-height: 0; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6em; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; }
+  .g2 > *, .g3 > *, .g4 > * { min-width: 0; }
+  .card { background: var(--panel); border-radius: 0.5em; padding: 0.9em 1em; }
+  .card.w { background: #fff; border: 1px solid var(--rule); }
+  .big { font: 600 2.4em/1.05 var(--serif); letter-spacing: -0.01em; }
+  .big small { font-size: 0.5em; color: var(--ink-3); font-weight: 400; }
+  .sm { font-size: 0.9em; color: var(--ink-2); }
+  .xs { font-size: 0.7em; color: var(--ink-3); }
+  .foot { margin-top: auto; padding-top: 0.6em; display: flex; justify-content: space-between; font-size: 0.6em; color: var(--ink-3); border-top: 1px solid var(--rule); }
+  .takeaway { font: 600 1.05em/1.35 var(--sans); border-left: 4px solid var(--accent); padding: 0.2em 0 0.2em 0.8em; margin-top: 0.6em; }
+  .quote { margin: 0.4em 0; padding-left: 0.8em; }
+  .quote p { font-size: 1.02em; }
+  .quote .who { font-size: 0.72em; }
+  .in table { font-size: 0.9em; }
+  .in th { font-size: 0.72em; }
+  .in td { padding: 0.45em 0.6em 0.45em 0; }
+  .in ul { margin: 0; padding-left: 1.1em; }
+  .in li { margin: 0.2em 0; }
+  figure { margin: 0; }
+  figcaption .t { font-size: 0.85em; }
+  figcaption .s { font-size: 0.72em; }
+  .chart svg { width: 100%; height: auto; }
+  .stack { height: 3em; margin: 0.6em 0 0.5em; gap: 3px; }
+  .stack-key { font-size: 0.82em; grid-template-columns: repeat(4, 1fr); }
+  .stack-key b { font-size: 1.6em; }
+  .chip { font-size: 0.62em; }
+  .vflow { font-size: 0.82em; }
+  .sources b { font-size: 1.9em; }
+  .sources span { font-size: 0.78em; }
+  .method > div { font-size: 0.78em; }
+  .trust { font-size: 0.82em; }
+  .user { border-top: 4px solid var(--accent); }
+  .user .who { font: 600 1.1em/1.2 var(--serif); }
+  .user .rs { font: 600 1.5em/1.1 var(--serif); margin-top: 0.4em; }
+  .tag { display: inline-block; font: 600 0.62em/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35em 0.6em; border-radius: 99px; background: var(--panel); color: var(--ink-2); }
+  .title-slide .in { justify-content: center; background: var(--ink); color: var(--paper); }
+  .title-slide h1 { color: var(--paper); max-width: 22em; }
+  .title-slide .dek { color: #c3c2b7; font-size: 1.3em; max-width: 40em; }
+  .title-slide .kicker { color: #9a998f; }
+  .title-slide .foot { border-color: #3a3a37; color: #9a998f; }
+  .appendix .kicker::before { content: "Appendix · "; }
+  @media screen and (max-width: 700px) {
+    .slide { aspect-ratio: auto; }
+    .in { font-size: 13px; height: auto; padding: 22px 18px; }
+    .g2, .g3, .g4, .stack-key { grid-template-columns: 1fr; }
+    .tablewrap { overflow-x: auto; }
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    body { padding: 0; background: none; font-size: 16px; }
+    .slide { width: 1280px; height: 720px; margin: 0; border-radius: 0; break-after: page; }
+    .in table { font-size: 0.9em; }
+    .in .src { font-size: 0.62em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 ─────────────────────────────── TITLE -->
+<section class="slide title-slide"><div class="in">
+  <div class="kicker">Project Sankalp · SteerCo readout · 25 Nov 2026</div>
+  <h1 style="margin:0.4em 0 0.3em">Short and long at the same time, and the forecast is not why</h1>
+  <p class="dek">What the data says about rising expiry claims and falling fill rate, and a pilot that recovers the money through weekly
+    decisions people already own.</p>
+  <p style="margin-top:1.4em;font-size:0.95em;color:#c3c2b7">Yash Vyavahare · Live pilot: <b style="color:var(--paper)">pfizer-case-study.vercel.app</b></p>
+  <div class="foot pagefoot" style="position:absolute;left:2.8em;right:2.8em;bottom:1.8em"><span>For Rohan Mehta (CFO) and the Sankalp SteerCo</span><span>1 / 12</span></div>
+</div></section>
+
+<!-- 2 ─────────────────────────────── THE ASK -->
+<section class="slide"><div class="in">
+  <div class="kicker">The ask</div>
+  <h2>The CFO's alarm is real: claims grew ninefold and the fill rate fell</h2>
+  <div class="body g2" style="grid-template-columns:0.85fr 1.15fr">
+    <div>
+      <div class="quote"><p>"If we are short and long at the same time, our forecast is wrong."</p><div class="who">Rohan Mehta, CFO · D01 p.5</div></div>
+      <div class="quote"><p>"I want an AI forecasting tool in place before the Q4 scheme cycle starts in January."</p><div class="who">Rohan Mehta, CFO · D01 p.5</div></div>
+      <p class="sm" style="margin-top:0.8em">The fill rate is worse than the QBR says. Rebuilt from raw order lines it is 91.7% for FY26Q1, not 99.5%, and
+        80.3% by FY27Q2. The fall comes from <b>whole order lines getting nothing</b>: lines that got any stock were still 92–93% filled.</p>
+      <p class="takeaway">Both symptoms hold. The question is what causes them.</p>
+    </div>
+    <div class="g2" style="gap:1em">
+      <figure><figcaption><div class="t">Expiry claims, % of primary</div><div class="s">by half-year</div></figcaption>
+        <div class="chart" id="s-claims" data-w="300"></div><div class="src">nb01; F-021</div></figure>
+      <figure><figcaption><div class="t">Fill rate, packs invoiced ÷ ordered</div><div class="s"><span style="color:var(--series-1)">■</span> raw data &nbsp;<span style="color:var(--context)">■</span> QBR pack</div></figcaption>
+        <div class="chart" id="s-fill" data-w="300"></div><div class="src">nb01; F-023, Q-009</div></figure>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>2 / 12</span></div>
+</div></section>
+
+<!-- 3 ─────────────────────────────── HOW WE WORKED -->
+<section class="slide"><div class="in">
+  <div class="kicker">How we worked</div>
+  <h2>We listened to everyone, then made every belief face the rows</h2>
+  <div class="body">
+    <div class="sources" style="margin-top:0.2em">
+      <div><b>6</b><span>client documents: policy, C&amp;F agreement, interviews, inbox, QBR (D01–D06)</span></div>
+      <div><b>6</b><span>voice notes in 5 languages: Punjabi, Telugu, English, Bengali, Hindi</span></div>
+      <div><b>30</b><span>stockist claim emails, read line by line</span></div>
+      <div><b>93,063</b><span>sales lines, 4,503 claims, 14 stock snapshots (Apr 2024 – Sep 2026)</span></div>
+      <div><b>9</b><span>notebooks → 48 sourced facts and 8 tested beliefs</span></div>
+    </div>
+    <div class="g2" style="margin-top:0.6em;grid-template-columns:1.25fr 1fr">
+      <div>
+        <div class="method" style="margin:0">
+          <div><b>Listen</b>who believes what, in their words</div>
+          <div><b>Trust check</b>rebuild the QBR from raw rows</div>
+          <div><b>Test</b>each belief becomes a query</div>
+          <div><b>Size</b>₹ per problem, with its method</div>
+          <div><b>Own</b>a person who acts weekly</div>
+        </div>
+        <p class="sm" style="margin-top:0.9em"><b>Data limits we state, not hide:</b> 971 claims are on batches made before Oct 2023 and cannot be verified from the pack.
+          There is no forecast or allocation file, and no secondary sales.</p>
+      </div>
+      <div class="card w">
+        <h3>Can we trust the client's data? Mostly</h3>
+        <p class="xs" style="margin-bottom:0.4em">QBR lines rebuilt from raw rows, FY26Q1–FY27Q1 (● = quarter matches)</p>
+        <div class="trust" id="s-trust"></div>
+        <p class="xs">nb01 reconciliation; F-019</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>3 / 12</span></div>
+</div></section>
+
+<!-- 4 ─────────────────────────────── BELIEFS -->
+<section class="slide"><div class="in">
+  <div class="kicker">What people told us</div>
+  <h2>Each function blamed the next one along. The rows settled it</h2>
+  <div class="body tablewrap">
+    <table>
+      <thead><tr><th>Belief</th><th>Who</th><th>What the rows say</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Claims up and fill down = a forecasting failure</td><td>CFO</td><td>88.4% of claims are scheme stock; national cover is 1.9 months</td><td><span class="chip no">Refuted as cause</span></td></tr>
+        <tr><td>Quarter-end scheme primary "is not demand"</td><td>Head, Supply Chain</td><td>Scheme stock is claimed back at 6× the rate of other stock</td><td><span class="chip yes">Confirmed</span></td></tr>
+        <tr><td>Allocation still on the FY25 split</td><td>Supply Chain, Planning</td><td>Lucknow's order share up 5.4 points; 0.24 months of cover</td><td><span class="chip yes">Confirmed</span></td></tr>
+        <tr><td>The same batch is claimed twice "more than once"</td><td>Controller</td><td>61 repeats credited a second time</td><td><span class="chip yes">Confirmed</span></td></tr>
+        <tr><td>"Bengal stockists receive short-dated stock"</td><td>National Sales</td><td>No line ever shipped under 60 days; East below-60% shelf life is 2.33% of packs</td><td><span class="chip no">Refuted</span></td></tr>
+        <tr><td>Hooghly's new WMS "went smoothly"; FEFO "Yes"</td><td>Supply Chain; scorecard</td><td>63–81% of Hooghly's packs ship past an older batch</td><td><span class="chip no">Refuted</span></td></tr>
+        <tr><td>Breakage is a transporter problem in Odisha, Assam</td><td>Controller, East</td><td>Breakage + short supply are 1.1% of claim value</td><td><span class="chip no">Refuted</span></td></tr>
+      </tbody>
+    </table>
+    <p class="xs" style="margin-top:0.5em">Fact Book H-001 to H-008. Interviews 21–23 Oct 2026 (D04), voice notes, inbox (D05).</p>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>4 / 12</span></div>
+</div></section>
+
+<!-- 5 ─────────────────────────────── FINDING 1 -->
+<section class="slide"><div class="in">
+  <div class="kicker">Finding 1 · ₹4.83 cr a year · Arjun Sethi, Rohan Mehta</div>
+  <h2>Scheme stock comes back as expiry, about 13 months later</h2>
+  <div class="body g2" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <div class="quote voice"><p>"The payout is only on 100% primary. At 96%, it's zero … Don't worry about expiry, the company takes it back."</p><div class="who">Field sales · VN AUD-20261003 (Telugu)</div></div>
+      <div class="quote voice"><p>"1000 strips under your 10+2 scheme. Our normal sale is not even 500 to 600 strips."</p><div class="who">Stockist, Ludhiana · VN AUD-20261001 (Punjabi)</div></div>
+      <ul class="sm" style="margin-top:0.6em">
+        <li>From FY25Q3: schemes went from 10 to 15 SKUs; last-10-day billing rose from 21% to 35% of the quarter</li>
+        <li>Same batch, sold both ways: scheme stockists claimed more on <b>65 of 67</b> batches</li>
+        <li>Free goods above the 3% cap every quarter FY25Q3–FY27Q1 (<b>₹68.26 lakh</b>); only 47% of orders met the 1.5× minimum</li>
+      </ul>
+    </div>
+    <figure><figcaption><div class="t">The more scheme stock a stockist got, the more it claimed back</div><div class="s">Packs claimed, % of packs supplied, by the scheme share of a stockist-batch's supply</div></figcaption>
+      <div class="chart" id="s-dose" data-w="440"></div>
+      <div class="src">nb02 S-03; F-028 · 9,994 stockist-batch pairs with closed windows · checked in the rows: STK0007 1,000 packs in Sep 2026 vs 226–932 a month</div>
+      <p class="takeaway">An incentive drives the loading. No forecast can see or stop it.</p>
+    </figure>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>5 / 12</span></div>
+</div></section>
+
+<!-- 6 ─────────────────────────────── FINDING 2 -->
+<section class="slide"><div class="in">
+  <div class="kicker">Finding 2 · ₹12.68 cr revenue at risk + ₹1.47 cr misplaced stock · Vaishali Kapoor, Kavita Rao</div>
+  <h2>The North is empty while the East is full of the same SKUs</h2>
+  <div class="body g3" style="grid-template-columns:1fr 1fr 1.05fr">
+    <figure><figcaption><div class="t">Orders moved to Lucknow</div><div class="s">share of packs ordered · <span style="color:var(--series-2)">■</span> Lucknow <span style="color:var(--series-1)">■</span> Hooghly</div></figcaption>
+      <div class="chart" id="s-share" data-w="300"></div><div class="src">nb04 A-04; F-035</div></figure>
+    <figure><figcaption><div class="t">Stock did not follow</div><div class="s">months of cover, 30 Sep 2026</div></figcaption>
+      <div class="chart" id="s-cover" data-w="330"></div><div class="src">nb04 A-05; F-035, F-038 · norm 2 months (D03 p.3)</div></figure>
+    <div>
+      <div class="quote voice"><p>"We don't want schemes, we want stock."</p><div class="who">Stockist, Gorakhpur · VN CALL_REC_9935 (Hindi)</div></div>
+      <div class="quote voice"><p>"The allocation tab is still on the FY25 split."</p><div class="who">Vaishali Kapoor · VN AUD-20261013</div></div>
+      <ul class="sm">
+        <li>National cover is <b>1.9 months</b>: enough stock, wrong place</li>
+        <li>Hooghly holds &gt; 2 months of <b>18 of the 23</b> SKUs the North lacks</li>
+        <li>Lucknow: <b>23 of 36</b> SKUs at zero; anti-infective fill 48.6% in the monsoon</li>
+        <li>"The forecast is national. The allocation sheet splits it." (D04 p.3)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>6 / 12</span></div>
+</div></section>
+
+<!-- 7 ─────────────────────────────── FINDINGS 3 + 4 -->
+<section class="slide"><div class="in">
+  <div class="kicker">Findings 3 and 4</div>
+  <h2>Two controls stopped working, and nobody's report shows it</h2>
+  <div class="body g2">
+    <div class="card w">
+      <div class="xs">₹22.56 lakh stock at risk, one-off · Subhajit Banerjee</div>
+      <h3 style="margin-top:0.3em">Hooghly's new warehouse system skips older batches</h3>
+      <figure><div class="chart" id="s-fefo" data-w="420"></div>
+        <div class="src">% of dispatched packs that skipped an older batch; other five C&amp;Fs: 0% · nb03 D-02; F-032</div></figure>
+      <p class="sm" style="margin-top:0.5em">The scorecard counts FEFO as "picks matching the WMS proposal" (D03 p.4), so it reports "Yes". A godown voice note in Bengali raised it.
+        14 batches are unmoved; the first hits the 60-day block on 1 Mar 2027.</p>
+    </div>
+    <div class="card w">
+      <div class="xs">₹20.42 lakh a year credited against policy · Neha Bansal</div>
+      <h3 style="margin-top:0.3em">Claims are paid without checking history</h3>
+      <figure><div class="chart" id="s-cut" data-w="420"></div>
+        <div class="src">claims filed more than 90 days after expiry, per quarter (hard cut-off, D02 p.3) · nb05 C-04; F-040</div></figure>
+      <p class="sm" style="margin-top:0.5em"><b>61 repeats credited twice</b>; two people, ~4,000 lines a year (D04 p.2). A C&amp;F told a stockist: "if the credit note
+        doesn't arrive, resend the claim" (VN CALL_REC_8662).</p>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>7 / 12</span></div>
+</div></section>
+
+<!-- 8 ─────────────────────────────── THE CLAIM RUPEE / VIEW ON ASK -->
+<section class="slide"><div class="in">
+  <div class="kicker">Our view on the CFO's ask</div>
+  <h2>A forecasting tool would recover at most 7.9% of the claim bill</h2>
+  <div class="body">
+    <p class="lede">Every near-expiry and expiry claim of the last four quarters, ₹5.46 cr, in exactly one bucket:</p>
+    <div class="stack" id="s-stack"></div>
+    <div class="stack-key">
+      <div><i style="background:var(--series-1)"></i>Scheme stock<b class="num">88.4%</b><span class="muted">₹4.83 cr</span></div>
+      <div><i style="background:var(--series-2)"></i>Ordinary expiry: what a forecast can touch<b class="num">7.9%</b><span class="muted">₹42.89 lakh</span></div>
+      <div><i style="background:var(--ink)"></i>Should not have been paid<b class="num">3.4%</b><span class="muted">₹18.60 lakh</span></div>
+      <div><i style="background:var(--context)"></i>Short shelf life at dispatch<b class="num">0.4%</b><span class="muted">₹2.04 lakh</span></div>
+    </div>
+    <div class="g3" style="margin-top:1.3em">
+      <div class="card"><h3>Expiry is scheme-driven</h3><p class="sm">An incentive pays only at 100% of quarterly primary. A forecast cannot stop end-of-quarter loading.</p></div>
+      <div class="card"><h3>The shortage is about place</h3><p class="sm">The national forecast gets split by a stale FY25 sheet. It would recover none of the ₹12.68 cr revenue problem.</p></div>
+      <div class="card"><h3>Its benefit can't be measured</h3><p class="sm">No forecast data is in the pack. The MAPE of about 14 is self-reported, and the vendor's 30% is a sales claim (D05 p.5).</p></div>
+    </div>
+    <p class="takeaway" style="margin-top:1.2em">The money comes back from weekly action on schemes, stock placement and claims, with a person deciding.</p>
+  </div>
+  <div class="src">nb07 F-01; F-045</div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>8 / 12</span></div>
+</div></section>
+
+<!-- 9 ─────────────────────────────── THE PILOT -->
+<section class="slide"><div class="in">
+  <div class="kicker">What we built instead</div>
+  <h2>Three people, three weekly decisions, with the evidence in front of them</h2>
+  <div class="body g3" style="align-items:start">
+    <div class="card user"><span class="tag">A · Claims Desk · daily</span>
+      <div class="who" style="margin-top:0.6em">Neha Bansal's claims team</div>
+      <p class="sm" style="margin-top:0.4em">Reads each claim email, runs six policy checks against history and supply, and returns ELIGIBLE / NEEDS A PERSON / REJECT with the rows.</p>
+      <p class="xs">Decides: the credit note · problem #6</p>
+      <div class="rs num">₹19.28 lakh</div><div class="xs">a year, cost</div></div>
+    <div class="card user"><span class="tag">B · Allocation Review · weekly</span>
+      <div class="who" style="margin-top:0.6em">Vaishali Kapoor, Kavita Rao</div>
+      <p class="sm" style="margin-top:0.4em">Short vs long C&amp;Fs, packs to move within the shipment cap, stranded batches, and the FEFO breach.</p>
+      <p class="xs">Decides: stock transfer, return to CDC · problems #1, #3, #5</p>
+      <div class="rs num">₹4.85–9.69 cr</div><div class="xs">a year, revenue, + ₹22.56 lakh one-off</div></div>
+    <div class="card user"><span class="tag">C · Scheme Review · quarter-end</span>
+      <div class="who" style="margin-top:0.6em">Arjun Sethi, Sales Ops</div>
+      <p class="sm" style="margin-top:0.4em">Flags orders below the 1.5× minimum and projects free goods against the 3% cap before the quarter closes.</p>
+      <p class="xs">Decides: scheme terms · problems #2, #4</p>
+      <div class="rs num">₹2.26–4.79 cr</div><div class="xs">a year, cost</div></div>
+  </div>
+  <p class="sm" style="margin-top:0.8em"><b>Total: ₹2.45–4.98 cr cost and ₹4.85–9.69 cr revenue a year</b> (nb08; methods in the discovery note). A person approves every rupee and every pack.
+    Nothing is written to SAP. Out of scope: a forecasting model.</p>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>9 / 12</span></div>
+</div></section>
+
+<!-- 10 ─────────────────────────────── ARCHITECTURE -->
+<section class="slide"><div class="in">
+  <div class="kicker">How it works</div>
+  <h2>Code decides, the model reads and explains, a person approves</h2>
+  <div class="body g2" style="grid-template-columns:1.55fr 1fr">
+    <div>
+      <div class="vflow">
+        <div class="vcol"><div class="vh">A1 · Claim email<span>POST /api/email</span></div>
+          <span class="nd t">START</span><i class="dn">↓</i><span class="nd m">extract_claim</span><i class="dn">↓</i><span class="nd">verify_extraction</span><i class="dn">↓</i>
+          <div class="grp"><span class="lbl">route_email picks one</span>
+            <div class="b"><em>any problem</em><span class="nd p">to a person</span></div>
+            <div class="b"><em>status query</em><span class="nd">lookup_claim</span></div>
+            <div class="b"><em>claim lines</em><span class="nd">check_lines</span><small>runs A2 per line</small></div></div><i class="dn">↓</i><span class="nd t">END</span></div>
+        <div class="vcol"><div class="vh">A2 · One claim line<span>POST /api/claim</span></div>
+          <span class="nd t">START</span><i class="dn">↓</i>
+          <div class="grp"><span class="lbl">six checks in parallel</span><span class="nd">check_stockist</span><span class="nd">check_batch</span><span class="nd">check_window</span><span class="nd">check_quantity</span><span class="nd">check_earlier_claims</span><span class="nd">check_invoice</span></div><i class="dn">↓</i>
+          <span class="nd">decide</span><i class="dn">↓</i><span class="nd m">explain</span><i class="dn">↓</i><span class="nd">guard_explanation</span><i class="dn">↓</i><span class="nd t">END</span></div>
+        <div class="vcol"><div class="vh">B · Allocation<span>POST /api/allocation</span></div>
+          <span class="nd t">START</span><i class="dn">↓</i>
+          <div class="grp"><span class="lbl">in parallel</span><div class="b chain"><span class="nd">load_stock</span><i class="dn">↓</i><span class="nd">plan_moves</span></div><span class="nd">find_stranded</span><span class="nd">measure_fefo</span></div><i class="dn">↓</i>
+          <span class="nd">decide</span><i class="dn">↓</i><span class="nd m">explain</span><i class="dn">↓</i><span class="nd">guard</span><i class="dn">↓</i><span class="nd t">END</span></div>
+        <div class="vcol"><div class="vh">C · Schemes<span>POST /api/schemes</span></div>
+          <span class="nd t">START</span><i class="dn">↓</i>
+          <div class="grp"><span class="lbl">in parallel</span><span class="nd">load_orders</span><span class="nd">load_primary</span><span class="nd">load_claim_back</span></div><i class="dn">↓</i>
+          <span class="nd">check_lines</span><i class="dn">↓</i><span class="nd">group</span><i class="dn">↓</i><span class="nd m">explain</span><i class="dn">↓</i><span class="nd">guard</span><i class="dn">↓</i><span class="nd t">END</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:0.7em"><h3>Code: every fact, rule and verdict</h3><p class="sm">Claim windows, cut-offs, quantities, cover, caps. One Python function per rule, each with a test. Values in <span class="src">config.py</span> with their page.</p></div>
+      <div class="card" style="margin-bottom:0.7em;background:#fdf3ee"><h3>Model: only two jobs</h3><p class="sm">Copy an email's fields into a fixed form, and explain a result. Code checks every field is in the email and every number in the explanation is in the results.</p></div>
+      <div class="card" style="background:#eef4fc"><h3>Person: every decision</h3><p class="sm">The screens show the verdict, the rule, and the source rows behind each number. Nothing is posted to SAP.</p></div>
+      <p class="xs" style="margin-top:0.6em">No tool loop: no lookup depends on the last answer. No database: about 94k rows held in pandas.</p>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>10 / 12</span></div>
+</div></section>
+
+<!-- 11 ─────────────────────────────── PROOF + COST -->
+<section class="slide"><div class="in">
+  <div class="kicker">How you know it is right</div>
+  <h2>Every number has a source, and nothing is guessed</h2>
+  <div class="body g4" style="grid-template-rows:auto 1fr">
+    <div class="card"><div class="big num">53 <small>/ 53</small></div><p class="sm">scenarios agreed by hand pass in the Scenario Lab, including 6 simulated model failures and a prompt-injection email</p><p class="xs">runs/scenarios/2026-11-24.json</p></div>
+    <div class="card"><div class="big num">101</div><p class="sm">automated tests pass, including one per policy rule and 31 check-set scenarios on every change</p><p class="xs">pytest -q</p></div>
+    <div class="card"><div class="big num">0</div><p class="sm">numbers written by the model that are not in the results: a guard swaps in a template if one appears</p><p class="xs">guard_explanation</p></div>
+    <div class="card"><div class="big num">₹0.02</div><p class="sm">model cost per claim line, measured. About ₹100 a year for 4,000 lines; the C&amp;F is paid ₹45 per line.</p><p class="xs">runs/claims/2026-10-16.json</p></div>
+    <div style="grid-column:1 / 3">
+      <h3 style="margin-top:0.6em">When something is missing or breaks</h3>
+      <ul class="sm">
+        <li>Record not found, or a batch older than the data pack → <b>NEEDS A PERSON</b>, never a guess</li>
+        <li>Model output that doesn't fit the form → one retry, then a person with the reason</li>
+        <li>Email text that tries to steer the outcome → ignored: the model only fills the form</li>
+        <li>No API key → the checks still run; explanations fall back to templates</li>
+      </ul>
+    </div>
+    <div style="grid-column:3 / 5">
+      <h3 style="margin-top:0.6em">Measured cost of one saved run</h3>
+      <div class="chart" id="s-cost" data-w="460"></div>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>11 / 12</span></div>
+</div></section>
+
+<!-- 12 ─────────────────────────────── DEMO + ASKS -->
+<section class="slide"><div class="in">
+  <div class="kicker">Live demo · and what we need from you</div>
+  <h2>See it on the live pilot: pfizer-case-study.vercel.app</h2>
+  <div class="body g2" style="grid-template-columns:1fr 1.15fr">
+    <div>
+      <h3>The demo, 10 minutes</h3>
+      <table><tbody>
+        <tr><td class="num" style="white-space:nowrap">1 min</td><td><b>Overview</b>: three users, three decisions</td></tr>
+        <tr><td class="num" style="white-space:nowrap">3 min</td><td><b>Claims Desk</b>: a REJECT with its two failed rules, the full trace, and an injection email that changes nothing</td></tr>
+        <tr><td class="num" style="white-space:nowrap">2 min</td><td><b>Allocation Review</b>: 18,002 packs from Hooghly to Lucknow, ₹17.77 lakh; 14 stranded batches</td></tr>
+        <tr><td class="num" style="white-space:nowrap">1.5 min</td><td><b>Scheme Review</b>: FY27Q2 at 7.08% if every order got terms</td></tr>
+        <tr><td class="num" style="white-space:nowrap">2 min</td><td><b>Scenario Lab</b>: 53 of 53, and a simulated model failure caught</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>Questions only you can answer</h3>
+      <table><tbody>
+        <tr><td>How is the QBR fill rate calculated? Raw data gives 91.7% for FY26Q1, not 99.5%</td><td class="sm">Kavita Rao, MIS</td></tr>
+        <tr><td>Was notice given for Hooghly's WMS change, and when is "Phase 2" live?</td><td class="sm">Kavita Rao, Subhajit Banerjee</td></tr>
+        <tr><td>Can we get the allocation tab and monthly stock transfers per C&amp;F?</td><td class="sm">Vaishali Kapoor</td></tr>
+        <tr><td>Where are Area Manager approvals for no-invoice claims kept?</td><td class="sm">Neha Bansal</td></tr>
+        <tr><td>If scheme terms are held below the 1.5× minimum, what happens to the field incentive?</td><td class="sm">Arjun Sethi</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp</span><span>12 / 12</span></div>
+</div></section>
+
+<!-- A1 ─────────────────────────────── RANKED PROBLEMS -->
+<section class="slide appendix"><div class="in">
+  <div class="kicker">A1</div>
+  <h2>Six problems, ranked by money, with evidence and owner</h2>
+  <div class="body tablewrap">
+    <table>
+      <thead><tr><th></th><th>Problem</th><th class="r">₹ a year</th><th>Evidence (file · rows · page)</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>North runs out while its orders grow</td><td class="r num">₹12.68 cr revenue</td><td class="src">primary_sales order lines FY25–FY27Q2 · cnf_stock_snapshot 30 Sep 2026 CF-N02 · D05 p.4 · D04 p.1</td><td>Vaishali Kapoor, Kavita Rao</td></tr>
+        <tr><td>2</td><td>Scheme stock comes back as expiry claims</td><td class="r num">₹4.83 cr</td><td class="src">primary_sales 12,610 scheme lines × expiry_claims × batch_master · 9,994 pairs · D04 p.1</td><td>Arjun Sethi, Rohan Mehta</td></tr>
+        <tr><td>3</td><td>Stock in the wrong place</td><td class="r num">₹1.47 cr one-off</td><td class="src">cnf_stock_snapshot 30 Sep 2026 CF-E01 vs North · D03 p.3 · D04 p.2</td><td>Kavita Rao</td></tr>
+        <tr><td>4</td><td>Free goods above the 3% cap</td><td class="r num">₹68.26 lakh</td><td class="src">primary_sales free_qty × PTS by quarter · D02 p.2 · D05 p.3–4</td><td>Rohan Mehta</td></tr>
+        <tr><td>5</td><td>Hooghly's WMS breaks FEFO</td><td class="r num">₹22.56 lakh one-off</td><td class="src">cnf_stock_snapshot Apr–Sep 2026 CF-E01 · D03 p.2, p.4 · VN AUD-20261014</td><td>Subhajit Banerjee</td></tr>
+        <tr><td>6</td><td>Claims credited against policy</td><td class="r num">₹20.42 lakh</td><td class="src">expiry_claims 4,503 claims · D02 p.3 · D05 p.2</td><td>Neha Bansal</td></tr>
+      </tbody>
+    </table>
+    <p class="xs" style="margin-top:0.6em">₹ at PTS per year, FY26Q3–FY27Q2, unless one-off. Kinds of money differ and are not added. Full figures and methods: discovery note; Fact Book F-001 to F-048.</p>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp · Appendix</span><span>A1</span></div>
+</div></section>
+
+<!-- A2 ─────────────────────────────── SOURCES -->
+<section class="slide appendix"><div class="in">
+  <div class="kicker">A2</div>
+  <h2>Sources</h2>
+  <div class="body g3 sm" style="font-size:0.78em">
+    <div>
+      <h3>Client documents</h3>
+      <ul><li>D01 Company and channel overview, CFO requirements</li><li>D02 Trade terms and returns policy, CO-POL-014 v4.2</li><li>D03 C&amp;F agreement, SOP, Q1 FY27 scorecard</li><li>D04 Stakeholder interview notes, 21–23 Oct 2026</li><li>D05 Inbox export, Aug–Oct 2026</li><li>D06 QBR, finance and MIS pack</li></ul>
+      <h3 style="margin-top:0.8em">Voice notes (transcribed, translated)</h3>
+      <ul><li>AUD-20261001 · stockist, Ludhiana · Punjabi</li><li>AUD-20261003 · field sales · Telugu</li><li>AUD-20261013 · Demand Planning · English</li><li>AUD-20261014 · Hooghly godown · Bengali</li><li>CALL_REC_8662 · stockist, Vijayawada · Telugu</li><li>CALL_REC_9935 · stockist, Gorakhpur · Hindi</li></ul>
+    </div>
+    <div>
+      <h3>Data (read-only extracts)</h3>
+      <ul><li>primary_sales: 93,063 lines, Apr 2024 – Sep 2026</li><li>expiry_claims: 4,503 claims</li><li>cnf_stock_snapshot: 14 snapshots</li><li>claim_emails: 30 emails</li><li>sku, stockist and batch masters</li></ul>
+      <h3 style="margin-top:0.8em">Analysis (eda/ notebooks)</h3>
+      <ul><li>nb00 data quality · nb01 baseline and QBR rebuild</li><li>nb02 schemes and expiry · nb03 dispatch and FEFO</li><li>nb04 allocation and fill rate · nb05 claim integrity</li><li>nb06 claim emails · nb07 synthesis · nb08 recoverable value</li></ul>
+    </div>
+    <div>
+      <h3>Regulation, as cited in the client documents</h3>
+      <ul><li>DPCO 2013, paras 14, 16, 20 (NPPA)</li><li>NLEM 2022</li><li>Drugs &amp; Cosmetics Act 1940 and Rules 1945: Forms 20B / 21B, Rule 65, Schedule H1</li><li>CDSCO Good Distribution Practices</li><li>UCPMP 2024</li><li>CGST Act 2017: credit-note e-invoicing (IRP)</li></ul>
+      <p class="xs" style="margin-top:0.6em">Listed as the client documents cite them (Fact Book §5). Versions read at the regulator's own site: to be added with access dates.</p>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp · Appendix</span><span>A2</span></div>
+</div></section>
+
+<!-- A3 ─────────────────────────────── LIKELY QUESTIONS -->
+<section class="slide appendix"><div class="in">
+  <div class="kicker">A3</div>
+  <h2>Likely questions</h2>
+  <div class="body g2 sm" style="font-size:0.8em">
+    <div>
+      <p><b>Why not let the model decide?</b><br>The rules are exact, so code is cheaper, testable and always the same. The model works where text is messy.</p>
+      <p><b>What if the model is wrong?</b><br>Every copied field must be in the email, a regex reader must agree on the batches, and every number in an explanation must be in the results. Scenarios F-01 to F-06 show each failure.</p>
+      <p><b>Can a stockist manipulate the email?</b><br>The email is data. The model only fills a form and cannot approve anything (scenario A-16).</p>
+      <p><b>What can't it check?</b><br>Batches before Oct 2023, invoices before Apr 2024, and the §4.5 stock norm (no secondary sales). It says so and sends them to a person.</p>
+    </div>
+    <div>
+      <p><b>Why a batch run, not live?</b><br>The claims team works a worklist each morning; the whole inbox takes about two minutes. Single emails can be checked live.</p>
+      <p><b>What does it cost?</b><br>Measured per run: claims $0.0058, allocation $0.0070, schemes $0.043 per quarter.</p>
+      <p><b>Where does a decision go?</b><br>Nowhere yet: it is kept in the browser. Writing to SAP is out of scope; the next step is an approvals log.</p>
+      <p><b>Is 0.5 months "short" a policy?</b><br>No, it is our pilot threshold, labelled as such. The 2-month norm and 1.2-month cap are from the C&amp;F agreement.</p>
+    </div>
+  </div>
+  <div class="foot pagefoot"><span>Project Sankalp · Appendix</span><span>A3</span></div>
+</div></section>
+
+<script>
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const BLUE = css("--series-1"), ORANGE = css("--series-2"), GRAY = css("--context"), INK = css("--ink");
+  const pct = (d = 1) => (v) => v.toFixed(d) + "%";
+  const QL = ["FY25Q1", "FY25Q2", "FY25Q3", "FY25Q4", "FY26Q1", "FY26Q2", "FY26Q3", "FY26Q4", "FY27Q1", "FY27Q2"];
+
+  // slide 2 (nb01)
+  lineChart("s-claims", {
+    labels: ["FY25 H1", "H2", "FY26 H1", "H2", "FY27 H1"],
+    series: [{ name: "Claims, % of primary", label: "3.05%", values: [0.33, 0.75, 1.41, 2.37, 3.05], color: BLUE }],
+    max: 4, fmt: pct(0), tipFmt: pct(2), h: 230, ref: { value: 1, label: "~1% target" },
+  });
+  lineChart("s-fill", {
+    labels: ["FY26Q1", "Q2", "Q3", "Q4", "FY27Q1", "Q2"],
+    series: [
+      { name: "QBR pack", label: "QBR", values: [99.5, 94.6, 91.5, 90.3, 90.9, null], color: GRAY },
+      { name: "Raw data", label: "80.3%", values: [91.7, 87.6, 85.1, 84.7, 85.3, 80.3], color: BLUE },
+    ],
+    min: 75, max: 100, ticks: 5, fmt: pct(0), tipFmt: pct(1), h: 230,
+  });
+
+  // slide 3 (nb01 reconciliation)
+  const lines = [["Primary sales", 5], ["Growth vs last year", 5], ["Free goods %", 5], ["Expiry claims ₹", 5], ["Claims % of primary", 5], ["Claim-to-credit days", 5], ["C&F inventory", 5], ["Fill rate", 0]];
+  document.getElementById("s-trust").innerHTML = lines.map(([n, k]) =>
+    `<span>${n}</span><span class="dots">${"<i></i>".repeat(k)}${'<i class="miss"></i>'.repeat(5 - k)}</span>`).join("");
+
+  // slide 5 (nb02)
+  const dose = [1.16, 4.91, 7.32, 7.8, 9.31];
+  barChart("s-dose", {
+    labels: ["None", "1–25%", "26–50%", "51–75%", "76–100%"], values: dose, max: 10, ticks: 5, h: 230,
+    fmt: pct(0), labelFmt: pct(2), label: [0, 1, 2, 3, 4], color: (i) => (i ? BLUE : GRAY),
+  });
+
+  // slide 6 (nb04)
+  lineChart("s-share", {
+    labels: ["FY25", "FY26", "FY27 H1"],
+    series: [
+      { name: "Hooghly", label: "13.0%", values: [17.9, 16.7, 13.0], color: BLUE },
+      { name: "Lucknow", label: "20.7%", values: [15.3, 16.8, 20.7], color: ORANGE },
+    ],
+    max: 24, fmt: pct(0), tipFmt: pct(1), h: 260,
+  });
+  const cover = [["Hooghly", 3.8], ["Hyderabad", 2.37], ["Chennai", 2.08], ["West", 2.02], ["Gurugram", 1.45], ["Lucknow", 0.24]];
+  hbarChart("s-cover", {
+    rows: cover.map(([label, value]) => ({ label, value, color: value < 0.5 ? ORANGE : label === "Hooghly" ? BLUE : GRAY })),
+    max: 4, fmt: (v) => v.toFixed(2), refs: [{ value: 2, label: "norm" }], rowH: 34,
+  });
+
+  // slide 7 (nb03, nb05)
+  barChart("s-fefo", {
+    labels: ["Apr 26", "May", "Jun", "Jul", "Aug", "Sep"], values: [78.4, 72.0, 73.7, 81.4, 81.4, 63.2],
+    max: 100, fmt: pct(0), labelFmt: pct(1), label: [0, 1, 2, 3, 4, 5], color: BLUE, h: 170,
+  });
+  const cut = [0, 0, 0, 0, 0, 5, 12, 21, 19, 24];
+  barChart("s-cut", {
+    labels: QL, every: 3, values: cut, max: 32, fmt: (v) => String(Math.round(v)), label: [5, 6, 7, 8, 9],
+    color: (i) => (cut[i] ? BLUE : GRAY), h: 170,
+  });
+
+  // slide 8 (nb07)
+  document.getElementById("s-stack").innerHTML = [[88.4, BLUE], [7.9, ORANGE], [3.4, INK], [0.4, GRAY]]
+    .map(([w, c]) => `<div style="flex:${w};background:${c}" title="${w}%"></div>`).join("");
+
+  // slide 11 (runs/)
+  hbarChart("s-cost", {
+    rows: [
+      { label: "A · 30 claim emails", value: 0.51, color: BLUE, note: "55 model calls" },
+      { label: "B · allocation, 1 date", value: 0.61, color: BLUE, note: "71 model calls" },
+      { label: "C · schemes, 1 quarter", value: 3.76, color: ORANGE, note: "156 model calls" },
+      { label: "Lab · 53 scenarios", value: 0.40, color: GRAY, note: "48 model calls" },
+    ],
+    max: 4, fmt: (v) => "₹" + v.toFixed(2), rowH: 32,
+  });
+</script>
+</body>
+</html>
