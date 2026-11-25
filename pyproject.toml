@@ -1,7 +1,7 @@
 [project]
 name = "pfizer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Project Sankalp: claims, allocation and scheme checks for Commercial Finance and Supply Chain"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
