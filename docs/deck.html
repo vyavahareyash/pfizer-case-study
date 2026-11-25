@@ -73,8 +73,17 @@
     .g2, .g3, .g4, .stack-key { grid-template-columns: 1fr; }
     .tablewrap { overflow-x: auto; }
   }
+  /* presenter mode: one slide, fitted to the screen (P to start, arrows to move, Esc to leave) */
+  .present-btn { position: fixed; top: 12px; right: 12px; z-index: 5; font: 600 13px/1 var(--sans); padding: 9px 13px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,.3); }
+  .present-btn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  html:has(body.present), body.present { padding: 0; overflow: hidden; background: #000; }
+  body.present .present-btn { display: none; }
+  body.present .slide { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; border-radius: 0;
+    width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); aspect-ratio: auto; cursor: pointer; }
+  body.present .slide.on { display: block; }
   @page { size: 1280px 720px; margin: 0; }
   @media print {
+    .present-btn { display: none; }
     body { padding: 0; background: none; font-size: 16px; }
     .slide { width: 1280px; height: 720px; margin: 0; border-radius: 0; break-after: page; }
     .in table { font-size: 0.9em; }
@@ -527,6 +536,60 @@
     ],
     max: 4, fmt: (v) => "₹" + v.toFixed(2), rowH: 32,
   });
+
+  // Presenter mode. P or the button starts at the slide you are looking at; → ↓ Space PageDown or a click go
+  // forward, ← ↑ PageUp back, Home/End jump, Esc leaves. The URL hash (#5) keeps your place.
+  (() => {
+    const slides = [...document.querySelectorAll(".slide")];
+    const body = document.body;
+    let i = 0;
+    const presenting = () => body.classList.contains("present");
+    const show = (n) => {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, k) => s.classList.toggle("on", k === i));
+      history.replaceState(null, "", "#" + (i + 1));
+    };
+    const inView = () => Math.max(0, slides.findIndex((s) => s.getBoundingClientRect().bottom > innerHeight / 3));
+    const start = () => {
+      body.classList.add("present");
+      show(inView());
+      document.documentElement.requestFullscreen?.().catch(() => {}); // fine if the browser refuses
+    };
+    const stop = () => {
+      body.classList.remove("present");
+      slides[i].scrollIntoView();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+
+    const btn = document.createElement("button");
+    btn.className = "present-btn";
+    btn.textContent = "▶ Present (P)";
+    btn.addEventListener("click", start);
+    body.appendChild(btn);
+
+    const NEXT = ["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"];
+    const PREV = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace"];
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!presenting()) {
+        if (e.key === "p" || e.key === "P") { e.preventDefault(); start(); }
+        return;
+      }
+      if (NEXT.includes(e.key)) show(i + 1);
+      else if (PREV.includes(e.key)) show(i - 1);
+      else if (e.key === "Home") show(0);
+      else if (e.key === "End") show(slides.length - 1);
+      else if (e.key === "Escape") stop();
+      else return;
+      e.preventDefault();
+    });
+    // In fullscreen the browser takes Esc itself, so leaving fullscreen also leaves presenter mode.
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && presenting()) stop(); });
+    slides.forEach((s) => s.addEventListener("click", (e) => { if (presenting() && !e.target.closest("a")) show(i + 1); }));
+
+    const n = parseInt(location.hash.slice(1), 10);
+    if (n >= 1 && n <= slides.length) { i = n - 1; slides[i].scrollIntoView(); }
+  })();
 </script>
 </body>
 </html>
