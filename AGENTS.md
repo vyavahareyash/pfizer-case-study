@@ -5,11 +5,42 @@ See [PROJECT_GUIDE.md](file:///Users/yash/Documents/FDE/CodeRepo/pfizer-case-stu
 See [GLOSSARY.md](file:///Users/yash/Documents/FDE/CodeRepo/pfizer-case-study/GLOSSARY.md) for pharma trade, pricing, logistics, and regulatory definitions.
 
 ## What we are building
-<One paragraph: the user, the job they do every week, and what this tool changes for them.>
+Project Sankalp: a pilot for the Commercial Finance and Supply Chain teams, in three parts that share
+one data layer and one set of rules. **A · Claims checker**: Neha Bansal's team checks about 4,000 expiry-claim
+lines a year by hand each day. The tool reads a claim email and returns ELIGIBLE / NEEDS A PERSON / REJECT, with
+the rows and policy clause behind each check. **B · Allocation alert**: each week Vaishali Kapoor and Kavita Rao
+get the short and long C&Fs, the packs to move, the stranded batches and FEFO breaks. **C · Scheme check**: at
+quarter-end Arjun Sethi and Sales Ops get the orders below the 1.5× minimum and a projection against the 3% cap.
+The tool only recommends. A named person approves every credit note, stock move or scheme order, and nothing is
+written to SAP.
 
 ## Architecture
-<Your graph: nodes, edges, which nodes call a model and which are plain code. Paste the
-diagram from your architecture note.>
+Four compiled LangGraph graphs. The API endpoint picks the graph (`app.py`), so there is no router node.
+Only the nodes marked MODEL call the LLM. Everything else is plain code.
+
+```
+email_graph (agent/graph.py)              POST /api/email
+  START → extract_claim [MODEL, structured output] → verify_extraction
+        → route_email: problems → END
+                       status query → lookup_claim → END
+                       claim lines → check_lines (runs `graph` per line) → END
+
+graph · one claim line (agent/graph.py)   POST /api/claim
+  START → check_stockist | check_batch | check_window | check_quantity
+          | check_earlier_claims | check_invoice   (parallel, one state key each)
+        → decide → explain [MODEL] → guard_explanation → END
+
+allocation_graph (agent/allocation.py)    POST /api/allocation
+  START → load_stock → plan_moves ─┐
+  START → find_stranded ───────────┼→ decide → explain [MODEL] → guard → END
+  START → measure_fefo ────────────┘
+
+scheme_graph (agent/schemes.py)           POST /api/schemes
+  START → load_orders | load_primary | load_claim_back → check_lines
+        → group → explain [MODEL] → guard → END
+```
+The guard nodes are code. If any number in the model's text is missing from the results, they swap in a
+template explanation. Rule logic is in `agent/rules.py`, data lookups in `agent/tools.py`, and loading in `agent/data.py`.
 
 ## Rules
 - Facts come from tools that read `data/`. The model never writes a batch number, date,
@@ -40,4 +71,7 @@ uv run uvicorn app:app --reload
 (Full developer guide: README.md.)
 
 ## Current task
-<Paste the slice you are working on, with what "done" means.>
+No code slice in progress. Hand-in items still open:
+- Live URL https://pfizer-case-study.vercel.app/ is up (health and data endpoints checked 25 Nov 2026).
+  Done means one claim email also works end to end on a device never used before.
+- Deck, 12 slides at most, built from `docs/demo_script.md`. Done means the demo runs on the live URL.

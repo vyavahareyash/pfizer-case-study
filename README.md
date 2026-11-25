@@ -145,5 +145,5 @@ To change a policy value, edit `config.py`; to change a rule, edit `agent/rules.
 
 Push to GitHub, import the repository in Vercel (Framework preset: FastAPI), add `OPENROUTER_API_KEY` and
 `MODEL` as environment variables, deploy. See the Build and Deploy Guide in `case_details/guides/`.
-Not yet verified on Vercel for this version: `agent/data.py` imports from `eda/`, so that folder must be
-included in the deployment.
+Live: https://pfizer-case-study.vercel.app/ (health, saved runs and the data endpoints checked on
+25 Nov 2026). `agent/data.py` imports from `eda/`, so that folder must stay in the deployment.
