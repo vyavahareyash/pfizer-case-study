@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankalp Discovery Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="note.css">
+<style>
+  /* Submission version: exactly two A4 pages (brief: "Discovery note, 2 pages").
+     Screen shows the two sheets as they print; under 900px it falls back to one column. */
+  body { max-width: none; padding: 24px 16px 60px; background: #e9e7e1; font-size: 12px; line-height: 1.45; }
+  .sheet { width: 210mm; height: 297mm; margin: 0 auto 24px; padding: 12mm 13mm; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.12); overflow: hidden; display: flex; flex-direction: column; }
+  h1 { font-size: 25px; }
+  h2 { font-size: 16px; margin: 12px 0 5px; display: flex; gap: 8px; align-items: baseline; }
+  h2 .n { font: 600 11px/1 var(--sans); color: var(--ink-3); letter-spacing: 0.08em; }
+  p { margin: 0 0 6px; }
+  .dek { font-size: 13.5px; margin-top: 6px; }
+  .masthead { padding-bottom: 9px; margin-bottom: 4px; }
+  .masthead .meta { margin-top: 7px; font-size: 10.5px; }
+  table { font-size: 10.5px; margin: 4px 0 2px; }
+  th { font-size: 8.5px; padding: 4px 6px 4px 0; }
+  td { padding: 5px 6px 5px 0; line-height: 1.35; }
+  td.ev { font: 400 9px/1.4 var(--mono); color: var(--ink-2); }
+  .rank { font-size: 15px; }
+  .note { font-size: 10.5px; color: var(--ink-2); }
+  .box { padding: 9px 12px; margin: 8px 0; }
+  .quote { margin: 6px 0; }
+  .quote p { font-size: 13px; }
+  .stack { height: 22px; margin: 6px 0 4px; }
+  .stack-key { font-size: 10px; gap: 8px; }
+  .stack-key b { font-size: 14px; }
+  .pagefoot { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 9px; color: var(--ink-3); }
+  ul.tight { margin: 0; padding-left: 16px; }
+  ul.tight li { margin: 1px 0; }
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+  @media screen and (max-width: 900px) {
+    body { background: var(--paper); padding: 24px 16px; }
+    .sheet { width: auto; height: auto; padding: 0; box-shadow: none; overflow: visible; margin-bottom: 32px; }
+    .two { grid-template-columns: 1fr; }
+    .tablewrap { overflow-x: auto; }
+    .tablewrap table { min-width: 640px; }
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 12px; }
+    .sheet { margin: 0; box-shadow: none; break-after: page; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 16px; }
+    .dek { font-size: 13.5px; }
+    table { font-size: 10.5px; }
+    .quote p { font-size: 13px; }
+    .src { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================================ PAGE 1 ================================ -->
+<article class="sheet">
+  <header class="masthead">
+    <div class="kicker">Project Sankalp · Discovery note · Deliverable 1</div>
+    <h1 style="margin-top:7px">Short and long at the same time, and the forecast is not why</h1>
+    <p class="dek">Claims rose from 0.33% to 3.05% of primary (FY25 H1 → FY27 H1) and the fill rate fell. Both are real, but the money is lost
+      to quarter-end schemes, a frozen allocation split, an unchecked warehouse system and unchecked claims.</p>
+    <div class="meta">
+      <span><b>For</b> Rohan Mehta (CFO) and the Sankalp SteerCo</span>
+      <span><b>Version</b> 1.0 · 25 Nov 2026</span>
+      <span><b>₹</b> at PTS per year, FY26Q3–FY27Q2, unless one-off</span>
+    </div>
+  </header>
+
+  <h2><span class="n">1</span>Ranked problems</h2>
+  <p class="note">Ranked by ₹. Kinds of money differ, so the figures are never added. Evidence gives the data file and rows, or the document and page.
+    D01–D06 are the client documents, VN the voice notes, and nb00–nb08 the analysis notebooks in <span class="src">eda/</span>.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th style="width:35%">Problem</th><th class="r" style="width:12%">₹ a year</th><th style="width:34%">Evidence</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td class="rank">1</td>
+        <td><b>The North runs out while its orders grow.</b> Lucknow's share of orders rose from 15.3% to 20.7% (FY25 → FY27 H1). On 30 Sep 2026 it had 0.24 months of cover and 23 of 36 SKUs at zero.</td>
+        <td class="r num"><b>₹12.68 cr</b><br><span class="muted">revenue at risk: regular orders not supplied</span></td>
+        <td class="ev">primary_sales: order lines by C&amp;F, FY25–FY27Q2 · cnf_stock_snapshot: 30 Sep 2026, CF-N02 · D05 p.4 (20 of 36 out in July) · D04 p.1 (split set in FY25, never reviewed) · nb04</td>
+        <td>Vaishali Kapoor, Kavita Rao</td></tr>
+      <tr><td class="rank">2</td>
+        <td><b>Scheme stock comes back as expiry claims.</b> Claimed at 7.47% of packs vs 1.16% without a scheme, a median 13 months later. This is 88.4% of claim value.</td>
+        <td class="r num"><b>₹4.83 cr</b><br><span class="muted">credit notes</span></td>
+        <td class="ev">primary_sales: 12,610 scheme lines × expiry_claims × batch_master: 9,994 stockist-batch pairs with closed windows · D04 p.1 · VN AUD-20261003 · nb02, nb07</td>
+        <td>Arjun Sethi, Rohan Mehta</td></tr>
+      <tr><td class="rank">3</td>
+        <td><b>Stock sits in the wrong place.</b> Hooghly holds more than 2 months of 18 of the 23 SKUs the North lacks. National cover is 1.9 months.</td>
+        <td class="r num"><b>₹1.47 cr</b><br><span class="muted">one-off, stock above norm</span></td>
+        <td class="ev">cnf_stock_snapshot: 30 Sep 2026, CF-E01 vs CF-N01/N02 · D03 p.3 (2-month norm) · D04 p.2 (no direct transfer between C&amp;Fs) · nb07</td>
+        <td>Kavita Rao</td></tr>
+      <tr><td class="rank">4</td>
+        <td><b>Free goods above the 3% cap</b> in every quarter from FY25Q3 to FY27Q1 (peak 4.95%). FY27Q2 fell to 2.82% only because scheme orders were 50.2% filled.</td>
+        <td class="r num"><b>₹68.26 lakh</b><br><span class="muted">trade spend</span></td>
+        <td class="ev">primary_sales: free_qty × PTS by quarter · D02 p.2 (3% cap, CFO approval) · D05 p.3–4 ("Approved, last time") · nb02</td>
+        <td>Rohan Mehta</td></tr>
+      <tr><td class="rank">5</td>
+        <td><b>Hooghly's new warehouse system breaks FEFO.</b> 63–81% of packs shipped past an older batch every month Apr–Sep 2026 (0% elsewhere). 14 batches unmoved Jul–Sep.</td>
+        <td class="r num"><b>₹22.56 lakh</b><br><span class="muted">one-off, stock at risk</span></td>
+        <td class="ev">cnf_stock_snapshot: Apr–Sep 2026, CF-E01 · D03 p.2 (FEFO rule), p.4 (scorecard FEFO "Yes") · VN AUD-20261014 · nb03</td>
+        <td>Subhajit Banerjee</td></tr>
+      <tr><td class="rank">6</td>
+        <td><b>Claims credited against policy.</b> 61 repeats were credited twice (e.g. CLM-2605-04488 repeats CLM-2603-01616). 64 were credited after the 90-day cut-off, rising each quarter.</td>
+        <td class="r num"><b>₹20.42 lakh</b><br><span class="muted">credit notes</span></td>
+        <td class="ev">expiry_claims: 4,503 claims, same stockist + batch + qty; claim date vs batch_master expiry · D02 p.3 (cut-off, qty ≤ supplied) · D05 p.2 · nb05</td>
+        <td>Neha Bansal</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="two" style="margin-top:6px;grid-template-columns:1.6fr 1fr">
+    <div>
+      <h2 style="margin-top:6px">Root causes</h2>
+      <ul class="tight">
+        <li><b>Incentive and scheme design</b> (#2, #4). Field payout only at 100% of quarterly primary ("At 96%, it's zero", VN AUD-20261003). From FY25Q3, schemes went from 10 to 15 SKUs and last-ten-day billing rose from a fifth to a third of the quarter. Only 47% of scheme orders met the 1.5× minimum (D02 p.5).</li>
+        <li><b>A frozen allocation split</b> (#1, #3). C&amp;F shares were set in FY25 and never reviewed (D04 p.1) while demand moved to six new UP stockists. Moving stock between C&amp;Fs means a return to the central warehouse first: "two returns to CDC last year" (D04 p.2).</li>
+        <li><b>An unchecked system change</b> (#5). The new WMS picks by bin. The scorecard counts FEFO as "picks matching the WMS proposal" (D03 p.4), so it reports "Yes".</li>
+        <li><b>No check against history</b> (#6). Two people settle about 4,000 claim lines a year (D04 p.2).</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin-top:6px">Can the numbers be trusted?</h2>
+      <p class="note">We rebuilt the QBR from raw rows for FY26Q1–FY27Q1. <b>7 of its 8 lines match in all five quarters.</b> <b>Fill rate does not.</b> The QBR shows 99.5% for FY26Q1, and raw packs invoiced ÷ ordered
+        give 91.7%, falling to 80.3% in FY27Q2. We quote our figure with its method (nb01).</p>
+      <p class="note"><b>Limits.</b> 971 claims are on batches made before Oct 2023 and cannot be verified from the pack. There is no forecast or
+        allocation file, and no secondary sales (nb00).</p>
+    </div>
+  </div>
+
+  <div class="pagefoot"><span>Project Sankalp · Discovery note</span><span>1 / 2</span></div>
+</article>
+
+<!-- ================================ PAGE 2 ================================ -->
+<article class="sheet">
+  <h2 style="margin-top:0"><span class="n">2</span>Our view on the CFO's ask</h2>
+  <div class="two">
+    <div>
+      <div class="quote"><p>"I want an AI forecasting tool in place before the Q4 scheme cycle starts in January."</p><div class="who">Rohan Mehta, CFO · D01 p.5</div></div>
+      <p><b>A forecasting tool would recover at most ₹42.89 lakh a year.</b> That is the ordinary-expiry bucket, 7.9% of the ₹5.46 cr claim bill.
+        It would recover none of the ₹12.68 cr revenue problem.</p>
+      <ul class="tight">
+        <li><b>Expiry is scheme-driven.</b> 88.4% of claim value sits on scheme stock. No forecast stops end-of-quarter loading, which an incentive drives.</li>
+        <li><b>The shortage is about place, not quantity.</b> National cover is 1.9 months. "The forecast is national. The allocation sheet splits it." (D04 p.3)</li>
+        <li><b>Its benefit can't be measured.</b> No forecast data is in the pack. The MAPE "around 14" is self-reported (VN AUD-20261013), and the vendor's 30% is a sales claim (D05 p.5).</li>
+      </ul>
+    </div>
+    <div>
+      <p class="note" style="margin-top:6px"><b>Where the claim rupee goes</b>: every NE/expiry claim of the last four quarters, ₹5.46 cr, in exactly one bucket (nb07)</p>
+      <div class="stack" id="stack"></div>
+      <div class="stack-key" style="grid-template-columns:1fr 1fr">
+        <div><i style="background:var(--series-1)"></i>Scheme stock<b class="num">88.4% · ₹4.83 cr</b></div>
+        <div><i style="background:var(--series-2)"></i>Ordinary expiry: what a forecast can touch<b class="num">7.9% · ₹42.89 lakh</b></div>
+        <div><i style="background:var(--ink)"></i>Should not have been paid<b class="num">3.4% · ₹18.60 lakh</b></div>
+        <div><i style="background:var(--context)"></i>Short shelf life at dispatch<b class="num">0.4% · ₹2.04 lakh</b></div>
+      </div>
+      <div class="box" style="margin-top:10px"><b>What recovers the money:</b> weekly action on schemes, allocation and claims, using data Pfizer already has.
+        Exact rules decide what to flag, and a named person decides what to do.</div>
+    </div>
+  </div>
+
+  <h2><span class="n">3</span>The problems and users we chose</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:34%">Pilot part</th><th>User · when</th><th>Decides</th><th>Problems</th><th class="r">Recoverable a year</th></tr></thead>
+    <tbody>
+      <tr><td><b>A · Claims checker.</b> Claim email → eligible / needs a person / reject, with the reasons and rows</td><td>Neha Bansal's claims team · daily</td><td>credit note</td><td>#6</td><td class="r num"><b>₹19.28 lakh</b> cost</td></tr>
+      <tr><td><b>B · Allocation alert.</b> Short vs long C&amp;Fs, packs to move, stranded batches</td><td>Vaishali Kapoor, Kavita Rao · weekly</td><td>stock transfer, return to CDC</td><td>#1, #3, #5</td><td class="r num"><b>₹4.85–9.69 cr</b> revenue<br><span class="muted">+ ₹22.56 lakh one-off</span></td></tr>
+      <tr><td><b>C · Scheme check.</b> Orders below the 1.5× minimum, projection against the 3% cap</td><td>Arjun Sethi, Sales Ops · before quarter-end</td><td>scheme terms</td><td>#2, #4</td><td class="r num"><b>₹2.26–4.79 cr</b> cost</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>Method (nb08).</b> <b>A:</b> credits paid that exact rules forbid. <b>B:</b> each month, the smaller of other C&amp;Fs' stock above the 2-month norm and the next month's
+    unfilled regular orders; the low end assumes half arrives in time. <b>C:</b> low end = free goods on lines below the minimum; high end adds the expiry claims those lines
+    cause (13.19% per scheme pack, nb02). <b>Total: ₹2.45–4.98 cr cost and ₹4.85–9.69 cr revenue a year.</b></p>
+  <p class="note"><b>Not chosen:</b> breakage claims (1.1% of claim value), short-dated dispatch (0.4%), and a forecasting model. <b>Out of scope:</b> writing to SAP, and any decision without a person.</p>
+
+  <h2><span class="n">4</span>Open questions for the client</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>#</th><th style="width:44%">Question</th><th>Source</th><th>Ask</th><th>What we do with the answer</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>How is the QBR fill rate calculated? Raw data gives 91.7% for FY26Q1, not 99.5%.</td><td class="ev">D06 p.1</td><td>Kavita Rao, MIS</td><td>Quote the right baseline</td></tr>
+      <tr><td>2</td><td>Was 30 days' notice given for Hooghly's WMS change? Who signed FEFO "Yes"? When is "Phase 2" live?</td><td class="ev">D03 p.2, p.4</td><td>Kavita Rao, Subhajit Banerjee</td><td>Size how long stranding continues</td></tr>
+      <tr><td>3</td><td>Can we get the allocation tab and monthly stock transfer quantities per C&amp;F?</td><td class="ev">D04 p.3</td><td>Vaishali Kapoor</td><td>Replace inferred allocation in part B</td></tr>
+      <tr><td>4</td><td>Where are the Area Manager approvals for no-invoice claims kept?</td><td class="ev">D02 p.3</td><td>Neha Bansal</td><td>Whether part A can clear these claims</td></tr>
+      <tr><td>5</td><td>If scheme terms are held on orders below the 1.5× minimum, what happens to the field incentive?</td><td class="ev">D02 p.5; VN AUD-20261003</td><td>Arjun Sethi</td><td>Frame part C so Sales accepts it</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="pagefoot"><span>Every figure traces to a row in the Fact Book (case_details/FACT_BOOK.md) and the notebook that computed it.</span><span>2 / 2</span></div>
+</article>
+
+<script>
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  document.getElementById("stack").innerHTML = [[88.4, "--series-1"], [7.9, "--series-2"], [3.4, "--ink"], [0.4, "--context"]]
+    .map(([w, c]) => `<div style="flex:${w};background:${css(c)}" title="${w}%"></div>`).join("");
+</script>
+</body>
+</html>
