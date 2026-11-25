@@ -4,7 +4,11 @@
   const NS = "http://www.w3.org/2000/svg";
   // Draw at the host's real width so 11px text stays 11px (half-width figures would otherwise shrink it).
   let W = 640;
-  const width = (id) => (W = Math.max(280, Math.round(document.getElementById(id).clientWidth || 640)));
+  // data-w on the host fixes the drawing width instead; the SVG then scales with its box (slides use this).
+  const width = (id) => {
+    const host = document.getElementById(id);
+    W = +host.dataset.w || Math.max(280, Math.round(host.clientWidth || 640));
+  };
   const M = { t: 18, r: 64, b: 26, l: 40 };
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -116,7 +120,8 @@
   // Horizontal bars: rows [{label, value, color, note}], refs [{value, label}]
   window.hbarChart = (id, { rows, max, fmt = (v) => v, refs = [], rowH = 30 }) => {
     width(id);
-    const L = 130, R = 64;
+    // label column fits the longest label (~6.8px per 12px character), capped at 45% of the width
+    const L = Math.min(W * 0.45, 16 + 6.8 * Math.max(...rows.map((r) => r.label.length))), R = 64;
     const h = rows.length * rowH + 26;
     const host = document.getElementById(id);
     const svg = node("svg", { viewBox: `0 0 ${W} ${h}`, role: "img" }, host);
