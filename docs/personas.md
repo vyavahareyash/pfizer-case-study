@@ -3,14 +3,14 @@
 The panel names a role just before we start and stays in it for about 20 minutes (template slides 4–5).
 **Same evidence, same numbers. Only the order, the depth and the words change.**
 
-Slide numbers refer to the v2 target order in [PLAN.md](PLAN.md):
+Slide numbers refer to the deck order (docs/deck.html):
 1 Cover · 2 Context · 3 How we worked · 4 What people told us · 5 Industry research · 6 Key problems · 7 Solution ·
 8 Demo and accuracy · 9 Cost, guardrails, scale · 10 Impact and next steps · 11 Closing ·
 A1 View on the CFO's ask · A2–A4 Findings 1–4 · A5 Three users · A6 Sources · A7 Likely questions ·
 A8 Questions only the client can answer · A9 All four graphs · A10 Symptoms and data trust ·
 A11 Slide 7 for operations (allocation).
 
-Every number below is already on the v1 deck or in the Fact Book. Re-check any that the code produces
+Every number below is already in the deck or the Fact Book. Re-check any that the code produces
 (test counts, check-set score, costs) on the day, after `pytest -q` and a fresh scenario run.
 
 ## At a glance
@@ -38,7 +38,7 @@ is scheme stock coming back. A forecasting tool could touch at most 7.9% of it."
 | "So I don't get my forecasting tool?" | Not first. There is no forecast data in the pack to measure it against; the MAPE of about 14 is self-reported and the vendor's 30% is a sales claim. Fix placement and schemes first, then measure a forecast against a clean baseline. | D05 p.5; F-045 |
 | "How much do we get back, and when?" | ₹2.45–4.98 cr a year in cost and ₹4.85–9.69 cr a year in revenue, stated separately because they are different kinds of money. Model cost is about ₹100 a year for claims. | nb08; architecture note §5 |
 | "Why should I believe your fill rate over the QBR's?" | It is rebuilt from the raw order lines, and the QBR quarters that match are marked. The open question is how the QBR calculates it: Kavita Rao, MIS. | nb01; F-019, F-023 |
-| "What's the biggest risk?" | Scheme terms held below the 1.5× minimum affect the field incentive. That needs a decision from you and Arjun Sethi, not from the tool. | Open question, slide 12 v1 |
+| "What's the biggest risk?" | Scheme terms held below the 1.5× minimum affect the field incentive. That needs a decision from you and Arjun Sethi, not from the tool. | Deck A8 |
 
 **Tone:** confirm his symptoms before correcting his cause. Never say "you were wrong"; say "the rows point elsewhere".
 
@@ -105,9 +105,9 @@ puts the rejections at the top, each with the rule that failed and the rows behi
 | Likely question | Answer from evidence | Source |
 |---|---|---|
 | "What if it's wrong?" | Anything it cannot verify goes to NEEDS A PERSON, never a guess. You approve every credit note. 53 of 53 hand-agreed scenarios pass. | runs/scenarios/2026-11-24.json |
-| "What can't it check?" | Batches made before Oct 2023 and invoices before Apr 2024 are not in the data pack. It says so and sends them to you. | Appendix A3 v1 |
-| "Where does my decision go?" | Today, only into this browser. Writing to SAP is out of scope; a shared approvals log is the next step. | Appendix A3 v1 |
-| "No-invoice claims need Area Manager approval. Can it see those?" | Not yet. Where those approvals are kept is one of our questions for you. | Open question, slide 12 v1 |
+| "What can't it check?" | Batches made before Oct 2023 and invoices before Apr 2024 are not in the data pack. It says so and sends them to you. | Deck A7 |
+| "Where does my decision go?" | Today, only into this browser. Writing to SAP is out of scope; a shared approvals log is the next step. | Deck A7 |
+| "No-invoice claims need Area Manager approval. Can it see those?" | Not yet. Where those approvals are kept is one of our questions for you. | Deck A8 |
 
 **Tone:** plain words, no graph vocabulary. Show the screen more than the slides.
 

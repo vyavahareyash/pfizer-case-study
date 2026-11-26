@@ -21,7 +21,7 @@
       fixed form, and to explain a result. Every rule, number and route is tested Python.</p>
     <div class="meta">
       <span><b>Live</b> pfizer-case-study.vercel.app</span>
-      <span><b>Version</b> 1.0 · 25 Nov 2026</span>
+      <span><b>Version</b> 2.0 · 26 Nov 2026</span>
       <span><b>Covers</b> pilot parts A claims, B allocation, C schemes (discovery note §3)</span>
     </div>
   </header>
@@ -162,6 +162,9 @@
   </div>
   <p class="note"><b>A year at today's volume:</b> about 4,000 claim lines (D04 p.2) at about ₹0.02 each comes to under ₹100. B weekly and C quarterly add about ₹50.
     For comparison, the C&amp;F is paid ₹45 per claim line it handles (D03 p.2). Hosting is Vercel's free Hobby plan.</p>
+  <p class="note"><b>At 10× volume</b>, cost stays about ₹110 a month. <b>Sharing breaks first:</b> decisions are kept in one browser (<span class="src">public/ui.js</span>), so a team has
+    no shared worklist or audit trail; the fix is a shared approvals log. <b>Then time:</b> the inbox runs one email at a time (<span class="src">agent/runs.py</span>), 128 s for 30,
+    about 21 min for 300; run 8 at a time, as B and C already batch their model calls. Data grows from about 94k to 940k rows in memory (not measured): load once per run, or add a database.</p>
 
   <div class="pagefoot"><span>Code: agent/ · rules: agent/rules.py + tests/ · values: config.py · runs: runs/ · check set: checks/check_set.csv</span><span>2 / 2</span></div>
 </article>
