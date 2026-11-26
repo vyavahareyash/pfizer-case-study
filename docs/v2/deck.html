@@ -160,7 +160,7 @@
         <tr><td><b>Voice recordings</b><div class="xs">6 notes, 5 languages</div></td>
           <td class="sm">Transcribed, translated, then cross-checked against the rows</td>
           <td class="sm">The mechanism: field pay only at 100% of primary; the Hooghly godown flagged the batch skipping</td></tr>
-        <tr><td><b>Industry and domain research</b><div class="xs">6 sources: DoP, CBIC, CDSCO, CCI</div></td>
+        <tr><td><b>Industry and domain research</b><div class="xs">10 sources: DoP, CBIC, CDSCO, CCI</div></td>
           <td class="sm">Read laws and circulars at the issuer's site, with the version, on 26 Nov 2026</td>
           <td class="sm">Why it happens: the take-back norm, the FEFO standard, and no legal limit on schemes (slide 5)</td></tr>
       </tbody>
@@ -198,10 +198,10 @@
   <h2>The channel's rules explain why the problems happen</h2>
   <div class="body g2" style="gap:0.8em 1.4em;align-content:start">
     <div class="card">
-      <h3>How the trade channel works</h3>
-      <p class="sm"><b>Learnt:</b> the company sells via C&amp;F agents to stockists. Margins are customary (about 20% retail, 10% wholesale), and the CCI has ruled against chemist associations controlling stockist appointments.</p>
-      <p class="sm"><b>Why it matters:</b> primary sales are the only demand signal, so scheme loading looks like demand.</p>
-      <p class="xs">CDSCO WI/01/DCC-P-25 §7 · DPCO 2013 para 2(1)(f) · CCI C-175/09 (Belgaum v Abbott), via Legal 500 summary 10 Apr 2019</p>
+      <h3>How the trade channel works, and what others do</h3>
+      <p class="sm"><b>Learnt:</b> companies sell via C&amp;F agents to stockists, who across the trade "facilitate reimbursement of credit note with respect to expiry". Margins are custom: 30% wholesale plus retail, from a 1982 understanding.</p>
+      <p class="sm"><b>Why it matters:</b> expiry credit is industry practice, so the fix is checking claims and scheme terms, not refusing returns.</p>
+      <p class="xs">CCI, Market Study on the Pharmaceutical Sector, 18 Nov 2021, pp.22, 25, 33</p>
     </div>
     <div class="card">
       <h3>Commercial practices and terms</h3>
@@ -211,18 +211,18 @@
     </div>
     <div class="card">
       <h3>Regulation: expiry and distribution</h3>
-      <p class="sm"><b>Learnt:</b> the manufacturer "shall accept all the expired/unused drugs" it supplied, returned up the chain within 30 days per level. Warehouses must ship the earliest expiry first (FEFO).</p>
-      <p class="sm"><b>Why it matters:</b> stockists carry no expiry risk on scheme stock, so it comes back. Hooghly's WMS breaks FEFO; the scorecard says "Yes".</p>
-      <p class="xs">CDSCO WI/01/DCC-P-25 (2025) §7 · CDSCO/GDP.PP Ver. 00 cl. 9.12 (guidance)</p>
+      <p class="sm"><b>Learnt:</b> expired stock waits for the maker's "withdrawal, reimbursement or disposal", and the maker "shall accept" it. Warehouses must ship the earliest expiry first (FEFO).</p>
+      <p class="sm"><b>Why it matters:</b> stockists carry no expiry risk, so scheme stock comes back. Hooghly's WMS breaks FEFO; the scorecard says "Yes".</p>
+      <p class="xs">Drugs Rules r.65(17) · CDSCO WI/01/DCC-P-25 §7 · GDP cl. 9.12</p>
     </div>
     <div class="card">
       <h3>Pricing rules</h3>
-      <p class="sm"><b>Learnt:</b> ceiling price is the average price to retailer plus a 16% retailer margin, and no MRP may rise more than 10% in twelve months. DPCO fixes no stockist margin.</p>
+      <p class="sm"><b>Learnt:</b> NLEM drugs are ceiling-priced (average price to retailer + 16%); others may rise at most 10% a year. 19 of the client's 36 SKUs are NLEM.</p>
       <p class="sm"><b>Why it matters:</b> price cannot carry extra reward to the channel, so it travels as free goods: the scheme stock behind 88.4% of claims.</p>
-      <p class="xs">DPCO 2013, S.O. 1221(E) as amended to S.O. 2324(E) 25 May 2023, paras 4(1), 20(1)</p>
+      <p class="xs">DPCO 2013 as amended to 25 May 2023, paras 4(1), 20(1); Schedule I = NLEM 2022 (S.O. 5249(E)) · sku_master</p>
     </div>
   </div>
-  <div class="src" style="margin-top:0.5em">Read at the issuer's site on 26 Nov 2026 (CCI via a law-firm summary); quotes and links in docs/v2/RESEARCH.md and A6</div>
+  <div class="src" style="margin-top:0.5em">All read at the issuer's site on 26 Nov 2026; quotes and links in docs/v2/RESEARCH.md and A6</div>
   <div class="foot pagefoot"><span>Project Sankalp</span><span>5 / 11</span></div>
 </div></section>
 
@@ -230,19 +230,26 @@
 <section class="slide"><div class="in">
   <div class="kicker">02 · Discovery · key problems</div>
   <h2>Key problems and their business impact</h2>
-  <div class="body tablewrap">
-    <table>
-      <thead><tr><th></th><th>Problem</th><th class="r">₹ a year</th><th>Evidence (file · rows · page)</th><th>Owner</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>North runs out while its orders grow</td><td class="r num">₹12.68 cr revenue</td><td class="src">primary_sales order lines FY25–FY27Q2 · cnf_stock_snapshot 30 Sep 2026 CF-N02 · D05 p.4 · D04 p.1</td><td>Vaishali Kapoor, Kavita Rao</td></tr>
-        <tr><td>2</td><td>Scheme stock comes back as expiry claims</td><td class="r num">₹4.83 cr</td><td class="src">primary_sales 12,610 scheme lines × expiry_claims × batch_master · 9,994 pairs · D04 p.1</td><td>Arjun Sethi, Rohan Mehta</td></tr>
-        <tr><td>3</td><td>Stock in the wrong place</td><td class="r num">₹1.47 cr one-off</td><td class="src">cnf_stock_snapshot 30 Sep 2026 CF-E01 vs North · D03 p.3 · D04 p.2</td><td>Kavita Rao</td></tr>
-        <tr><td>4</td><td>Free goods above the 3% cap</td><td class="r num">₹68.26 lakh</td><td class="src">primary_sales free_qty × PTS by quarter · D02 p.2 · D05 p.3–4</td><td>Rohan Mehta</td></tr>
-        <tr><td>5</td><td>Hooghly's WMS breaks FEFO</td><td class="r num">₹22.56 lakh one-off</td><td class="src">cnf_stock_snapshot Apr–Sep 2026 CF-E01 · D03 p.2, p.4 · VN AUD-20261014</td><td>Subhajit Banerjee</td></tr>
-        <tr><td>6</td><td>Claims credited against policy</td><td class="r num">₹20.42 lakh</td><td class="src">expiry_claims 4,503 claims · D02 p.3 · D05 p.2</td><td>Neha Bansal</td></tr>
-      </tbody>
-    </table>
-    <p class="xs" style="margin-top:0.6em">₹ at PTS per year, FY26Q3–FY27Q2, unless one-off. Kinds of money differ and are not added. Full figures and methods: discovery note; Fact Book F-001 to F-048.</p>
+  <div class="body">
+    <div class="g2" style="grid-template-columns:0.95fr 1.05fr;gap:1.4em">
+      <figure><figcaption><div class="t">Estimated impact, ranked</div>
+        <div class="s"><span style="color:var(--series-2)">■</span> revenue at risk a year &nbsp;<span style="color:var(--series-1)">■</span> cost a year &nbsp;<span style="color:var(--context)">■</span> one-off</div></figcaption>
+        <div class="chart" id="s-impact" data-w="470"></div>
+        <p class="xs">₹ at PTS, FY26Q3–FY27Q2. Kinds of money differ and are not added. Methods: discovery note; Fact Book F-001 to F-048.</p></figure>
+      <div class="tablewrap">
+        <table class="sm">
+          <thead><tr><th>#</th><th>Evidence (file · rows · page)</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="src">primary_sales order lines FY25–FY27Q2 · cnf_stock_snapshot 30 Sep 2026 CF-N02 · D05 p.4 · D04 p.1</td><td>Vaishali Kapoor, Kavita Rao</td></tr>
+            <tr><td>2</td><td class="src">primary_sales 12,610 scheme lines × expiry_claims × batch_master · 9,994 pairs · D04 p.1</td><td>Arjun Sethi, Rohan Mehta</td></tr>
+            <tr><td>3</td><td class="src">cnf_stock_snapshot 30 Sep 2026 CF-E01 vs North · D03 p.3 · D04 p.2</td><td>Kavita Rao</td></tr>
+            <tr><td>4</td><td class="src">primary_sales free_qty × PTS by quarter · D02 p.2 · D05 p.3–4</td><td>Rohan Mehta</td></tr>
+            <tr><td>5</td><td class="src">cnf_stock_snapshot Apr–Sep 2026 CF-E01 · D03 p.2, p.4 · VN AUD-20261014</td><td>Subhajit Banerjee</td></tr>
+            <tr><td>6</td><td class="src">expiry_claims 4,503 claims · D02 p.3 · D05 p.2</td><td>Neha Bansal</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
     <p class="takeaway">Our view on the CFO's ask: a forecasting tool would recover at most 7.9% of the claim bill (₹42.89 lakh of ₹5.46 cr). The money is in schemes, stock placement and claims. <span class="src">nb07 F-01; F-045</span></p>
   </div>
   <div class="foot pagefoot"><span>Project Sankalp</span><span>6 / 11</span></div>
@@ -535,8 +542,8 @@
     </div>
     <div>
       <h3>Industry and regulation, read at the source on 26 Nov 2026</h3>
-      <ul><li>DPCO 2013, S.O. 1221(E) 15 May 2013, as amended to S.O. 2324(E) 25 May 2023 (DoP): paras 2, 4, 20</li><li>CBIC Circular 92/11/2019-GST, 7 Mar 2019: sales promotion schemes</li><li>UCPMP 2024, DoP F.No. 31026/23/2022-Policy, Mar 2024</li><li>CDSCO WI/01/DCC-P-25 (2025): disposal of expired/unused drugs</li><li>CDSCO/GDP.PP Ver. 00: Good Distribution Practices (guidance; list dated 2 Apr 2024)</li><li>CCI C-175/09 (Belgaum v Abbott), via Legal 500 summary, 10 Apr 2019; CCI 30/2011 (AIOCD), 9 Dec 2013</li></ul>
-      <p class="xs" style="margin-top:0.6em">Quotes, clauses and links: docs/v2/RESEARCH.md. Also cited by the client documents, not yet read at source: NLEM 2022, Drugs &amp; Cosmetics Rules 1945, CGST Act s.34 (Fact Book §5).</p>
+      <ul><li>DPCO 2013, S.O. 1221(E) 15 May 2013, as amended to S.O. 2324(E) 25 May 2023 (DoP): paras 2, 4, 20</li><li>CBIC Circular 92/11/2019-GST, 7 Mar 2019: sales promotion schemes</li><li>UCPMP 2024, DoP F.No. 31026/23/2022-Policy, Mar 2024</li><li>CDSCO WI/01/DCC-P-25 (2025): disposal of expired/unused drugs</li><li>CDSCO/GDP.PP Ver. 00: Good Distribution Practices (guidance; list dated 2 Apr 2024)</li><li>CCI Market Study on the Pharmaceutical Sector, 18 Nov 2021</li><li>Drugs Rules 1945 (CDSCO consolidated): rule 65(17)</li><li>CGST Act s.34 (as on 31 Aug 2021); Finance Act 2022 s.102; Notifications 13/2020, 10/2023-Central Tax</li><li>NLEM 2022 as DPCO Schedule I, S.O. 5249(E), 11 Nov 2022</li></ul>
+      <p class="xs" style="margin-top:0.6em">Quotes, clauses and links: docs/v2/RESEARCH.md. CCI orders C-175/09 and 30/2011 read via summaries only.</p>
     </div>
   </div>
   <div class="foot pagefoot"><span>Project Sankalp · Appendix</span><span>A6</span></div>
@@ -694,6 +701,20 @@
   const lines = [["Primary sales", 5], ["Growth vs last year", 5], ["Free goods %", 5], ["Expiry claims ₹", 5], ["Claims % of primary", 5], ["Claim-to-credit days", 5], ["C&F inventory", 5], ["Fill rate", 0]];
   document.getElementById("s-trust").innerHTML = lines.map(([n, k]) =>
     `<span>${n}</span><span class="dots">${"<i></i>".repeat(k)}${'<i class="miss"></i>'.repeat(5 - k)}</span>`).join("");
+
+  // key problems (discovery note §1): colour = kind of money, never summed
+  const lakh = (v) => (v >= 1 ? "₹" + v.toFixed(2) + " cr" : "₹" + (v * 100).toFixed(2) + " lakh");
+  hbarChart("s-impact", {
+    rows: [
+      { label: "1 North runs out", value: 12.68, color: ORANGE, note: "revenue at risk a year" },
+      { label: "2 Scheme stock → expiry", value: 4.83, color: BLUE, note: "credit notes a year" },
+      { label: "3 Stock in the wrong place", value: 1.47, color: GRAY, note: "one-off, stock above norm" },
+      { label: "4 Free goods above 3% cap", value: 0.6826, color: BLUE, note: "trade spend a year" },
+      { label: "5 Hooghly WMS breaks FEFO", value: 0.2256, color: GRAY, note: "one-off, stock at risk" },
+      { label: "6 Claims against policy", value: 0.2042, color: BLUE, note: "credit notes a year" },
+    ],
+    max: 14, fmt: lakh, rowH: 40,
+  });
 
   // appendix finding 1 (nb02)
   const dose = [1.16, 4.91, 7.32, 7.8, 9.31];

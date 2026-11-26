@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankalp Architecture Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="note.css">
+<link rel="stylesheet" href="paged.css">
+</head>
+<body>
+
+<!-- ================================ PAGE 1 ================================ -->
+<article class="sheet">
+  <header class="masthead">
+    <div class="kicker">Project Sankalp · Architecture note · Deliverable 2</div>
+    <h1 style="margin-top:7px">Code decides, the model reads and explains, a person approves</h1>
+    <p class="dek">Four LangGraph graphs over read-only extracts in pandas. The model is called in two places only: to read a claim email into a
+      fixed form, and to explain a result. Every rule, number and route is tested Python.</p>
+    <div class="meta">
+      <span><b>Live</b> pfizer-case-study.vercel.app</span>
+      <span><b>Version</b> 2.0 · 26 Nov 2026</span>
+      <span><b>Covers</b> pilot parts A claims, B allocation, C schemes (discovery note §3)</span>
+    </div>
+  </header>
+
+  <h2><span class="n">1</span>The graphs</h2>
+  <p class="note">Each API endpoint runs one compiled <span class="src">StateGraph</span>; read each column top to bottom. Drawn from <span class="src">get_graph()</span>: <span class="src">docs/*_graph.svg</span>.</p>
+  <div class="vflow">
+    <div class="vcol">
+      <div class="vh">A1 · Claim email<span>email_graph<br>POST /api/email</span></div>
+      <span class="nd t">START</span><i class="dn">↓</i>
+      <span class="nd m">extract_claim</span><i class="dn">↓</i>
+      <span class="nd">verify_extraction</span><i class="dn">↓</i>
+      <div class="grp"><span class="lbl">route_email picks one</span>
+        <div class="b"><em>any problem</em><span class="nd p">to a person</span></div>
+        <div class="b"><em>status query</em><span class="nd">lookup_claim</span></div>
+        <div class="b"><em>claim lines</em><span class="nd">check_lines</span><small>runs A2 once per line</small></div>
+      </div><i class="dn">↓</i>
+      <span class="nd t">END</span>
+    </div>
+    <div class="vcol">
+      <div class="vh">A2 · One claim line<span>graph<br>POST /api/claim</span></div>
+      <span class="nd t">START</span><i class="dn">↓</i>
+      <div class="grp"><span class="lbl">six checks in parallel</span>
+        <span class="nd">check_stockist</span><span class="nd">check_batch</span><span class="nd">check_window</span><span class="nd">check_quantity</span><span class="nd">check_earlier_claims</span><span class="nd">check_invoice</span>
+      </div><i class="dn">↓ all six done</i>
+      <span class="nd">decide</span><i class="dn">↓</i>
+      <span class="nd m">explain</span><i class="dn">↓</i>
+      <span class="nd">guard_explanation</span><i class="dn">↓</i>
+      <span class="nd t">END</span>
+    </div>
+    <div class="vcol">
+      <div class="vh">B · Allocation review<span>allocation_graph<br>POST /api/allocation</span></div>
+      <span class="nd t">START</span><i class="dn">↓</i>
+      <div class="grp"><span class="lbl">in parallel</span>
+        <div class="b chain"><span class="nd">load_stock</span><i class="dn">↓</i><span class="nd">plan_moves</span></div>
+        <span class="nd">find_stranded</span><span class="nd">measure_fefo</span>
+      </div><i class="dn">↓ all three done</i>
+      <span class="nd">decide</span><i class="dn">↓</i>
+      <span class="nd m">explain</span><i class="dn">↓</i>
+      <span class="nd">guard</span><i class="dn">↓</i>
+      <span class="nd t">END</span>
+    </div>
+    <div class="vcol">
+      <div class="vh">C · Scheme review<span>scheme_graph<br>POST /api/schemes</span></div>
+      <span class="nd t">START</span><i class="dn">↓</i>
+      <div class="grp"><span class="lbl">in parallel</span>
+        <span class="nd">load_orders</span><span class="nd">load_primary</span><span class="nd">load_claim_back</span>
+      </div><i class="dn">↓ all three done</i>
+      <span class="nd">check_lines</span><i class="dn">↓</i>
+      <span class="nd">group</span><i class="dn">↓</i>
+      <span class="nd m">explain</span><i class="dn">↓</i>
+      <span class="nd">guard</span><i class="dn">↓</i>
+      <span class="nd t">END</span>
+    </div>
+  </div>
+  <div class="vkey"><span><span class="nd">node</span> plain Python</span><span><span class="nd m">node</span> calls the model</span><span><span class="nd p">to a person</span> handed over with the reason</span>
+    <span>Every result ends as a recommendation that a named person approves in the UI. Nothing is written to SAP.</span></div>
+  <p class="note" style="margin-top:4px"><b>Why this shape</b> (brief §04). Exact rules are code. Independent checks run in parallel. Different cases get a conditional edge.
+    No lookup depends on a previous answer, so <b>there is no tool loop</b>. There is no <span class="src">interrupt()</span> either: pausing needs a stored checkpoint, and the pilot is serverless with no database.</p>
+
+  <h2><span class="n">2</span>Code and model, node by node</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:30%">Node</th><th style="width:10%">Who</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">extract_claim</td><td><b>model</b></td><td>Emails mix lists, tables, Hindi, "boxes of 10" and typos. It only copies text <i>as written</i> into a Pydantic form.</td></tr>
+      <tr><td class="mono">verify_extraction · route · lookup</td><td>code</td><td>Each copied field must be in the email and match a regex reading. Code converts boxes → strips, O → 0, dates.</td></tr>
+      <tr><td class="mono">six checks · decide (A)</td><td>code</td><td>Exact policy (D02 p.3): windows, 90-day cut-off, qty ≤ supplied, repeats. Fail → REJECT, doubt → NEEDS A PERSON.</td></tr>
+      <tr><td class="mono">B: load_stock … decide</td><td>code</td><td>Cover = stock ÷ outward. D03 p.3 norms: 2-month top-up, 1.2-month cap, 60-day block.</td></tr>
+      <tr><td class="mono">C: load_orders … group</td><td>code</td><td>1.5× minimum order (D02 p.5), 3% cap (D02 p.2), each stockist's claim-back rate.</td></tr>
+      <tr><td class="mono">explain (A, B, C)</td><td><b>model</b></td><td>Writes two or three plain sentences from the check results only, never from raw data.</td></tr>
+      <tr><td class="mono">guard_explanation · guard</td><td>code</td><td>A number in the text that is not in the results → template explanation instead.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Model calls: one per email read, plus one explanation per claim line or review item. Everything else is code. All values live in <span class="src">config.py</span> with
+    their page reference. Rules are in <span class="src">agent/rules.py</span>, with a pytest test each.</p>
+
+  <div class="pagefoot"><span>Project Sankalp · Architecture note</span><span>1 / 2</span></div>
+</article>
+
+<!-- ================================ PAGE 2 ================================ -->
+<article class="sheet">
+  <h2 style="margin-top:0"><span class="n">3</span>Tools and the data each reads</h2>
+  <p class="note">All CSVs are loaded once into pandas and cleaned by the same rules as the analysis (<span class="src">agent/data.py</span>). There is no database and no vector store:
+    about 94k sales rows fit in memory, and every lookup is an exact join. Each tool returns its answer together with the <b>source rows</b> (file + row id).
+    That is how every number on screen links to its record.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:27%">Tool (agent/tools.py)</th><th style="width:23%">Reads</th><th>Returns</th><th style="width:5%">Part</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">batch_record</td><td class="mono">batch_master, sku_master</td><td>SKU, expiry, PTS, or found = false</td><td>A</td></tr>
+      <tr><td class="mono">stockist_record</td><td class="mono">stockist_master</td><td>name, C&amp;F, city, or found = false</td><td>A, C</td></tr>
+      <tr><td class="mono">supplied_packs</td><td class="mono">primary_sales</td><td>packs of a batch invoiced to a stockist, paid + free, with rows</td><td>A</td></tr>
+      <tr><td class="mono">claim_history · claim_status</td><td class="mono">expiry_claims</td><td>earlier claims on the batch · a claim's status and credit note</td><td>A</td></tr>
+      <tr><td class="mono">invoice_record</td><td class="mono">primary_sales</td><td>the invoice's stockist, C&amp;F, batches and date</td><td>A</td></tr>
+      <tr><td class="mono">cnf_stock · batch_qty_history</td><td class="mono">cnf_stock_snapshot</td><td>qty and outward per C&amp;F × SKU · qty per batch over snapshots</td><td>B</td></tr>
+      <tr><td class="mono">fefo_breach</td><td class="mono">cnf_stock_snapshot</td><td>share of packs shipped past an older batch, per C&amp;F</td><td>B</td></tr>
+      <tr><td class="mono">scheme_orders · quarter_primary</td><td class="mono">primary_sales</td><td>scheme lines + 3 prior months · the cap's base</td><td>C</td></tr>
+      <tr><td class="mono">claim_back_rates</td><td class="mono">primary_sales, expiry_claims</td><td>per stockist: scheme packs later claimed back</td><td>C</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="n">4</span>Failure handling</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:44%">Failure</th><th>What the user sees</th></tr></thead>
+    <tbody>
+      <tr><td>Batch, stockist, invoice or claim number not found</td><td>The check names what is missing → NEEDS A PERSON. Never a guess.</td></tr>
+      <tr><td>Blank stockist code (2 of 30 emails)</td><td>Stockist check is a doubt → NEEDS A PERSON</td></tr>
+      <tr><td>Batch before Oct 2023 or invoice before Apr 2024 (971 claims)</td><td>NEEDS A PERSON: "cannot be verified from the data pack"</td></tr>
+      <tr><td>Model output does not fit the form, or the provider fails</td><td>One retry, then to a person with the reason. Never a server error.</td></tr>
+      <tr><td>Field read by the model not in the email, or batches ≠ regex</td><td>To a person, with both readings shown</td></tr>
+      <tr><td>Email text tries to steer the outcome (prompt injection)</td><td>Ignored: the model only fills the form; code decides</td></tr>
+      <tr><td>Explanation has a number not in the results, or the call fails</td><td>Template explanation, marked "template" in the UI</td></tr>
+      <tr><td>No API key</td><td>Checks, B and C still run with templates; <span class="src">/api/health</span> reports it</td></tr>
+      <tr><td>Full batch too slow for one request (21–128 s)</td><td>Scheduled runs saved in <span class="src">runs/</span> and served; live = one item</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>Accuracy check.</b> <span class="src">checks/check_set.csv</span> holds 53 scenarios agreed by hand (clean, boundary, repeat, typo, missing invoice, injection, Hindi,
+    B and C cases, 6 simulated model failures). pytest runs the 31 that need no model on every change. Saved Scenario Lab run: <b>53 of 53 pass</b>.</p>
+
+  <h2><span class="n">5</span>Cost per run</h2>
+  <p class="note">Measured, not estimated: every run records its model calls, tokens and seconds (<span class="src">agent/runs.py</span>). Model:
+    <span class="src">openai/gpt-4o-mini</span> via OpenRouter, priced at its list price of $0.15 / $0.60 per million tokens.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th style="width:38%">Saved run</th><th class="r">Model calls</th><th class="r">Tokens in / out</th><th class="r">Cost</th><th class="r">Seconds</th></tr></thead>
+    <tbody>
+      <tr><td>A · all 30 claim emails</td><td class="r num">55</td><td class="r num">25,227 / 3,289</td><td class="r num">$0.0058 (₹0.51)</td><td class="r num">127.6</td></tr>
+      <tr><td>B · allocation review, 30 Sep 2026 (71 items)</td><td class="r num">71</td><td class="r num">26,226 / 5,031</td><td class="r num">$0.0070 (₹0.61)</td><td class="r num">20.8</td></tr>
+      <tr><td>C · scheme review, FY27Q2 (156 stockists)</td><td class="r num">156</td><td class="r num">232,405 / 13,073</td><td class="r num">$0.0427 (₹3.76)</td><td class="r num">48.9</td></tr>
+      <tr><td>Scenario Lab · 53 scenarios</td><td class="r num">48</td><td class="r num">19,686 / 2,724</td><td class="r num">$0.0046 (₹0.40)</td><td class="r num">97.6</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>A year at today's volume:</b> about 4,000 claim lines (D04 p.2) at about ₹0.02 each comes to under ₹100. B weekly and C quarterly add about ₹50.
+    For comparison, the C&amp;F is paid ₹45 per claim line it handles (D03 p.2). Hosting is Vercel's free Hobby plan.</p>
+  <p class="note"><b>At 10× volume</b>, cost stays about ₹110 a month. <b>Sharing breaks first:</b> decisions are kept in one browser (<span class="src">public/ui.js</span>), so a team has
+    no shared worklist or audit trail; the fix is a shared approvals log. <b>Then time:</b> the inbox runs one email at a time (<span class="src">agent/runs.py</span>), 128 s for 30,
+    about 21 min for 300; run 8 at a time, as B and C already batch their model calls. Data grows from about 94k to 940k rows in memory (not measured): load once per run, or add a database.</p>
+
+  <div class="pagefoot"><span>Code: agent/ · rules: agent/rules.py + tests/ · values: config.py · runs: runs/ · check set: checks/check_set.csv</span><span>2 / 2</span></div>
+</article>
+</body>
+</html>

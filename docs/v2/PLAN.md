@@ -35,8 +35,8 @@ Step 1 done 26 Nov: slides are in template order, 11 main plus 7 appendix (limit
 | 2 | Context and objectives | 01 | reworked 26 Nov: business in scope · CFO quotes · symptoms in one line · 3 problems · ₹12.68 cr and ₹4.83 cr | [x] Charts moved to A10 |
 | 3 | How we worked through the information | 02 | reworked 26 Nov: template table, 5 sources incl. research · limits line | [x] Trust check moved to A10 |
 | 4 | What people told us | 02 (extra) | v1 slide 4 | [ ] Decide: keep (discovery gets 4 slides in 4 min) or fold the verdicts into slide 3 and drop to 10 |
-| 5 | Industry and domain research | 02 | **drafted 26 Nov** from RESEARCH.md R1–R6 | [~] Yash to review. Fourth topic is "pricing rules", not the template's "what others do" (no verified source yet) |
-| 6 | Key problems and their business impact | 02 | v1 appendix A1 + the 7.9% line from v1 slide 8 | [ ] Add the impact chart (template asks for one; cost, revenue and one-off must not share an axis unlabelled) |
+| 5 | Industry and domain research | 02 | **drafted 26 Nov** from RESEARCH.md R1–R10 | [~] Yash to review. "What others do" now in the channel card (CCI study, R7) |
+| 6 | Key problems and their business impact | 02 | v1 appendix A1 + the 7.9% line from v1 slide 8 | [x] Impact chart added 26 Nov: bars coloured by kind of money (revenue, cost, one-off), evidence and owner table beside it |
 | 7 | Who uses it, and how it works | 03 | reworked 26 Nov: Neha Bansal user strip · claims graph as 9 steps (model / code / person) · why each · B and C in one line | [x] Operations backup is A11 |
 | 8 | Demo and accuracy | 04 | three records + 53/53 by part + what happens to the rest (26 Nov) | [x] Client questions moved to A8 |
 | 9 | Cost, guardrails and scale | 05 | reworked 26 Nov: cost · 10 threat scenarios · at 10× | [x] Template's three columns; the 53/53 card now lives only on slide 8 |
@@ -77,17 +77,19 @@ Slide 9 facts, checked 26 Nov against code and saved runs:
 - [ ] Add a fallback recording of the 3 records, in case the network fails
 - [ ] Prepare one unseen, messy claim email to run live (the panel may bring its own)
 
-## 3. Discovery note · v1 `docs/discovery_note.md` (not copied yet)
+## 3. Discovery note · `docs/v2/discovery_note_submission.html` (copied 26 Nov, v2.0)
 
 Brief requirements are covered (ranked problems, view on the CFO's ask, users, open questions).
-- [ ] Decide: add one line per problem on *why* it happens, citing the research (rubric: "use it to explain why")
-- [ ] Keep within 2 pages after any change
+- [x] Research added to the root causes: the incentive bullet cites DPCO, CBIC Circ. 92/11/2019 and CDSCO take-back;
+      the WMS bullet cites CDSCO GDP cl. 9.12
+- [x] Still 2 pages (PDF exported 26 Nov; page 1 has about 14 px to spare, so any further addition needs a cut)
+- [ ] The markdown source `docs/discovery_note.md` is not copied; the submission HTML is the hand-in
 
-## 4. Architecture note · v1 `docs/architecture_note.md` (not copied yet)
+## 4. Architecture note · `docs/v2/architecture_note_submission.html` (copied 26 Nov, v2.0)
 
 Brief requirements are covered (graph, code/model table, tools, failure handling, cost per run).
-- [ ] Decide: add a short "At 10× volume" paragraph so the note matches deck slide 9
-- [ ] Keep within 2 pages after any change
+- [x] "At 10× volume" paragraph added under §5 Cost per run, matching deck slide 9
+- [x] Still 2 pages (PDF exported 26 Nov)
 
 ## 5. Industry research · feeds slide 4, appendix sources, discovery note
 
@@ -95,8 +97,11 @@ Log with quotes, clauses and links: [RESEARCH.md](RESEARCH.md). All read 26 Nov 
 - [x] Trade channel: CDSCO WI/01/DCC-P-25 §7, DPCO para 2, CCI margins and NOC orders (CCI via law-firm summary)
 - [x] Commercial practices: CBIC Circular 92/11/2019-GST paras B, C(ii); UCPMP 2024 §8.1
 - [x] Regulation: CDSCO take-back duty (WI/01/DCC-P-25), FEFO (CDSCO/GDP.PP cl. 9.12), DPCO paras 4, 20
-- [ ] Not verified: CGST s.34 credit-note deadline, e-invoicing threshold, Drugs & Cosmetics Rules 1945, NLEM 2022
-- [ ] What others in the industry do: no verified source. Best lead is the Zydus BSE filing, July 2022 (needs a browser download)
+- [x] Verified 26 Nov: CGST s.34 + Finance Act 2022 s.102 + e-invoicing notifications (R9), Drugs Rules r.65(17) (R8),
+      NLEM 2022 as DPCO Schedule I, 19 of 36 SKUs (R10)
+- [x] What others in the industry do: CCI Market Study, 18 Nov 2021 (R7): expiry credit notes are standard trade practice
+- [ ] Still open (low value): whether e-invoicing covers credit notes (CGST Rules r.48(4)); Finance Act 2022 effective date
+      (Notification 18/2022); AIOCD LBE rule; CCI primary orders
 - [~] Yash to review RESEARCH.md and slide 5 before the deck is final
 - [x] Slide 3: "Industry and domain research" row added (26 Nov)
 
@@ -123,3 +128,5 @@ Log with quotes, clauses and links: [RESEARCH.md](RESEARCH.md). All read 26 Nov 
 | 26 Nov 2026 | Cover, slides 2 and 3 reworked to the template; symptom charts and data trust check moved to A10. |
 | 26 Nov 2026 | A11 added: slide 7 for the operations persona, with the allocation graph and Kavita Rao, Vaishali Kapoor as users. |
 | 26 Nov 2026 | v2 PDF exported: 22 pages, 1280 × 720; slides 5, 7, 9, 10 checked in print layout. |
+| 26 Nov 2026 | Slide 6 impact chart; v2 discovery note (research in root causes) and architecture note (10× paragraph), both still 2 pages; PDFs re-exported. |
+| 26 Nov 2026 | Research completed: R7–R10 added (CCI market study, Drugs Rules r.65(17), GST credit-note law, NLEM). Slide 5, slide 3 and A6 updated; deck PDF re-exported. |
