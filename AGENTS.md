@@ -63,6 +63,8 @@ template explanation. Rule logic is in `agent/rules.py`, data lookups in `agent/
 - Visual Whiteboard: `whiteboard.excalidraw` (Human owns visual layout; render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
 - Guides: `case_details/guides/`
 - Panel demo script: `docs/demo_script.md`
+- Industry research log: `docs/research.md`. Cite outside sources from here; add new ones with the quote, clause, version and date read.
+- Persona prep (slide order and sourced answers per panel role): `docs/personas.md`
 
 ## How to run
 uv sync --dev
@@ -71,7 +73,14 @@ uv run uvicorn app:app --reload
 (Full developer guide: README.md.)
 
 ## Current task
-No code slice in progress. Hand-in items still open:
-- Live URL https://pfizer-case-study.vercel.app/ is up (health and data endpoints checked 25 Nov 2026).
-  Done means one claim email also works end to end on a device never used before.
-- Deck, 12 slides at most, built from `docs/demo_script.md`. Done means the demo runs on the live URL.
+No code slice in progress. The deck (`docs/deck.html`, 11 slides + appendix A1–A11) follows the FDE presentation
+template. Hand-in items still open:
+- Yash decides: presentation day or resubmission (the brief closed submissions on 22 Nov); the cover date (now
+  "November 2026"); keep slide 4 or fold it into slide 3; sign off slides 5, 10, 11 and `docs/research.md`.
+- Live URL https://pfizer-case-study.vercel.app/. Done means one claim email works end to end on a device never used
+  before, an unseen messy email returns a verdict with its reason, and EML-020 is the item open first on the claims desk.
+- Demo (`docs/demo_script.md`). Done means a timed run of about 2:45 and a fallback recording of its three records.
+- Rehearsal (`docs/personas.md`). Done means the 12-minute talk run aloud as CFO, CTO and operations manager.
+- Smaller: README title says "Claims Desk" only; `docs/discovery_note.md` and `docs/architecture_note.md` lag their
+  submission versions (v2.0); two research points stay unverified (listed in `docs/research.md`).
+- After any deck edit, re-export: `uv run --with playwright python scripts/export_pdf.py docs/deck.html`.
