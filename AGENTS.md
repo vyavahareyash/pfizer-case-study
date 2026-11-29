@@ -72,7 +72,7 @@ uv run uvicorn app:app --reload
 (Full developer guide: README.md.)
 
 ## Current task
-No code slice in progress. The deck (`docs/deck.html`, 11 slides + appendix A1–A11) follows the FDE presentation
+No code slice in progress. The deck (`submission/deck.html`, 11 slides + appendix A1–A11) follows the FDE presentation
 template. Hand-in items still open:
 - Yash decides: presentation day or resubmission (the brief closed submissions on 22 Nov); the cover date (now
   "November 2026"); keep slide 4 or fold it into slide 3; sign off slides 5, 10, 11 and `docs/research.md`.
@@ -84,4 +84,4 @@ template. Hand-in items still open:
 - Smaller: sources under "Tried and not verified" in `docs/research.md` stay uncited until read at source.
 - The notes in `submission/` (v2.0) are the source of truth; `docs/discovery_note.md` and
   `docs/architecture_note.md` are kept in step with them.
-- After any deck edit, re-export: `uv run --with playwright python scripts/export_pdf.py docs/deck.html`.
+- After any deck edit, re-export: `uv run --with playwright python scripts/export_pdf.py submission/deck.html`.

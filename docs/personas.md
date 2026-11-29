@@ -3,7 +3,7 @@
 The panel names a role just before we start and stays in it for about 20 minutes (template slides 4–5).
 **Same evidence, same numbers. Only the order, the depth and the words change.**
 
-Slide numbers refer to the deck order (docs/deck.html):
+Slide numbers refer to the deck order (submission/deck.html):
 1 Cover · 2 Context · 3 How we worked · 4 What people told us · 5 Industry research · 6 Key problems · 7 Solution ·
 8 Demo and accuracy · 9 Cost, guardrails, scale · 10 Impact and next steps · 11 Closing ·
 A1 View on the CFO's ask · A2–A4 Findings 1–4 · A5 Three users · A6 Sources · A7 Likely questions ·

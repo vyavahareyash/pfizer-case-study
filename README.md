@@ -8,7 +8,7 @@ its evidence. A named person approves every action, and nothing is written to SA
 
 | | |
 |---|---|
-| Deck (11 slides + appendix) | [docs/deck.pdf](docs/deck.pdf) · source [docs/deck.html](docs/deck.html) |
+| Deck (11 slides + appendix) | [submission/deck.pdf](submission/deck.pdf) · source [submission/deck.html](submission/deck.html) |
 | Discovery note: the problem, sized | [submission/discovery_note_submission.pdf](submission/discovery_note_submission.pdf) |
 | Architecture note: how it is built | [submission/architecture_note_submission.pdf](submission/architecture_note_submission.pdf) |
 | Audio and Q&A overview (NotebookLM) | [Open the notebook](https://notebooklm.google.com/notebook/3bfa67c2-f64b-47c2-b197-1c36154689e8) |
