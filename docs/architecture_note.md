@@ -1,6 +1,16 @@
 # Project Sankalp · Architecture Note
 
-**v0.2 · 25 Nov 2026** · Deliverable 2 (2 pages) · Covers all three pilot parts from the discovery note (§3):
+**Version 2.0 · 26 Nov 2026** · Deliverable 2 · Live at [pfizer-case-study.vercel.app](https://pfizer-case-study.vercel.app/).
+The submitted 2-page version is [architecture_note_submission.html](architecture_note_submission.html) (PDF:
+[architecture_note_submission.pdf](architecture_note_submission.pdf)) and is the source of truth; this working copy
+keeps the fuller detail (graph diagram, repo map).
+
+## Code decides, the model reads and explains, a person approves
+
+Four LangGraph graphs over read-only extracts in pandas. The model is called in two places only: to read a claim
+email into a fixed form, and to explain a result. Every rule, number and route is tested Python.
+
+Covers all three pilot parts from the discovery note (§3):
 **A** claims checker, **B** allocation imbalance alert, **C** scheme exposure check. Each part is its own graph, so
 dropping a part removes its graph and endpoint; nothing else changes.
 
@@ -64,13 +74,13 @@ Why this shape (brief §04 decision list):
 | Node | Code / model | Reason |
 |---|---|---|
 | `extract_claim` | **model** (structured output) | emails mix lists, tables, Hindi, "boxes of 10", typos like `K23O0830` (nb06 E-01) |
-| `verify_extraction` | code | the model must not invent a field: each batch, qty and invoice must be in the email text; a batch list that differs from the regex reading goes to a person |
+| `verify_extraction` | code | the model must not invent a field: each batch, qty and invoice must be in the email text; a batch list that differs from the regex reading goes to a person. Code converts boxes → strips, O → 0 and dates |
 | `lookup_claim` | code | status by claim number, or by stockist + batch when there is no number |
-| six claim checks | code | exact rules: D02 §5.2 windows, §5.5 quantity, §5.6 earlier claims, §5.4 no-invoice approval |
+| six claim checks | code | exact policy (D02 p.3): §5.2 windows and 90-day cut-off, §5.5 quantity ≤ supplied, §5.6 earlier claims, §5.4 no-invoice approval |
 | `decide` (A) | code | any hard fail → REJECT; any doubt → NEEDS A PERSON; else ELIGIBLE |
 | `load_stock`, `plan_moves`, `find_stranded`, `measure_fefo`, `decide` (B) | code | cover = stock ÷ outward; norms from D03 p.3 (2-month top-up, 1.2-month shipment cap, 60-day block); stranded = qty unchanged over 3 monthly snapshots (nb03); items: PROPOSE MOVE / NO SOURCE / RAISE WITH C&F |
-| `load_orders`, `load_primary`, `load_claim_back`, `check_lines`, `group` (C) | code | 1.5× minimum order (D02 §4.2, p.5), 3% cap (§4.4), stockist claim-back rate (nb02 S-03); verdicts: HOLD SCHEME TERMS / NEEDS A PERSON / NEEDS CFO APPROVAL / APPROVE TERMS |
-| `explain` (A, B, C) | **model** | turn check results into two or three sentences the user acts on |
+| `load_orders`, `load_primary`, `load_claim_back`, `check_lines`, `group` (C) | code | 1.5× minimum order (D02 p.5), 3% cap (D02 p.2), stockist claim-back rate (nb02 S-03); verdicts: HOLD SCHEME TERMS / NEEDS A PERSON / NEEDS CFO APPROVAL / APPROVE TERMS |
+| `explain` (A, B, C) | **model** | turn check results into two or three sentences the user acts on, from the results only, never from raw data |
 | `guard_explanation` / `guard` | code | any number in the text not present in the results → the template explanation instead |
 | recommendation → person | person | approves the credit note, the stock move or the scheme terms in the UI |
 
@@ -82,7 +92,8 @@ item. Everything else is code.
 ## 3. Tools and the data each reads
 
 All CSVs are loaded once into pandas (ADR 0002) and cleaned by the same rules as the EDA (`agent/data.py`, using
-`eda/common.py`; data-quality log in nb00). No database, no vector store.
+`eda/common.py`; data-quality log in nb00). No database, no vector store: about 94k sales rows fit in memory, and
+every lookup is an exact join.
 
 | Tool (`agent/tools.py`, tested) | Reads | Returns | Used by |
 |---|---|---|---|
@@ -110,11 +121,11 @@ evidence (accuracy bar rule 1).
 |---|---|---|
 | Record not found (batch, stockist, invoice, claim no.) | the check says "not in the <master>"; verdict NEEDS A PERSON | never guess (ADR 0004) |
 | Blank stockist code from the mailbox rule (2 of 30 emails) | stockist check is a doubt → NEEDS A PERSON | Q-008 |
-| Batch outside batch_master or invoice before Apr 2024 (971 claims, nb00 T-08) | NEEDS A PERSON, "cannot be verified from the data pack" | data limit Q-005 |
-| Model returns invalid output or the provider fails while reading | one retry, then the email goes to a person with the reason | |
+| Batch made before Oct 2023 (outside batch_master) or invoice before Apr 2024 (971 claims, nb00 T-08) | NEEDS A PERSON, "cannot be verified from the data pack" | data limit Q-005 |
+| Model returns invalid output or the provider fails while reading | one retry, then the email goes to a person with the reason; never a server error | |
 | Extracted field not in the email, or model ≠ regex batches | goes to a person, both readings shown | |
 | Email text tries to direct the outcome | ignored: the model only fills the schema; code decides | email content is data, never instructions |
-| Explanation contains a number not in the results, or the explain call fails | template explanation used instead | |
+| Explanation contains a number not in the results, or the explain call fails | template explanation used instead, marked "template" in the UI | |
 | Missing API key | `/api/claim`, B and C still run (code) with template explanations; emails ask for lines by hand; `/api/health` reports `model_key_set` | |
 | Run too slow for one request (a full batch takes 21–128 s) | scheduled runs are saved by `scripts/run_batch.py` in `runs/` and served from there; live requests handle one email, date or quarter | ADR 0002 |
 
@@ -141,6 +152,13 @@ seconds and cost (`agent/runs.py`). Costs below are **measured** token counts pr
 
 At about 4,000 claim lines a year (D04 p.2), part A at the measured ~₹0.02 per line costs under ₹100 a year; the
 C&F is paid ₹45 per claim line it processes (D03 p.2). B weekly and C quarterly add about ₹50 a year together.
+Hosting is Vercel's free Hobby plan.
+
+**At 10× volume**, cost stays about ₹110 a month. Sharing breaks first: decisions are kept in one browser
+(`public/ui.js`), so a team has no shared worklist or audit trail; the fix is a shared approvals log. Then time:
+the inbox runs one email at a time (`agent/runs.py`), 128 s for 30, about 21 min for 300; run 8 at a time, as B
+and C already batch their model calls. Data grows from about 94k to 940k rows in memory (not measured): load once
+per run, or add a database.
 
 ---
 

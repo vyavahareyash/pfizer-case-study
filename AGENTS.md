@@ -77,10 +77,12 @@ No code slice in progress. The deck (`docs/deck.html`, 11 slides + appendix A1â€
 template. Hand-in items still open:
 - Yash decides: presentation day or resubmission (the brief closed submissions on 22 Nov); the cover date (now
   "November 2026"); keep slide 4 or fold it into slide 3; sign off slides 5, 10, 11 and `docs/research.md`.
-- Live URL https://pfizer-case-study.vercel.app/. Done means one claim email works end to end on a device never used
-  before, an unseen messy email returns a verdict with its reason, and EML-020 is the item open first on the claims desk.
+- Live URL https://pfizer-case-study.vercel.app/ (deploys on push to main; UI redesign of 29 Nov is live). Done means
+  one claim email works end to end on a device never used before and an unseen messy email returns a verdict with its
+  reason. EML-020 already opens first on the claims desk.
 - Demo (`docs/demo_script.md`). Done means a timed run of about 2:45 and a fallback recording of its three records.
 - Rehearsal (`docs/personas.md`). Done means the 12-minute talk run aloud as CFO, CTO and operations manager.
-- Smaller: README title says "Claims Desk" only; `docs/discovery_note.md` and `docs/architecture_note.md` lag their
-  submission versions (v2.0); two research points stay unverified (listed in `docs/research.md`).
+- Smaller: sources under "Tried and not verified" in `docs/research.md` stay uncited until read at source.
+- The `_submission` HTML/PDF notes (v2.0) are the source of truth; `docs/discovery_note.md` and
+  `docs/architecture_note.md` are kept in step with them.
 - After any deck edit, re-export: `uv run --with playwright python scripts/export_pdf.py docs/deck.html`.
