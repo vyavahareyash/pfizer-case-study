@@ -63,7 +63,7 @@ function coverBars(byCnf, fefo) {
   return h("div", { class: "bars", style: "margin-top:20px" }, Object.entries(byCnf).map(([cnf, v]) => {
     const c = v.cover ?? 0;
     return h("div", { class: "bar-row" },
-      h("span", {}, h("b", {}, v.cnf_city), ` ${cnf}`, fefo && fefo[cnf] > 0 ? h("span", { class: "pill tone-bad", style: "margin-left:6px;font-size:10.5px;padding:0 6px" }, `FEFO ${fefo[cnf]}%`) : null),
+      h("span", {}, h("b", {}, v.cnf_city), ` ${cnf}`, fefo && fefo[cnf] > 0 ? h("span", { class: "pill tone-bad", style: "margin-left:4px;font-size:11px;padding:0 6px" }, `FEFO ${fefo[cnf]}%`) : null),
       h("div", { class: "bar-track" }, h("div", { class: `bar-fill ${c < 0.5 ? "bad" : c > 2 ? "warn" : "ok"}`, style: `width:${pos(c)}` }),
         h("div", { class: "bar-mark", style: `left:${pos(0.5)}` }), h("div", { class: "bar-mark", style: `left:${pos(2)}` }),
         cnf === first ? [h("span", { class: "bar-mark-label", style: `left:${pos(0.5)}` }, "0.5"), h("span", { class: "bar-mark-label", style: `left:${pos(2)}` }, "2 months")] : null),

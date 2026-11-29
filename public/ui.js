@@ -51,6 +51,14 @@ const UI = (() => {
     return isNaN(d) ? String(iso) : d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
   }
   const label = (s) => String(s).replaceAll("_", " ");
+  // Display only: group bare integers of 4+ digits the en-IN way (18002 → 18,002, ₹232198 → ₹2,32,198) and keep
+  // codes like CF-N02 on one line. Skips years, leading zeros, and digits inside codes, invoices, dates and decimals.
+  function prose(s) {
+    if (s == null) return s;
+    const text = String(s).replace(/(?<![\w./:-])\d{4,}(?![\w/:-]|\.\d)/g, (d) =>
+      d[0] === "0" || /^(19|20)\d\d$/.test(d) ? d : Number(d).toLocaleString("en-IN"));
+    return text.split(/\b([A-Z]{2,}-[A-Z0-9]+)\b/).map((part, i) => i % 2 ? h("span", { class: "nowrap" }, part) : part);
+  }
   const TONE = {
     ELIGIBLE: "ok", "APPROVE TERMS": "ok", "PROPOSE MOVE": "ok", PASS: "ok", STATUS: "info",
     "NEEDS A PERSON": "warn", "NEEDS CFO APPROVAL": "warn", "NO SOURCE": "warn", DOUBT: "warn", "RAISE WITH C&F": "warn",
@@ -327,10 +335,10 @@ const UI = (() => {
     return [
       shown.length ? h("div", { class: "reason-tiles" }, shown.map((c) =>
         h("div", { class: `reason-tile ${{ FAIL: "bad", DOUBT: "warn" }[c.result] || "info"}` },
-          h("div", { class: "reason-name" }, CHECK[c.check] || label(c.check)), h("div", { class: "reason-text" }, c.reason)))) : null,
+          h("div", { class: "reason-name" }, CHECK[c.check] || label(c.check)), h("div", { class: "reason-text" }, prose(c.reason))))) : null,
       passed.length ? h("p", { class: "passed-line" }, `${shown.length ? `${passed.length} other checks passed` : `All ${passed.length} checks passed`}: `,
         passed.map((c) => (CHECK[c.check] || label(c.check)).toLowerCase()).join(" · ")) : null,
-      info.map((c) => h("p", { class: "passed-line" }, `${CHECK[c.check] || label(c.check)}: ${c.reason}`)),
+      info.map((c) => h("p", { class: "passed-line" }, `${CHECK[c.check] || label(c.check)}: `, prose(c.reason))),
     ];
   }
 
@@ -339,9 +347,9 @@ const UI = (() => {
     return h("article", { class: `verdict focus ${tone(f.verdict)}` },
       h("div", { class: "eyebrow-line" }, f.eyebrow),
       h("div", { class: "row" }, h("span", { class: `verdict-chip ${tone(f.verdict)}` }, f.verdict), f.clause ? h("span", { class: "small muted" }, f.clause) : null),
-      h("h1", { class: "focus-title" }, f.title),
-      f.sub ? h("p", { class: "focus-sub" }, f.sub) : null,
-      f.explanation ? h("p", { class: "focus-expl" }, f.explanation) : null,
+      h("h1", { class: "focus-title" }, prose(f.title)),
+      f.sub ? h("p", { class: "focus-sub" }, prose(f.sub)) : null,
+      f.explanation ? h("p", { class: "focus-expl" }, prose(f.explanation)) : null,
       reasons(f.checks || [], f.keyChecks),
       f.extra || null,
       f.actions || null,
@@ -354,7 +362,7 @@ const UI = (() => {
       h("h2", { class: "timeline-title" }, "How we got here"),
       h("ol", { class: "tl" }, steps.map((s) => h("li", { class: `tl-step ${s.kind}` },
         h("span", { class: "tl-dot", "aria-hidden": "true" }),
-        h("div", {}, h("div", { class: "tl-head" }, s.title), s.detail ? h("div", { class: "tl-detail" }, s.detail) : null)))),
+        h("div", {}, h("div", { class: "tl-head" }, s.title), s.detail ? h("div", { class: "tl-detail" }, prose(s.detail)) : null)))),
       extra || null,
       h("div", { class: "tl-legend" }, h("span", { class: "lg model" }, "Model"), h("span", { class: "lg code" }, "Code"), h("span", { class: "lg person" }, "You")));
   }

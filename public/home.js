@@ -58,11 +58,11 @@ function drawUsers(runs) {
         h("div", {}, h("h2", { style: "font-size:17px" }, u.name), h("div", { class: "small muted" }, u.job))),
       h("div", {}, h("div", { class: "eyebrow" }, "Decides"), h("div", {}, u.decides)),
       h("div", {}, h("div", { class: "eyebrow" }, "Uses it"), h("div", {}, u.when)),
-      run ? h("div", { class: "callout", style: "padding:10px 12px" },
+      run ? h("div", { class: "callout", style: "padding:12px" },
         h("div", { class: "eyebrow" }, `Last run · ${dateTime(run.record.generated_at)} · ${run.record.model_calls} model calls`),
         h("div", { class: "stat" }, u.stat(run.result)))
         : h("div", { class: "callout warn" }, "No saved run yet: run scripts/run_batch.py"),
-      h("span", { class: "btn primary", style: "justify-self:start" }, "Open workspace →"));
+      h("span", { class: "open" }, "Open workspace →"));
   }));
 }
 
@@ -74,14 +74,13 @@ function drawProof(sys) {
     h("div", { class: "title-row" },
       h("div", {}, h("div", { class: "eyebrow" }, "How it is built"), h("h2", {}, "Four LangGraph graphs, one data layer")),
       h("div", { class: "row" },
-        h("span", { class: "pill tone-code" }, `${nodes.length - model} code steps`),
-        h("span", { class: "pill tone-model" }, `${model} model steps`),
+        h("span", { class: "small muted" }, `${nodes.length - model} code steps · ${model} model steps`),
         cs ? h("a", { class: `pill dot ${cs.agreed_passed === cs.agreed_run ? "tone-ok" : "tone-bad"}`, href: "/lab.html" },
           `Check set: ${cs.agreed_passed} / ${cs.agreed_run} agreed scenarios pass`) : null)),
     h("div", { class: "graphs" }, sys.graphs.map((g) => h("figure", { class: "graph", style: "margin:0" },
       h("img", { src: g.image, alt: `${g.name} graph`, loading: "lazy" }),
       h("figcaption", {}, h("b", {}, `Part ${g.part} · ${g.name.replace("_", " ")}`),
-        h("div", { class: "chips" }, g.nodes.map((n) => h("span", { class: `pill ${n.kind === "model" ? "tone-model" : "tone-code"}`, style: "font-size:11px;padding:1px 7px" }, n.id))))))),
+        h("div", { class: "chips" }, g.nodes.map((n) => h("span", { class: `pill ${n.kind === "model" ? "tone-model" : "tone-code"}`, style: "font-size:11px;padding:0 6px" }, n.id))))))),
     h("div", { class: "title-row", style: "margin-top:18px" }, h("h3", {}, "Data read (no database, no vector store)"),
       h("span", { class: "small muted" }, "Loaded once, cleaned with the same rules as the analysis notebooks")),
     h("div", { class: "table-wrap" }, UI.table(["File", "Rows", "Fingerprint"],
