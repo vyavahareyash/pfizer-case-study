@@ -98,6 +98,7 @@ pfizer-case-study/
 │   ├── guides/                # 01 Reader's Guide, 02 Project Brief, 03 Build & Deploy Guide
 │   ├── documents/             # Policies, CFA contract, interview notes, QBR finance pack
 │   └── voice-notes/           # 6 audio files + voice_notes_intelligence.{md,csv,json} (transcripts & field evidence)
+├── submission/                # Submitted discovery and architecture notes (v2.0, HTML + PDF)
 ├── notebooks/                 # voice_notes_transcription.ipynb
 ├── scripts/                   # voice_notes_transcription.py
 ├── public/                    # Frontend assets (served static, no build step)

@@ -1,8 +1,8 @@
 # Project Sankalp · Architecture Note
 
 **Version 2.0 · 26 Nov 2026** · Deliverable 2 · Live at [pfizer-case-study.vercel.app](https://pfizer-case-study.vercel.app/).
-The submitted 2-page version is [architecture_note_submission.html](architecture_note_submission.html) (PDF:
-[architecture_note_submission.pdf](architecture_note_submission.pdf)) and is the source of truth; this working copy
+The submitted 2-page version is [submission/architecture_note_submission.html](../submission/architecture_note_submission.html)
+(PDF: [submission/architecture_note_submission.pdf](../submission/architecture_note_submission.pdf)) and is the source of truth; this working copy
 keeps the fuller detail (graph diagram, repo map).
 
 ## Code decides, the model reads and explains, a person approves

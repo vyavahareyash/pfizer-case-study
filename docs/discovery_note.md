@@ -1,8 +1,9 @@
 # Project Sankalp · Discovery Note
 
 **Version 2.0 · 26 Nov 2026** · Deliverable 1 · For Rohan Mehta (CFO) and the Sankalp SteerCo.
-Markdown copy of [discovery_note_submission.html](discovery_note_submission.html) (PDF:
-[discovery_note_submission.pdf](discovery_note_submission.pdf)); the submission files are the source of truth.
+Markdown copy of [submission/discovery_note_submission.html](../submission/discovery_note_submission.html) (PDF:
+[submission/discovery_note_submission.pdf](../submission/discovery_note_submission.pdf)); the submission files are
+the source of truth.
 
 ## Short and long at the same time, and the forecast is not why
 

@@ -48,7 +48,6 @@ template explanation. Rule logic is in `agent/rules.py`, data lookups in `agent/
 - Business rules (claim windows, quantity limits, thresholds) live in plain Python in
   `agent/rules.py`, each with a pytest test. Values live in `config.py`.
 - Follow the 3-Rule Accuracy Bar: every number has a source, nothing is invented, run against `checks/check_set.csv`.
-- Whiteboard division of labor: The agent updates `case_details/WHITEBOARD_SPEC.md` and inspects `case_details/whiteboard.png`. The human owns spatial layout in `whiteboard.excalidraw`. Do not hand-edit raw Excalidraw JSON coordinates unless explicitly requested.
 - One small change per task. Run `pytest -q` after each change. Do not touch files the task
   does not need.
 - Do not add a database, a vector store, a new framework or a new folder without asking.
@@ -59,9 +58,9 @@ template explanation. Rule logic is in `agent/rules.py`, data lookups in `agent/
 - Data CSVs: `data/` (`primary_sales.csv`, `expiry_claims.csv`, `cnf_stock_snapshot.csv`, masters, `claim_emails.csv`)
 - Case Documents & Notes: `case_details/documents/` and `case_details/voice-notes/voice_notes_intelligence.md`
 - Working Fact Book: `case_details/FACT_BOOK.md`
-- Whiteboard Specification: `case_details/WHITEBOARD_SPEC.md` (Agent owns facts, numbers, card copy, and structure)
-- Visual Whiteboard: `whiteboard.excalidraw` (Human owns visual layout; render via `scripts/export_whiteboard_png.py` -> `case_details/whiteboard.png`)
 - Guides: `case_details/guides/`
+- Submitted notes (v2.0, HTML + PDF): `submission/`. Styles come from `docs/note.css` and `docs/paged.css`;
+  re-export with `uv run --with playwright python scripts/export_pdf.py submission/<name>.html`.
 - Panel demo script: `docs/demo_script.md`
 - Industry research log: `docs/research.md`. Cite outside sources from here; add new ones with the quote, clause, version and date read.
 - Persona prep (slide order and sourced answers per panel role): `docs/personas.md`
@@ -83,6 +82,6 @@ template. Hand-in items still open:
 - Demo (`docs/demo_script.md`). Done means a timed run of about 2:45 and a fallback recording of its three records.
 - Rehearsal (`docs/personas.md`). Done means the 12-minute talk run aloud as CFO, CTO and operations manager.
 - Smaller: sources under "Tried and not verified" in `docs/research.md` stay uncited until read at source.
-- The `_submission` HTML/PDF notes (v2.0) are the source of truth; `docs/discovery_note.md` and
+- The notes in `submission/` (v2.0) are the source of truth; `docs/discovery_note.md` and
   `docs/architecture_note.md` are kept in step with them.
 - After any deck edit, re-export: `uv run --with playwright python scripts/export_pdf.py docs/deck.html`.
