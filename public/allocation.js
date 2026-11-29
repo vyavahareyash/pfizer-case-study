@@ -2,6 +2,23 @@
 // Context: months of cover by C&F. Then sidebar (moves, no source, stranded), one item in focus, and how we got there.
 const { h, api, num, inr, date } = UI;
 UI.nav("allocation");
+document.querySelector(".page-head").after(UI.guide("allocation", {
+  what: "Stock sits at six C&F warehouses. Some run short while others hold months of extra stock, and batches that do not move "
+    + "get too close to expiry to sell. Each month this review reads the C&F stock snapshot and lists what to move, what to "
+    + "plan for and what is stuck.",
+  steps: [
+    "Code compares each C&F's stock with what it ships a month. Under half a month of cover counts as short.",
+    "For each short C&F, code finds one with extra stock and sizes a move: up to 2 months of cover, at most 1.2 months per shipment. "
+      + "C&Fs cannot ship to each other, so a move is a return to the central warehouse (CDC), then a new allocation: 10 to 14 days.",
+    "Code finds batches that have not moved across 3 snapshots and dates when they will be blocked (60 days before expiry).",
+    "The model writes a short explanation of each item, and code checks every number in it against the results.",
+  ],
+  you: [
+    "Pick a month at the top right. The saved run opens at once; other months run live in about 20 seconds.",
+    "Open a group on the left: Moves to approve, Short with nothing to move, or Stranded batches.",
+    "Approve or reject each move, add shortages to the supply plan, and raise stranded batches with the C&F. Nothing is sent to SAP.",
+  ],
+}));
 
 const KINDS = [
   { kind: "PROPOSE MOVE", title: "Moves to approve", tone: "ok", owner: "Kavita Rao",
@@ -45,12 +62,12 @@ function draw() {
   const fefo = res.fefo?.found ? res.fefo.breach_pct : null;
   UI.$("body").replaceChildren(
     h("section", { class: "card context" },
-      h("div", {}, h("div", { class: "title-row" }, h("h2", { style: "font-size:15px" }, "Months of cover by C&F"),
-        h("span", { class: "small muted" }, `National ${s.national_cover} months`)), coverBars(s.cover_by_cnf, fefo)),
-      h("div", { class: "context-note" },
-        h("p", { style: "margin:0 0 8px" }, `${s.short_pairs} C&F × SKU pairs are under half a month. ${s.moves} moves of ${num(s.packs_to_move)} packs (${inr(s.value_to_move_inr)}) would fix most of them; ${s.no_source} need a supply plan.`),
-        h("p", { style: "margin:0" }, `Short under 0.5 months (pilot threshold) · top-up norm 2 months (Doc 03 p.3)${fefo ? ` · FEFO = packs shipped past an older batch, ${date(res.fefo.from)} to ${date(res.fefo.to)}` : ""}.`),
-        res.stranded_note ? h("p", { style: "margin:8px 0 0" }, res.stranded_note) : null)),
+      h("h2", {}, `Stock on ${date(res.as_of)} at a glance`),
+      h("p", {}, `${s.short_pairs} C&F × SKU pairs are under half a month of stock. ${s.moves} moves of ${num(s.packs_to_move)} packs (${inr(s.value_to_move_inr)}) would fix most of them; ${s.no_source} need a supply plan.`),
+      res.stranded_note ? h("p", {}, res.stranded_note) : null,
+      UI.more("Show the chart: months of cover by C&F",
+        h("p", { class: "small muted" }, `National ${s.national_cover} months · short under 0.5 months (pilot threshold) · top-up norm 2 months (Doc 03 p.3)${fefo ? ` · FEFO = packs shipped past an older batch, ${date(res.fefo.from)} to ${date(res.fefo.to)}` : ""}.`),
+        coverBars(s.cover_by_cnf, fefo))),
     h("section", { class: "ws" }, h("aside", { class: "list", id: "list" }), h("div", { id: "detail" }), h("div", { id: "tl" })));
   drawList();
   select(res.items[0]);
@@ -74,19 +91,13 @@ function coverBars(byCnf, fefo) {
 const keyOf = (i) => `allocation:${current.result.as_of}:${i.kind}:${i.sku_code || ""}:${i.to_cnf || ""}:${i.from_cnf || ""}:${i.batch_no || ""}`;
 
 function drawList() {
-  const items = current.result.items;
-  const done = items.filter((i) => UI.decision(keyOf(i))).length;
-  UI.$("list").replaceChildren(UI.progress(done, items.length, `Review of ${date(current.result.as_of)}`), ...KINDS.map((k) => {
-    const mine = items.filter((i) => i.kind === k.kind);
-    if (!mine.length) return null;
-    return h("div", {},
-      h("div", { class: "group-head" }, h("h3", {}, `${k.title} · ${mine.length}`),
-        h("span", { class: `pill tone-${k.tone}` }, `${mine.filter((i) => UI.decision(keyOf(i))).length}/${mine.length}`)),
-      h("ul", { class: "items" }, mine.map((i) => h("li", {}, h("button", { class: `item${selected === i ? " active" : ""}`, onclick: () => select(i) },
-        h("div", { class: "top" }, h("span", { class: "name" }, listName(i)),
-          UI.decision(keyOf(i)) ? h("span", { class: "done" }, "✓") : i.value_inr ? h("span", { class: "small muted" }, inr(i.value_inr)) : null),
-        h("div", { class: "sub" }, listSub(i)))))));
-  }));
+  UI.$("list").replaceChildren(...UI.worklist(`Review of ${date(current.result.as_of)}`, KINDS.map((k) => ({
+    title: k.title, tone: k.tone,
+    items: current.result.items.filter((i) => i.kind === k.kind).map((i) => ({
+      name: listName(i), sub: listSub(i), right: i.value_inr ? inr(i.value_inr) : null,
+      active: selected === i, done: !!UI.decision(keyOf(i)), onclick: () => select(i),
+    })),
+  }))));
 }
 
 function listName(i) {
@@ -105,7 +116,6 @@ function select(i) {
   selected = i;
   drawList();
   const k = KINDS.find((x) => x.kind === i.kind);
-  const rows = (i.evidence || []).length;
   UI.$("detail").replaceChildren(UI.focus({
     eyebrow: `${i.id} · review of ${date(current.result.as_of)}${current.live ? " · live run" : ""}`,
     verdict: i.verdict, title: i.title,
@@ -116,7 +126,7 @@ function select(i) {
       i.batches.map((b) => [h("code", {}, b.batch_no), date(b.expiry_date), num(b.packs)]), { num: [2] })) : null,
     actions: current.live ? h("p", { class: "small muted" }, "Live run: decisions are recorded on the scheduled run.")
       : UI.decisionBar(keyOf(i), k.owner, k.actions, () => { drawList(); UI.$("tl").replaceChildren(timelineFor(i, k)); }),
-    links: [["Full trace", () => why(i)], [`Data rows (${rows})`, () => why(i)]],
+    links: [["Full trace", () => why(i)]],
   }));
   UI.$("tl").replaceChildren(timelineFor(i, k));
 }

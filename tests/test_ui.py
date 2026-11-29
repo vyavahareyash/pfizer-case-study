@@ -23,7 +23,7 @@ PAGES = ["/", "/claims.html", "/allocation.html", "/schemes.html", "/lab.html"]
 READY = {  # an element that only exists once the page has drawn its data
     "/": ".user-card .stat",
     "/claims.html": ".verdict",
-    "/allocation.html": ".bar-row",
+    "/allocation.html": ".verdict",
     "/schemes.html": ".verdict",
     "/lab.html": "#score .num",
 }
@@ -121,6 +121,13 @@ def test_claims_why_drawer_and_decision(browser, base_url):
         .first.inner_text()
         .startswith("Confirm rejections")
     )
+    assert (
+        page.locator(".guide:not([open])").count() == 1
+    )  # how-to-use panel closed on a first visit
+    page.get_by_text("What is this page and how do I use it?").click()
+    assert page.get_by_text("What you do here").is_visible()
+    page.get_by_role("button", name="Show original email").click()
+    assert page.locator(".focus pre.block").is_visible()
     page.get_by_role("button", name="Full trace").first.click()
     drawer = page.locator("#drawer")
     drawer.wait_for()
@@ -140,11 +147,13 @@ def test_claims_why_drawer_and_decision(browser, base_url):
 
 def test_allocation_and_schemes_show_the_fact_book_numbers(browser, base_url):
     page, problems = _open(browser, base_url + "/allocation.html")
-    page.wait_for_selector(".bar-row")
+    page.wait_for_selector(".verdict")
+    page.get_by_text("Show the chart").click()  # charts open only when asked for
     assert page.locator(".bar-row").count() == 6
     assert "0.24" in page.locator(".bars").inner_text()  # Lucknow, F-035
     page.goto(base_url + "/schemes.html")
     page.wait_for_selector(".verdict")
+    page.get_by_text("Show the chart").click()
     assert "7.08%" in page.locator(".bars").inner_text()  # F-027
     assert problems == []
 
@@ -196,8 +205,10 @@ def _close_all_ways(page):
 
 
 def _open_items(page, group_title):
-    """Click the first worklist item under a sidebar group."""
+    """Open a sidebar group (a dropdown) and click its first worklist item."""
     head = page.locator(".group-head", has_text=group_title)
+    if head.locator("xpath=..").get_attribute("open") is None:
+        head.click()
     head.locator("xpath=following-sibling::ul[1]//button").first.click()
 
 
@@ -282,6 +293,7 @@ def test_trace_drawer_prompt_and_data_rows(browser, base_url):
 def test_overview_record_drawers(browser, base_url):
     page, problems = _open(browser, base_url + "/")
     page.wait_for_selector(".user-card .stat")
+    page.get_by_text("Show the graphs, data files and saved runs").click()
     buttons = page.get_by_role("button", name="Record")
     assert buttons.count() == 4
     for i in range(4):

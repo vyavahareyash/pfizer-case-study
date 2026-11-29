@@ -64,9 +64,25 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-
 .page-head h1 { font-size: 24px; font-weight: 600; }
 .page-head .who { color: var(--ink-3); margin-top: 2px; }
 .runline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
-.runline select { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); }
-.linkbtn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-size: 14px; }
-.linkbtn:hover { text-decoration: underline; }
+.runline select { height: 32px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: 8px; }
+
+/* ---------- "how to use this page" guide and on-demand details ---------- */
+.guide { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.guide > summary { padding: 14px 20px; font-weight: 600; }
+.guide-body { padding: 0 20px 18px; display: grid; gap: 14px; }
+.guide-what { margin: 0; color: var(--ink-2); max-width: 900px; }
+.guide-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.guide h3 { font-size: 13px; color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
+.guide ol, .user-card .how { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--ink-2); }
+.more > summary { display: inline-flex; height: 32px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); font-size: 13px; font-weight: 500; }
+.more > summary:hover { background: var(--surface-2); }
+.more-body { padding-top: 16px; display: grid; gap: 12px; }
+/* every toggle: no native marker, one chevron that turns when open */
+.guide > summary, .more > summary, details.group > summary { list-style: none; cursor: pointer; align-items: center; gap: 10px; }
+.guide > summary { display: flex; justify-content: space-between; }
+.guide > summary::-webkit-details-marker, .more > summary::-webkit-details-marker, details.group > summary::-webkit-details-marker { display: none; }
+.guide > summary::after, .more > summary::after, details.group > summary::after { content: ""; width: 7px; height: 7px; flex: none; border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.guide[open] > summary::after, .more[open] > summary::after, details.group[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 
 /* persona (overview cards) */
 .persona { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
@@ -92,6 +108,10 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-
 .btn.small { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
 input[type=text], input[type=date], input:not([type]), textarea, select.input { width: 100%; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); outline: none; }
 input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+/* one drawn arrow, inset from the edge, instead of the browser's own */
+select, select.input, .runline select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%235b6170' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 12px; text-overflow: ellipsis; }
 
 /* ---------- workspace: sidebar | focus | timeline ---------- */
 .ws { display: grid; grid-template-columns: 300px minmax(0, 1fr) 340px; gap: 0; border: 1px solid var(--line); border-radius: 16px; min-height: 640px; background: linear-gradient(90deg, var(--side) 0 300px, var(--line) 300px 301px, transparent 301px); }
@@ -100,12 +120,16 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); box-sha
 .progress-num { font-size: 20px; font-weight: 600; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
 .progress { height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
 .progress > div { height: 100%; background: var(--accent); transition: width .2s; }
-.group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 12px 8px; }
-.group-head h3 { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.group-head .hint { display: none; }
-/* counts read as quiet meta, not coloured pills */
-.group-head .pill { font: 12px ui-monospace, "SF Mono", Menlo, monospace; padding: 0; border: 0; background: none; color: var(--ink-3); }
-.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+details.group { border-top: 1px solid var(--line); }
+.group-head { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 8px; }
+.group-head:hover { background: var(--surface-3); }
+.group-head h3 { flex: 1; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.gdot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ink-3); }
+.gdot.ok { background: var(--ok); } .gdot.warn { background: #c98a1b; } .gdot.bad { background: var(--bad); }
+/* counts read as quiet meta */
+.group-head .count { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-3); }
+.items { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 1px; }
+details.group .items { max-height: 320px; overflow-y: auto; }  /* an open group scrolls, so every heading stays in view */
 .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
 .item:hover { background: var(--surface-3); }
 .item.active { background: var(--accent-soft); }
@@ -140,7 +164,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--accent); box-sha
 .reason-tile.bad .reason-name { color: var(--bad); } .reason-tile.warn .reason-name { color: var(--warn); }
 .reason-text { font-size: 14px; margin-top: 4px; line-height: 1.45; }
 .passed-line { margin: 0; font-size: 14px; color: var(--ink-3); }
-.focus-links { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
+.focus-links { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
 .focus .actions { padding: 6px 0 0; border: 0; background: none; }
 
 /* ---------- timeline (design C) ---------- */
@@ -186,8 +210,10 @@ tr.clickable { cursor: pointer; }
 tr.clickable:hover td { background: var(--surface-2); }
 
 /* ---------- context charts (cover, cap) ---------- */
-.context { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
-.context-note { font-size: 13px; color: var(--ink-3); max-width: 320px; }
+.context { display: grid; gap: 10px; }
+.context h2 { font-size: 16px; }
+.context > p { margin: 0; color: var(--ink-2); max-width: 900px; }
+.context .more-body p { margin: 0; }
 .bars { display: grid; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 56px; gap: 12px; align-items: center; font-size: 13px; }
 .bar-track { position: relative; height: 8px; background: var(--surface-3); border-radius: 4px; }
@@ -272,9 +298,9 @@ pre.block { margin: 0; padding: 12px 14px; background: var(--surface-2); border-
   .users, .principles { grid-template-columns: 1fr; }
   .graphs { grid-template-columns: 1fr 1fr; }
   .ws { grid-template-columns: 1fr; background: none; }
-  .list { position: static; max-height: 360px; background: var(--side); border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+  .list { position: static; max-height: none; background: var(--side); border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; }
   #tl, .ws-tl { grid-column: auto; }
-  .context { grid-template-columns: 1fr; }
+  .guide-cols { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (max-width: 640px) {
   .topbar { padding: 8px 16px; height: auto; gap: 10px; flex-wrap: wrap; }

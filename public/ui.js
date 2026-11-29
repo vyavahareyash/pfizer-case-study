@@ -294,8 +294,8 @@ const UI = (() => {
   }
 
   const PAGES = [
-    ["home", "/", "Overview"], ["claims", "/claims.html", "Claims · Neha"],
-    ["allocation", "/allocation.html", "Allocation · Vaishali & Kavita"], ["schemes", "/schemes.html", "Schemes · Arjun"],
+    ["home", "/", "Overview"], ["claims", "/claims.html", "Claims"],
+    ["allocation", "/allocation.html", "Allocation"], ["schemes", "/schemes.html", "Schemes"],
     ["lab", "/lab.html", "Scenario Lab"],
   ];
   function nav(active) {
@@ -310,12 +310,11 @@ const UI = (() => {
   }
 
   // ---------- focus layout (design A) with the "How we got here" timeline (design C) ----------
+  // What ran and when; model calls, cost and timing stay in the run record.
   function runLine(rec, what) {
-    const c = rec?.tokens_and_cost || {};
     return h("div", { class: "runline" },
-      h("span", {}, what),
-      rec ? h("span", { class: "muted" }, `${dateTime(rec.generated_at)} · ${num(rec.model_calls)} model calls · $${c.usd} · ${rec.seconds} s`) : null,
-      rec ? h("button", { class: "linkbtn", onclick: () => openRecord(rec) }, "Run record") : null);
+      h("span", {}, what, rec ? h("span", { class: "muted" }, ` · ${dateTime(rec.generated_at)}`) : null),
+      rec ? h("button", { class: "btn small", onclick: () => openRecord(rec) }, "Run record") : null);
   }
 
   function progress(done, total, title) {
@@ -325,6 +324,47 @@ const UI = (() => {
       h("div", { class: "progress-num" }, `${done} of ${total} decided`),
       h("div", { class: "progress" }, h("div", { style: `width:${Math.max(pct, 2)}%` })));
   }
+
+  // Sidebar: progress, then each group as a dropdown, so every group heading sits at the top. One group is open:
+  // the one the person opened last, else the one holding the selected item.
+  // groups: [{title, tone, items: [{name, sub, right, active, done, onclick}]}]
+  let openGroup = null;
+  function worklist(title, groups) {
+    groups = groups.filter((g) => g.items.length);
+    const all = groups.flatMap((g) => g.items);
+    const show = openGroup ?? groups.find((g) => g.items.some((i) => i.active))?.title;
+    return [progress(all.filter((i) => i.done).length, all.length, title), ...groups.map((g) => {
+      const d = h("details", { class: "group", name: "worklist", open: g.title === show },
+        h("summary", { class: "group-head" }, h("span", { class: `gdot ${g.tone}`, "aria-hidden": "true" }),
+          h("h3", {}, `${g.title} · ${g.items.length}`), h("span", { class: "count" }, `${g.items.filter((i) => i.done).length}/${g.items.length}`)),
+        h("ul", { class: "items" }, g.items.map((it) => h("li", {}, h("button", { class: `item${it.active ? " active" : ""}`, onclick: it.onclick },
+          h("div", { class: "top" }, h("span", { class: "name" }, it.name),
+            it.done ? h("span", { class: "done" }, "✓") : it.right ? h("span", { class: "small muted" }, it.right) : null),
+          h("div", { class: "sub" }, it.sub))))));
+      d.addEventListener("toggle", () => { if (d.open) openGroup = g.title; else if (openGroup === g.title) openGroup = null; });
+      return d;
+    })];
+  }
+
+  // Plain-language panel at the top of a screen: what it is, how it works, what to do. Closed until the person
+  // opens it; remembered per screen in this browser.
+  function guide(id, { what, steps, you }) {
+    const key = `sankalp.guide.${id}`;
+    let open = false;
+    try { open = localStorage.getItem(key) === "open"; } catch { /* storage blocked: stays closed */ }
+    const d = h("details", { class: "guide", open },
+      h("summary", {}, "What is this page and how do I use it?"),
+      h("div", { class: "guide-body" },
+        h("p", { class: "guide-what" }, what),
+        h("div", { class: "guide-cols" },
+          h("div", {}, h("h3", {}, "How it works"), h("ol", {}, steps.map((s) => h("li", {}, s)))),
+          h("div", {}, h("h3", {}, "What you do here"), h("ol", {}, you.map((s) => h("li", {}, s)))))));
+    d.addEventListener("toggle", () => { try { localStorage.setItem(key, d.open ? "open" : "closed"); } catch { /* ignore */ } });
+    return d;
+  }
+
+  // A detail the person asks for: a button-like toggle that shows a chart or table.
+  const more = (label, ...body) => h("details", { class: "more" }, h("summary", {}, label), h("div", { class: "more-body" }, body));
 
   // The reasons that matter (failed or in doubt) as tiles; passed checks collapse into one line.
   // keys: checks to show as tiles even when they pass (the facts behind a positive recommendation)
@@ -342,18 +382,26 @@ const UI = (() => {
     ];
   }
 
-  // focus({eyebrow, verdict, title, sub, explanation, explainedBy, checks, extra, actions, links})
+  // focus({eyebrow, verdict, title, sub, source (original email text), explanation, checks, extra, actions, links})
   function focus(f) {
+    const src = f.source != null ? h("pre", { class: "block", hidden: true }, f.source) : null;
+    const srcBtn = src ? h("button", { class: "btn small", "aria-expanded": "false", onclick: (e) => {
+      src.hidden = !src.hidden;
+      e.currentTarget.textContent = src.hidden ? "Show original email" : "Hide original email";
+      e.currentTarget.setAttribute("aria-expanded", String(!src.hidden));
+    } }, "Show original email") : null;
     return h("article", { class: `verdict focus ${tone(f.verdict)}` },
       h("div", { class: "eyebrow-line" }, f.eyebrow),
-      h("div", { class: "row" }, h("span", { class: `verdict-chip ${tone(f.verdict)}` }, f.verdict), f.clause ? h("span", { class: "small muted" }, f.clause) : null),
+      h("div", { class: "row" }, h("span", { class: `verdict-chip ${tone(f.verdict)}` }, f.verdict), f.clause ? h("span", { class: "small muted" }, f.clause) : null,
+        srcBtn ? h("span", { class: "spacer" }) : null, srcBtn),
       h("h1", { class: "focus-title" }, prose(f.title)),
       f.sub ? h("p", { class: "focus-sub" }, prose(f.sub)) : null,
+      src,
       f.explanation ? h("p", { class: "focus-expl" }, prose(f.explanation)) : null,
       reasons(f.checks || [], f.keyChecks),
       f.extra || null,
       f.actions || null,
-      f.links?.length ? h("div", { class: "focus-links" }, f.links.map(([text, fn]) => h("button", { class: "linkbtn", onclick: fn }, text))) : null);
+      f.links?.length ? h("div", { class: "focus-links" }, f.links.map(([text, fn]) => h("button", { class: "btn small", onclick: fn }, text))) : null);
   }
 
   // steps: [{kind: "model"|"code", title, detail}]
@@ -383,5 +431,5 @@ const UI = (() => {
 
   return { youStep, $, h, api, num, inr, date, dateTime, label, tone, verdictPill, kindBadge, loading, errorBox, runFacts, fact,
     openRecord, table, trace, checks, evidence, decision, decisionBar, drawer, closeDrawer, why, guardRow, numberGuard, nav,
-    runLine, progress, focus, timeline, checkCounts, explainStep };
+    runLine, progress, worklist, guide, more, focus, timeline, checkCounts, explainStep };
 })();

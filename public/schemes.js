@@ -2,6 +2,23 @@
 // Context: the 3% cap. Then stockists by their most serious order, one in focus, and how we got there.
 const { h, api, num, inr, date } = UI;
 UI.nav("schemes");
+document.querySelector(".page-head").after(UI.guide("schemes", {
+  what: "Near quarter-end, stockists place large orders to earn free goods under a scheme (for example, buy 10, get 2 free). "
+    + "Company policy sets two limits: an order must be at least 1.5 times the stockist's average monthly purchase over the last 3 months "
+    + "(Doc 02 p.5), and free goods for the quarter must stay within 3% of primary sales (Doc 02 p.2). This review checks every "
+    + "scheme order against both.",
+  steps: [
+    "Code loads the quarter's scheme orders, each with the stockist's purchases in the 3 months before it.",
+    "Code checks the orders in date order: below 1.5 times the average means hold the terms; once free goods pass 3% of the quarter, "
+      + "later orders need the CFO; a stockist with no purchase history needs a person.",
+    "Code groups the orders by stockist, and the model writes a short explanation whose numbers code checks.",
+  ],
+  you: [
+    "Pick a quarter at the top right. The saved run opens at once; other quarters replay live in about 50 seconds.",
+    "Open a group on the left, starting with Hold terms on low orders, and pick a stockist to see each order.",
+    "Accept the verdicts, override with a reason, or escalate to the CFO. Nothing is sent to SAP.",
+  ],
+}));
 
 const ORDER = ["HOLD SCHEME TERMS", "NEEDS A PERSON", "NEEDS CFO APPROVAL", "APPROVE TERMS"];
 const GROUP = {
@@ -66,33 +83,27 @@ function capContext(s) {
     h("b", { class: "num" }, `${pct}%`));
   const v = s.lines_by_verdict;
   return h("section", { class: "card context" },
-    h("div", {}, h("div", { class: "title-row" }, h("h2", { style: "font-size:15px" }, "Free goods against the 3% cap"),
-      h("span", { class: "small muted" }, `Quarter primary ${inr(s.quarter_primary_inr)}`)),
+    h("h2", {}, `${current.result.quarter} at a glance`),
+    h("p", {}, `${num(s.order_lines)} scheme orders from ${s.stockists} stockists. ${num(v["HOLD SCHEME TERMS"])} are below the minimum; holding them keeps ${inr(s.free_held_inr)} of free goods.`),
+    h("p", {}, `Even then the quarter stays above 3%, so ${num(v["NEEDS CFO APPROVAL"])} later orders need the CFO. Replay: the quarter's actual primary is known.`),
+    UI.more("Show the chart: free goods against the 3% cap",
+      h("p", { class: "small muted" }, `Free goods at PTS as a share of quarter primary (${inr(s.quarter_primary_inr)}).`),
       h("div", { class: "bars", style: "margin-top:20px" },
         row("Every order given terms", s.free_if_all_filled_pct, "bad", true),
-        row("Low orders held", s.free_with_holds_pct, s.free_with_holds_pct > s.cap_pct ? "warn" : "ok"))),
-    h("div", { class: "context-note" },
-      h("p", { style: "margin:0 0 8px" }, `${num(s.order_lines)} scheme orders from ${s.stockists} stockists. ${num(v["HOLD SCHEME TERMS"])} are below the minimum; holding them keeps ${inr(s.free_held_inr)} of free goods.`),
-      h("p", { style: "margin:0" }, `Even then the quarter stays above 3%, so ${num(v["NEEDS CFO APPROVAL"])} later orders need the CFO. Replay: the quarter's actual primary is known.`)));
+        row("Low orders held", s.free_with_holds_pct, s.free_with_holds_pct > s.cap_pct ? "warn" : "ok"))));
 }
 
 const keyOf = (i) => `schemes:${current.result.quarter}:${i.stockist_code}`;
 
 function drawList() {
-  const items = current.result.items;
-  const done = items.filter((i) => UI.decision(keyOf(i))).length;
-  UI.$("list").replaceChildren(UI.progress(done, items.length, `${current.result.quarter} · stockists`), ...ORDER.map((verdict) => {
-    const mine = items.filter((i) => i.verdict === verdict);
-    if (!mine.length) return null;
-    const g = GROUP[verdict];
-    return h("div", {},
-      h("div", { class: "group-head" }, h("h3", {}, `${g.title} · ${mine.length}`),
-        h("span", { class: `pill tone-${g.tone}` }, `${mine.filter((i) => UI.decision(keyOf(i))).length}/${mine.length}`)),
-      h("ul", { class: "items" }, mine.map((i) => h("li", {}, h("button", { class: `item${selected === i ? " active" : ""}`, onclick: () => select(i) },
-        h("div", { class: "top" }, h("span", { class: "name" }, i.title.split(" · ").slice(0, 2).join(" · ")),
-          UI.decision(keyOf(i)) ? h("span", { class: "done" }, "✓") : i.free_held_inr ? h("span", { class: "small muted" }, inr(i.free_held_inr)) : null),
-        h("div", { class: "sub" }, `${i.lines.length} orders · ${i.counts["HOLD SCHEME TERMS"]} below minimum`))))));
-  }));
+  UI.$("list").replaceChildren(...UI.worklist(`${current.result.quarter} · stockists`, ORDER.map((verdict) => ({
+    ...GROUP[verdict],
+    items: current.result.items.filter((i) => i.verdict === verdict).map((i) => ({
+      name: i.title.split(" · ").slice(0, 2).join(" · "), sub: `${i.lines.length} orders · ${i.counts["HOLD SCHEME TERMS"]} below minimum`,
+      right: i.free_held_inr ? inr(i.free_held_inr) : null,
+      active: selected === i, done: !!UI.decision(keyOf(i)), onclick: () => select(i),
+    })),
+  }))));
 }
 
 function select(i) {
@@ -108,7 +119,7 @@ function select(i) {
     explanation: i.explanation, checks: i.checks, extra: ordersBox,
     actions: current.live ? h("p", { class: "small muted" }, "Live replay: decisions are recorded on the scheduled run.")
       : UI.decisionBar(keyOf(i), "Arjun Sethi", ACTIONS, () => { drawList(); UI.$("tl").replaceChildren(timelineFor(i)); }),
-    links: [["Full trace", () => why(i)], [`Data rows (${(i.evidence || []).length})`, () => why(i)]],
+    links: [["Full trace", () => why(i)]],
   }));
   UI.$("tl").replaceChildren(timelineFor(i));
 }

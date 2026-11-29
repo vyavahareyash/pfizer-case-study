@@ -2,6 +2,20 @@
 // selection live, one request per scenario, and open any result for expected vs actual and the trace.
 const { h, api, num, dateTime } = UI;
 UI.nav("lab");
+UI.$("controls").before(UI.guide("lab", {
+  what: "This page shows how far the tool can be trusted. Each scenario is a test case: an input such as a claim email, and the "
+    + "result a person agreed by hand. The page sends it through the same code the three screens use and compares the two.",
+  steps: [
+    "The page opens on the last saved run of every scenario, so the score at the top shows at once with no model cost.",
+    "Running a scenario sends it through the real code again, live, one at a time.",
+    "Scenarios marked simulated (F-) swap in a fake model that fails on purpose, to show the guards catching it.",
+  ],
+  you: [
+    "Narrow the list with the dropdowns: part, category or result.",
+    "Tick the scenarios you want and press Run selected, or press Run shown, live for everything in the list.",
+    "Press Open on any row to compare the expected and actual results and see how the tool got there.",
+  ],
+}));
 
 const PARTS = { A: "A · Claims", F: "Failures (simulated)", B: "B · Allocation", C: "C · Schemes" };
 let catalog = [];
@@ -50,7 +64,7 @@ function controls() {
     h("span", { class: "spacer" }),
     h("button", { class: "btn", id: "run-sel", onclick: () => runMany([...chosen]) }, "Run selected"),
     h("button", { class: "btn primary", id: "run-all", onclick: () => runMany(visible().map((c) => c.id)) }, "Run shown, live"),
-    savedRecord ? h("button", { class: "btn small ghost", onclick: () => UI.openRecord(savedRecord) }, "Saved run record") : null),
+    savedRecord ? h("button", { class: "btn", onclick: () => UI.openRecord(savedRecord) }, "Saved run record") : null),
   h("div", { id: "progress", hidden: true, style: "margin-top:12px" }));
 }
 

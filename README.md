@@ -38,9 +38,12 @@ test case, run live, expected against actual).
 
 ## A quick tour
 
-**The claims desk** opens on the 07:00 run as a worklist. Every line has a **Why?** panel. It shows what the
-model read, what the code decided (each check with its clause), the data rows, the guards that ran, and the
-trace.
+Every screen has a short **What is this page and how do I use it?** panel at the top (closed until you open it),
+a plain summary, and the worklist grouped into dropdowns. Charts and technical detail open only when asked.
+
+**The claims desk** opens on the 07:00 run as a worklist. Each claim has a **Show original email** button at the
+top, and a **Full trace** button that shows what the model read, what the code decided (each check with its
+clause), the data rows, the guards that ran, and the trace.
 
 **Messy emails.** The inbox in `data/claim_emails.csv` is full of awkward cases, and **Check one now** runs any
 of them live:
@@ -63,7 +66,8 @@ saved run passed 53 of 53.
 
 **Allocation and schemes** ([Allocation](https://pfizer-case-study.vercel.app/allocation.html),
 [Schemes](https://pfizer-case-study.vercel.app/schemes.html)) replay the monthly stock review and the
-quarter-end scheme review. Other dates and quarters run live.
+quarter-end scheme review. Other dates and quarters run live. **Show the chart** opens months of cover by C&F,
+or free goods against the 3% cap.
 
 ## Design choices
 

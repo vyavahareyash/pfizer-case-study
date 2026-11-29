@@ -2,6 +2,21 @@
 // Centre: one decision. Right: how the system got there (model steps purple, code steps blue).
 const { h, api, num, date } = UI;
 UI.nav("claims");
+document.querySelector(".page-head").after(UI.guide("claims", {
+  what: "Stockists email claims for expired, near-expiry, broken or short-supplied stock. Every morning at 07:00 this desk reads the "
+    + "new claim emails and checks each claim line against the expiry-claims policy (CO-POL-014), so the team starts from a "
+    + "recommendation with its reasons instead of a blank inbox.",
+  steps: [
+    "The model reads each email and copies the claim into a fixed form: batch, quantity, invoice. It decides nothing.",
+    "Code checks every line against the sales and claims records: stockist, batch and expiry, claim window, quantity supplied, earlier claims, invoice.",
+    "Code gives each line a verdict: Reject, Needs a person, or Ready to approve, with the policy clause behind it.",
+  ],
+  you: [
+    "Open a group on the left, starting with Confirm rejections, and pick a claim.",
+    "Press Show original email to see what the stockist wrote, then read the reasons.",
+    "Confirm, override or escalate. Nothing is sent to SAP. To try any email yourself, press Check one now.",
+  ],
+}));
 
 const OWNER = "Neha Bansal's claims team";
 const GROUPS = [
@@ -44,17 +59,13 @@ function build() {
 }
 
 function drawList() {
-  const done = items.filter((i) => UI.decision(i.key)).length;
-  UI.$("list").replaceChildren(UI.progress(done, items.length, "Today's worklist"), ...GROUPS.map((g) => {
-    const mine = items.filter((i) => i.group === g.id);
-    if (!mine.length) return null;
-    return h("div", {},
-      h("div", { class: "group-head" }, h("h3", {}, `${g.title} · ${mine.length}`),
-        h("span", { class: `pill tone-${g.tone}` }, `${mine.filter((i) => UI.decision(i.key)).length}/${mine.length}`)),
-      h("ul", { class: "items" }, mine.map((it) => h("li", {}, h("button", { class: `item${selected === it ? " active" : ""}`, onclick: () => select(it) },
-        h("div", { class: "top" }, h("span", { class: "name" }, it.email.from_name), UI.decision(it.key) ? h("span", { class: "done" }, "✓") : null),
-        h("div", { class: "sub" }, it.line ? `${it.line.claim.batch_no} · ${num(it.line.claim.qty)} strips` : it.email.subject))))));
-  }));
+  UI.$("list").replaceChildren(...UI.worklist("Today's worklist", GROUPS.map((g) => ({
+    title: g.title, tone: g.tone,
+    items: items.filter((i) => i.group === g.id).map((it) => ({
+      name: it.email.from_name, sub: it.line ? `${it.line.claim.batch_no} · ${num(it.line.claim.qty)} strips` : it.email.subject,
+      active: selected === it, done: !!UI.decision(it.key), onclick: () => select(it),
+    })),
+  }))));
 }
 
 function select(it) {
@@ -65,11 +76,6 @@ function select(it) {
 }
 
 // ---------- centre: one decision ----------
-function emailToggle(em) {
-  const box = h("pre", { class: "block", hidden: true }, em.body);
-  return [box, ["Original email", () => { box.hidden = !box.hidden; }]];
-}
-
 function clauses(checks) {
   const found = new Set();
   for (const c of checks) if (c.result !== "PASS") for (const m of c.reason.matchAll(/§\d+\.\d+/g)) found.add(m[0]);
@@ -78,34 +84,32 @@ function clauses(checks) {
 
 function focusFor(it, live = false) {
   const em = it.email;
-  const [emailBox, emailLink] = emailToggle(em);
   const eyebrow = `${em.email_id || "Live email"} · received ${date(em.received_date)}${live ? " · live check" : ""}`;
   if (it.line) {
     const ln = it.line, c = ln.claim;
-    const rows = ln.checks.reduce((n, x) => n + (x.evidence?.length || 0), 0);
     return UI.focus({
-      eyebrow, verdict: ln.verdict, clause: clauses(ln.checks),
+      eyebrow, verdict: ln.verdict, clause: clauses(ln.checks), source: em.body,
       title: `${em.from_name} · ${c.batch_no} · ${num(c.qty)} strips`,
       sub: `${c.claim_type} · ${c.invoice_ref || "no invoice reference"}${em.lines.length > 1 ? ` · line ${it.index + 1} of ${em.lines.length}` : ""}`,
-      explanation: ln.explanation, checks: ln.checks, extra: emailBox,
+      explanation: ln.explanation, checks: ln.checks,
       actions: live ? null : UI.decisionBar(it.key, OWNER, ACTIONS[GROUP_OF[ln.verdict]], () => { drawList(); UI.$("tl").replaceChildren(timelineFor(it)); }),
-      links: [["Full trace", () => whyLine(it)], emailLink, [`Data rows (${rows})`, () => whyLine(it)]],
+      links: [["Full trace", () => whyLine(it)]],
     });
   }
   if (em.outcome === "STATUS") {
     return UI.focus({
-      eyebrow, verdict: "STATUS", title: `${em.from_name} asks about a claim`, sub: em.subject,
-      extra: [statusAnswer(em), emailBox],
+      eyebrow, verdict: "STATUS", title: `${em.from_name} asks about a claim`, sub: em.subject, source: em.body,
+      extra: statusAnswer(em),
       actions: live ? null : UI.decisionBar(it.key, OWNER, ACTIONS.status, drawList),
-      links: [["Full trace", () => whyEmail(it)], emailLink],
+      links: [["Full trace", () => whyEmail(it)]],
     });
   }
   return UI.focus({
-    eyebrow, verdict: "NEEDS A PERSON", title: em.subject || "(no subject)", sub: `${em.from_name} · ${em.stockist_code || "no stockist code"}`,
+    eyebrow, verdict: "NEEDS A PERSON", title: em.subject || "(no subject)", sub: `${em.from_name} · ${em.stockist_code || "no stockist code"}`, source: em.body,
     explanation: "This email could not be turned into claim lines safely, so nothing was decided.",
-    extra: [h("ul", { class: "notes" }, (em.problems || []).map((p) => h("li", {}, p))), emailBox],
+    extra: h("ul", { class: "notes" }, (em.problems || []).map((p) => h("li", {}, p))),
     actions: live ? null : UI.decisionBar(it.key, OWNER, ACTIONS.other, drawList),
-    links: [["Full trace", () => whyEmail(it)], emailLink],
+    links: [["Full trace", () => whyEmail(it)]],
   });
 }
 
