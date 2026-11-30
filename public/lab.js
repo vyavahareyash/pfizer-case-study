@@ -26,8 +26,10 @@ const chosen = new Set();
 const filter = { part: "", category: "", status: "" };
 let running = false;
 
-Promise.all([api("/api/scenarios"), api("/api/runs/scenarios/latest").catch(() => null)]).then(([cat, saved]) => {
+const emails = new Map(); // email_id → email, so email scenarios can show the text the model was given
+Promise.all([api("/api/scenarios"), api("/api/runs/scenarios/latest").catch(() => null), api("/api/emails").catch(() => [])]).then(([cat, saved, inbox]) => {
   catalog = cat;
+  inbox.forEach((e) => emails.set(e.email_id, e));
   if (saved) {
     saved.result.results.forEach((r) => results.set(r.id, r));
     source = `Saved lab run · ${dateTime(saved.record.generated_at)} · ${saved.record.model_calls} model calls · $${saved.record.tokens_and_cost.usd}`;
@@ -135,11 +137,16 @@ function open(c) {
     h("section", { class: "layer" }, h("div", { class: "layer-head" }, h("h3", {}, "Why this scenario matters")),
       h("div", { class: "layer-body" }, h("p", {}, c.why), h("dl", { class: "kv" }, [h("dt", {}, "Source"), h("dd", {}, c.source),
         h("dt", {}, "Input"), h("dd", {}, h("code", {}, JSON.stringify(c.input)))]))),
+    emailLayer(emails.get(c.input.email_id)),
     ...outputLayers(out),
     r.record ? h("button", { class: "btn", onclick: () => UI.openRecord(r.record) }, "Open the run record") : null,
   ];
   UI.drawer(`${c.id} · ${c.title}`, PARTS[c.part], body);
 }
+
+const emailLayer = (e) => e ? h("section", { class: "layer" }, h("div", { class: "layer-head" }, h("h3", {}, "The email, as received")),
+  h("div", { class: "layer-body" }, h("p", { class: "small muted" }, `${e.from_name} · ${e.stockist_code || "no stockist code"} · ${e.received_date} · ${e.subject}`),
+    h("pre", { class: "block" }, e.body))) : null;
 
 function outputLayers(out) {
   const L = (title, ...b) => h("section", { class: "layer" }, h("div", { class: "layer-head" }, h("h3", {}, title)), h("div", { class: "layer-body" }, b));
