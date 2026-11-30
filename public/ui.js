@@ -53,12 +53,68 @@ const UI = (() => {
   const label = (s) => String(s).replaceAll("_", " ");
   // Display only: group bare integers of 4+ digits the en-IN way (18002 → 18,002, ₹232198 → ₹2,32,198) and keep
   // codes like CF-N02 on one line. Skips years, leading zeros, and digits inside codes, invoices, dates and decimals.
-  function prose(s) {
+  function prose(s, check) {
     if (s == null) return s;
     const text = String(s).replace(/(?<![\w./:-])\d{4,}(?![\w/:-]|\.\d)/g, (d) =>
       d[0] === "0" || /^(19|20)\d\d$/.test(d) ? d : Number(d).toLocaleString("en-IN"));
-    return text.split(/\b([A-Z]{2,}-[A-Z0-9]+)\b/).map((part, i) => i % 2 ? h("span", { class: "nowrap" }, part) : part);
+    return cites(text, check, (t) => t.split(/\b([A-Z]{2,}-[A-Z0-9]+)\b/).map((part, i) => i % 2 ? h("span", { class: "nowrap" }, part) : part));
   }
+
+  // Policy words behind each check (config.POLICY_QUOTES via /api/policy), loaded once.
+  let policyCache = null;
+  const policy = () => (policyCache ||= api("/api/policy").catch(() => ({})));
+
+  // Citations in text ("§5.2", "Doc 03 p.3") get the policy words as a hover tooltip. A § cite is one section
+  // of Doc 02 wherever it appears; a page cite only resolves inside a check, since one page holds many clauses.
+  function cites(text, check, wrap = (t) => t) {
+    return String(text).split(/(§\d+\.\d+|Doc \d\d p\.\d+)/).map((part, i) => {
+      if (i % 2 === 0) return wrap(part);
+      const el = h("span", {}, part);
+      policy().then((p) => {
+        const [, sec] = part.match(/^§(\d+\.\d+)$/) || [];
+        const [, doc, page] = part.match(/^Doc (\d\d) p\.(\d+)$/) || [];
+        const hit = sec ? Object.values(p).flat().filter((q) => q.doc === "02" && (q.section === sec || q.section.startsWith(`${sec} `)))
+          : (p[check] || []).filter((q) => q.doc === doc && q.page === Number(page));
+        // One group per document section, so §5.2 reads as one heading with its lines under it.
+        const groups = new Map();
+        for (const q of new Map(hit.map((x) => [x.quote, x])).values()) {
+          const key = `${q.doc}|${q.page}|${q.section}`;
+          groups.set(key, [...(groups.get(key) || []), q]);
+        }
+        if (!groups.size) return;
+        const btn = h("a", { href: "#", class: "cite-ref", "aria-haspopup": "dialog",  // a link wraps with the text; a button would not
+          onclick: (e) => { e.preventDefault(); e.stopPropagation(); openPop(btn, [...groups.values()]); } }, part);
+        el.replaceWith(btn);
+      });
+      return el;
+    });
+  }
+
+  // The policy panel: opens on click, closes on ✕, Esc, a click outside, or scrolling the page behind it.
+  let pop = null, popFor = null, popAt = 0;
+  function closePop() { pop?.remove(); pop = popFor = null; }
+  function openPop(btn, groups) {
+    const again = popFor === btn;
+    closePop();
+    if (again) return;
+    pop = document.body.appendChild(h("div", { class: "cite-pop", role: "dialog", "aria-label": `Policy behind ${btn.textContent}` },
+      h("button", { type: "button", class: "cite-x", "aria-label": "Close", onclick: closePop }, "✕"),
+      groups.map((qs) => h("section", {},
+        h("div", { class: "cite-doc" }, qs[0].doc_title),
+        h("div", { class: "cite-sec" }, `${/^\d/.test(qs[0].section) ? "§" : ""}${qs[0].section} · page ${qs[0].page}`),
+        qs.map((q) => h("blockquote", {}, `"${q.quote}"`))))));
+    popFor = btn; popAt = Date.now();
+    const r = btn.getBoundingClientRect();
+    pop.style.left = `${Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${r.bottom + 8 + pop.offsetHeight > innerHeight ? Math.max(8, r.top - pop.offsetHeight - 8) : r.bottom + 8}px`;
+    pop.querySelector(".cite-x").focus({ preventScroll: true });
+  }
+  document.addEventListener("click", (e) => { if (pop && !pop.contains(e.target)) closePop(); });
+  window.addEventListener("keydown", (e) => {  // capture, so Esc closes the panel before it closes the drawer
+    if (pop && e.key === "Escape") { e.stopImmediatePropagation(); const b = popFor; closePop(); b.focus(); }
+  }, true);
+  // Scrolling still coasting from a trackpad right after the click should not close what was just opened.
+  window.addEventListener("scroll", (e) => { if (pop && !pop.contains(e.target) && Date.now() - popAt > 400) closePop(); }, true);
   const TONE = {
     ELIGIBLE: "ok", "APPROVE TERMS": "ok", "PROPOSE MOVE": "ok", PASS: "ok", STATUS: "info",
     "NEEDS A PERSON": "warn", "NEEDS CFO APPROVAL": "warn", "NO SOURCE": "warn", DOUBT: "warn", "RAISE WITH C&F": "warn",
@@ -172,7 +228,7 @@ const UI = (() => {
         h("summary", {},
           h("span", { class: `led ${c.result}`, title: c.result }),
           h("span", { class: "check-name" }, CHECK[c.check] || label(c.check)),
-          h("span", { class: "check-reason" }, c.reason),
+          h("span", { class: "check-reason" }, cites(c.reason, c.check)),
           h("span", { class: "check-count" }, ev.length ? `${ev.length} row${ev.length > 1 ? "s" : ""}` : c.result)),
         h("div", { class: "evidence" }, ev.length ? evidence(ev) : h("p", { class: "muted small" }, "No data rows for this check.")));
     }));
@@ -375,10 +431,10 @@ const UI = (() => {
     return [
       shown.length ? h("div", { class: "reason-tiles" }, shown.map((c) =>
         h("div", { class: `reason-tile ${{ FAIL: "bad", DOUBT: "warn" }[c.result] || "info"}` },
-          h("div", { class: "reason-name" }, CHECK[c.check] || label(c.check)), h("div", { class: "reason-text" }, prose(c.reason))))) : null,
+          h("div", { class: "reason-name" }, CHECK[c.check] || label(c.check)), h("div", { class: "reason-text" }, prose(c.reason, c.check))))) : null,
       passed.length ? h("p", { class: "passed-line" }, `${shown.length ? `${passed.length} other checks passed` : `All ${passed.length} checks passed`}: `,
         passed.map((c) => (CHECK[c.check] || label(c.check)).toLowerCase()).join(" · ")) : null,
-      info.map((c) => h("p", { class: "passed-line" }, `${CHECK[c.check] || label(c.check)}: `, prose(c.reason))),
+      info.map((c) => h("p", { class: "passed-line" }, `${CHECK[c.check] || label(c.check)}: `, prose(c.reason, c.check))),
     ];
   }
 
@@ -392,7 +448,7 @@ const UI = (() => {
     } }, "Show original email") : null;
     return h("article", { class: `verdict focus ${tone(f.verdict)}` },
       h("div", { class: "eyebrow-line" }, f.eyebrow),
-      h("div", { class: "row" }, h("span", { class: `verdict-chip ${tone(f.verdict)}` }, f.verdict), f.clause ? h("span", { class: "small muted" }, f.clause) : null,
+      h("div", { class: "row" }, h("span", { class: `verdict-chip ${tone(f.verdict)}` }, f.verdict), f.clause ? h("span", { class: "small muted" }, cites(f.clause)) : null,
         srcBtn ? h("span", { class: "spacer" }) : null, srcBtn),
       h("h1", { class: "focus-title" }, prose(f.title)),
       f.sub ? h("p", { class: "focus-sub" }, prose(f.sub)) : null,

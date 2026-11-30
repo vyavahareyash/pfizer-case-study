@@ -12,6 +12,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+import config
 from agent import runs, scenarios, tools
 from agent.allocation import run_allocation
 from agent.data import tables
@@ -138,6 +139,24 @@ def prompts():
         for name, text in spec["prompts"].items():
             out[name] = {"version": runs._short_hash(text.encode()), "text": text}
     return out
+
+
+@app.get("/api/policy")
+def policy():
+    """The policy words behind each check (config.POLICY_QUOTES), copied word for word from the PDFs."""
+    return {
+        check: [
+            {
+                "doc": d,
+                "doc_title": config.POLICY_DOCS[d],
+                "page": p,
+                "section": s,
+                "quote": q,
+            }
+            for d, p, s, q in quotes
+        ]
+        for check, quotes in config.POLICY_QUOTES.items()
+    }
 
 
 @app.get("/api/system")
